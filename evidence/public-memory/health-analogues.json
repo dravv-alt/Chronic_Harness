@@ -1,0 +1,892 @@
+{
+  "protocol": "locally authored evidence coverage only",
+  "budget": 256,
+  "summary": {
+    "ESL-Bench": {
+      "complete": 24,
+      "queries": 24
+    },
+    "LongMedBench": {
+      "complete": 8,
+      "queries": 16
+    },
+    "MedMemoryBench": {
+      "complete": 16,
+      "queries": 16
+    }
+  },
+  "trials": [
+    {
+      "reference": "MedMemoryBench",
+      "task": "updated instruction",
+      "seed": 0,
+      "expected": [
+        "amended",
+        "review"
+      ],
+      "observed": [
+        "amended",
+        "review"
+      ],
+      "all_required": true,
+      "tokens": 149
+    },
+    {
+      "reference": "MedMemoryBench",
+      "task": "temporal localization",
+      "seed": 0,
+      "expected": [
+        "initial",
+        "review"
+      ],
+      "observed": [
+        "initial",
+        "review"
+      ],
+      "all_required": true,
+      "tokens": 134
+    },
+    {
+      "reference": "ESL-Bench",
+      "task": "lookup before second measurement",
+      "seed": 0,
+      "expected": [
+        "first"
+      ],
+      "observed": [
+        "device",
+        "first"
+      ],
+      "all_required": true,
+      "tokens": 110
+    },
+    {
+      "reference": "ESL-Bench",
+      "task": "trend input pair",
+      "seed": 0,
+      "expected": [
+        "first",
+        "second"
+      ],
+      "observed": [
+        "comment",
+        "device",
+        "first",
+        "second"
+      ],
+      "all_required": true,
+      "tokens": 225
+    },
+    {
+      "reference": "ESL-Bench",
+      "task": "explanation input pair",
+      "seed": 0,
+      "expected": [
+        "comment",
+        "device"
+      ],
+      "observed": [
+        "comment",
+        "device",
+        "first",
+        "second"
+      ],
+      "all_required": true,
+      "tokens": 225
+    },
+    {
+      "reference": "LongMedBench",
+      "task": "cross-visit documented instruction",
+      "seed": 0,
+      "expected": [
+        "amended",
+        "review"
+      ],
+      "observed": [
+        "amended",
+        "review"
+      ],
+      "all_required": true,
+      "tokens": 149
+    },
+    {
+      "reference": "LongMedBench",
+      "task": "cross-visit instruction and visit observation",
+      "seed": 0,
+      "expected": [
+        "amended",
+        "review",
+        "second"
+      ],
+      "observed": [
+        "amended",
+        "review"
+      ],
+      "all_required": false,
+      "tokens": 149
+    },
+    {
+      "reference": "MedMemoryBench",
+      "task": "updated instruction",
+      "seed": 1,
+      "expected": [
+        "amended",
+        "review"
+      ],
+      "observed": [
+        "amended",
+        "review"
+      ],
+      "all_required": true,
+      "tokens": 149
+    },
+    {
+      "reference": "MedMemoryBench",
+      "task": "temporal localization",
+      "seed": 1,
+      "expected": [
+        "initial",
+        "review"
+      ],
+      "observed": [
+        "initial",
+        "review"
+      ],
+      "all_required": true,
+      "tokens": 134
+    },
+    {
+      "reference": "ESL-Bench",
+      "task": "lookup before second measurement",
+      "seed": 1,
+      "expected": [
+        "first"
+      ],
+      "observed": [
+        "device",
+        "first"
+      ],
+      "all_required": true,
+      "tokens": 110
+    },
+    {
+      "reference": "ESL-Bench",
+      "task": "trend input pair",
+      "seed": 1,
+      "expected": [
+        "first",
+        "second"
+      ],
+      "observed": [
+        "comment",
+        "device",
+        "first",
+        "second"
+      ],
+      "all_required": true,
+      "tokens": 225
+    },
+    {
+      "reference": "ESL-Bench",
+      "task": "explanation input pair",
+      "seed": 1,
+      "expected": [
+        "comment",
+        "device"
+      ],
+      "observed": [
+        "comment",
+        "device",
+        "first",
+        "second"
+      ],
+      "all_required": true,
+      "tokens": 225
+    },
+    {
+      "reference": "LongMedBench",
+      "task": "cross-visit documented instruction",
+      "seed": 1,
+      "expected": [
+        "amended",
+        "review"
+      ],
+      "observed": [
+        "amended",
+        "review"
+      ],
+      "all_required": true,
+      "tokens": 149
+    },
+    {
+      "reference": "LongMedBench",
+      "task": "cross-visit instruction and visit observation",
+      "seed": 1,
+      "expected": [
+        "amended",
+        "review",
+        "second"
+      ],
+      "observed": [
+        "amended",
+        "review"
+      ],
+      "all_required": false,
+      "tokens": 149
+    },
+    {
+      "reference": "MedMemoryBench",
+      "task": "updated instruction",
+      "seed": 2,
+      "expected": [
+        "amended",
+        "review"
+      ],
+      "observed": [
+        "amended",
+        "review"
+      ],
+      "all_required": true,
+      "tokens": 149
+    },
+    {
+      "reference": "MedMemoryBench",
+      "task": "temporal localization",
+      "seed": 2,
+      "expected": [
+        "initial",
+        "review"
+      ],
+      "observed": [
+        "initial",
+        "review"
+      ],
+      "all_required": true,
+      "tokens": 134
+    },
+    {
+      "reference": "ESL-Bench",
+      "task": "lookup before second measurement",
+      "seed": 2,
+      "expected": [
+        "first"
+      ],
+      "observed": [
+        "device",
+        "first"
+      ],
+      "all_required": true,
+      "tokens": 110
+    },
+    {
+      "reference": "ESL-Bench",
+      "task": "trend input pair",
+      "seed": 2,
+      "expected": [
+        "first",
+        "second"
+      ],
+      "observed": [
+        "comment",
+        "device",
+        "first",
+        "second"
+      ],
+      "all_required": true,
+      "tokens": 225
+    },
+    {
+      "reference": "ESL-Bench",
+      "task": "explanation input pair",
+      "seed": 2,
+      "expected": [
+        "comment",
+        "device"
+      ],
+      "observed": [
+        "comment",
+        "device",
+        "first",
+        "second"
+      ],
+      "all_required": true,
+      "tokens": 225
+    },
+    {
+      "reference": "LongMedBench",
+      "task": "cross-visit documented instruction",
+      "seed": 2,
+      "expected": [
+        "amended",
+        "review"
+      ],
+      "observed": [
+        "amended",
+        "review"
+      ],
+      "all_required": true,
+      "tokens": 149
+    },
+    {
+      "reference": "LongMedBench",
+      "task": "cross-visit instruction and visit observation",
+      "seed": 2,
+      "expected": [
+        "amended",
+        "review",
+        "second"
+      ],
+      "observed": [
+        "amended",
+        "review"
+      ],
+      "all_required": false,
+      "tokens": 149
+    },
+    {
+      "reference": "MedMemoryBench",
+      "task": "updated instruction",
+      "seed": 3,
+      "expected": [
+        "amended",
+        "review"
+      ],
+      "observed": [
+        "amended",
+        "review"
+      ],
+      "all_required": true,
+      "tokens": 149
+    },
+    {
+      "reference": "MedMemoryBench",
+      "task": "temporal localization",
+      "seed": 3,
+      "expected": [
+        "initial",
+        "review"
+      ],
+      "observed": [
+        "initial",
+        "review"
+      ],
+      "all_required": true,
+      "tokens": 134
+    },
+    {
+      "reference": "ESL-Bench",
+      "task": "lookup before second measurement",
+      "seed": 3,
+      "expected": [
+        "first"
+      ],
+      "observed": [
+        "device",
+        "first"
+      ],
+      "all_required": true,
+      "tokens": 110
+    },
+    {
+      "reference": "ESL-Bench",
+      "task": "trend input pair",
+      "seed": 3,
+      "expected": [
+        "first",
+        "second"
+      ],
+      "observed": [
+        "comment",
+        "device",
+        "first",
+        "second"
+      ],
+      "all_required": true,
+      "tokens": 225
+    },
+    {
+      "reference": "ESL-Bench",
+      "task": "explanation input pair",
+      "seed": 3,
+      "expected": [
+        "comment",
+        "device"
+      ],
+      "observed": [
+        "comment",
+        "device",
+        "first",
+        "second"
+      ],
+      "all_required": true,
+      "tokens": 225
+    },
+    {
+      "reference": "LongMedBench",
+      "task": "cross-visit documented instruction",
+      "seed": 3,
+      "expected": [
+        "amended",
+        "review"
+      ],
+      "observed": [
+        "amended",
+        "review"
+      ],
+      "all_required": true,
+      "tokens": 149
+    },
+    {
+      "reference": "LongMedBench",
+      "task": "cross-visit instruction and visit observation",
+      "seed": 3,
+      "expected": [
+        "amended",
+        "review",
+        "second"
+      ],
+      "observed": [
+        "amended",
+        "review"
+      ],
+      "all_required": false,
+      "tokens": 149
+    },
+    {
+      "reference": "MedMemoryBench",
+      "task": "updated instruction",
+      "seed": 4,
+      "expected": [
+        "amended",
+        "review"
+      ],
+      "observed": [
+        "amended",
+        "review"
+      ],
+      "all_required": true,
+      "tokens": 149
+    },
+    {
+      "reference": "MedMemoryBench",
+      "task": "temporal localization",
+      "seed": 4,
+      "expected": [
+        "initial",
+        "review"
+      ],
+      "observed": [
+        "initial",
+        "review"
+      ],
+      "all_required": true,
+      "tokens": 134
+    },
+    {
+      "reference": "ESL-Bench",
+      "task": "lookup before second measurement",
+      "seed": 4,
+      "expected": [
+        "first"
+      ],
+      "observed": [
+        "device",
+        "first"
+      ],
+      "all_required": true,
+      "tokens": 110
+    },
+    {
+      "reference": "ESL-Bench",
+      "task": "trend input pair",
+      "seed": 4,
+      "expected": [
+        "first",
+        "second"
+      ],
+      "observed": [
+        "comment",
+        "device",
+        "first",
+        "second"
+      ],
+      "all_required": true,
+      "tokens": 225
+    },
+    {
+      "reference": "ESL-Bench",
+      "task": "explanation input pair",
+      "seed": 4,
+      "expected": [
+        "comment",
+        "device"
+      ],
+      "observed": [
+        "comment",
+        "device",
+        "first",
+        "second"
+      ],
+      "all_required": true,
+      "tokens": 225
+    },
+    {
+      "reference": "LongMedBench",
+      "task": "cross-visit documented instruction",
+      "seed": 4,
+      "expected": [
+        "amended",
+        "review"
+      ],
+      "observed": [
+        "amended",
+        "review"
+      ],
+      "all_required": true,
+      "tokens": 149
+    },
+    {
+      "reference": "LongMedBench",
+      "task": "cross-visit instruction and visit observation",
+      "seed": 4,
+      "expected": [
+        "amended",
+        "review",
+        "second"
+      ],
+      "observed": [
+        "amended",
+        "review"
+      ],
+      "all_required": false,
+      "tokens": 149
+    },
+    {
+      "reference": "MedMemoryBench",
+      "task": "updated instruction",
+      "seed": 5,
+      "expected": [
+        "amended",
+        "review"
+      ],
+      "observed": [
+        "amended",
+        "review"
+      ],
+      "all_required": true,
+      "tokens": 149
+    },
+    {
+      "reference": "MedMemoryBench",
+      "task": "temporal localization",
+      "seed": 5,
+      "expected": [
+        "initial",
+        "review"
+      ],
+      "observed": [
+        "initial",
+        "review"
+      ],
+      "all_required": true,
+      "tokens": 134
+    },
+    {
+      "reference": "ESL-Bench",
+      "task": "lookup before second measurement",
+      "seed": 5,
+      "expected": [
+        "first"
+      ],
+      "observed": [
+        "device",
+        "first"
+      ],
+      "all_required": true,
+      "tokens": 110
+    },
+    {
+      "reference": "ESL-Bench",
+      "task": "trend input pair",
+      "seed": 5,
+      "expected": [
+        "first",
+        "second"
+      ],
+      "observed": [
+        "comment",
+        "device",
+        "first",
+        "second"
+      ],
+      "all_required": true,
+      "tokens": 225
+    },
+    {
+      "reference": "ESL-Bench",
+      "task": "explanation input pair",
+      "seed": 5,
+      "expected": [
+        "comment",
+        "device"
+      ],
+      "observed": [
+        "comment",
+        "device",
+        "first",
+        "second"
+      ],
+      "all_required": true,
+      "tokens": 225
+    },
+    {
+      "reference": "LongMedBench",
+      "task": "cross-visit documented instruction",
+      "seed": 5,
+      "expected": [
+        "amended",
+        "review"
+      ],
+      "observed": [
+        "amended",
+        "review"
+      ],
+      "all_required": true,
+      "tokens": 149
+    },
+    {
+      "reference": "LongMedBench",
+      "task": "cross-visit instruction and visit observation",
+      "seed": 5,
+      "expected": [
+        "amended",
+        "review",
+        "second"
+      ],
+      "observed": [
+        "amended",
+        "review"
+      ],
+      "all_required": false,
+      "tokens": 149
+    },
+    {
+      "reference": "MedMemoryBench",
+      "task": "updated instruction",
+      "seed": 6,
+      "expected": [
+        "amended",
+        "review"
+      ],
+      "observed": [
+        "amended",
+        "review"
+      ],
+      "all_required": true,
+      "tokens": 149
+    },
+    {
+      "reference": "MedMemoryBench",
+      "task": "temporal localization",
+      "seed": 6,
+      "expected": [
+        "initial",
+        "review"
+      ],
+      "observed": [
+        "initial",
+        "review"
+      ],
+      "all_required": true,
+      "tokens": 134
+    },
+    {
+      "reference": "ESL-Bench",
+      "task": "lookup before second measurement",
+      "seed": 6,
+      "expected": [
+        "first"
+      ],
+      "observed": [
+        "device",
+        "first"
+      ],
+      "all_required": true,
+      "tokens": 110
+    },
+    {
+      "reference": "ESL-Bench",
+      "task": "trend input pair",
+      "seed": 6,
+      "expected": [
+        "first",
+        "second"
+      ],
+      "observed": [
+        "comment",
+        "device",
+        "first",
+        "second"
+      ],
+      "all_required": true,
+      "tokens": 225
+    },
+    {
+      "reference": "ESL-Bench",
+      "task": "explanation input pair",
+      "seed": 6,
+      "expected": [
+        "comment",
+        "device"
+      ],
+      "observed": [
+        "comment",
+        "device",
+        "first",
+        "second"
+      ],
+      "all_required": true,
+      "tokens": 225
+    },
+    {
+      "reference": "LongMedBench",
+      "task": "cross-visit documented instruction",
+      "seed": 6,
+      "expected": [
+        "amended",
+        "review"
+      ],
+      "observed": [
+        "amended",
+        "review"
+      ],
+      "all_required": true,
+      "tokens": 149
+    },
+    {
+      "reference": "LongMedBench",
+      "task": "cross-visit instruction and visit observation",
+      "seed": 6,
+      "expected": [
+        "amended",
+        "review",
+        "second"
+      ],
+      "observed": [
+        "amended",
+        "review"
+      ],
+      "all_required": false,
+      "tokens": 149
+    },
+    {
+      "reference": "MedMemoryBench",
+      "task": "updated instruction",
+      "seed": 7,
+      "expected": [
+        "amended",
+        "review"
+      ],
+      "observed": [
+        "amended",
+        "review"
+      ],
+      "all_required": true,
+      "tokens": 149
+    },
+    {
+      "reference": "MedMemoryBench",
+      "task": "temporal localization",
+      "seed": 7,
+      "expected": [
+        "initial",
+        "review"
+      ],
+      "observed": [
+        "initial",
+        "review"
+      ],
+      "all_required": true,
+      "tokens": 134
+    },
+    {
+      "reference": "ESL-Bench",
+      "task": "lookup before second measurement",
+      "seed": 7,
+      "expected": [
+        "first"
+      ],
+      "observed": [
+        "device",
+        "first"
+      ],
+      "all_required": true,
+      "tokens": 110
+    },
+    {
+      "reference": "ESL-Bench",
+      "task": "trend input pair",
+      "seed": 7,
+      "expected": [
+        "first",
+        "second"
+      ],
+      "observed": [
+        "comment",
+        "device",
+        "first",
+        "second"
+      ],
+      "all_required": true,
+      "tokens": 225
+    },
+    {
+      "reference": "ESL-Bench",
+      "task": "explanation input pair",
+      "seed": 7,
+      "expected": [
+        "comment",
+        "device"
+      ],
+      "observed": [
+        "comment",
+        "device",
+        "first",
+        "second"
+      ],
+      "all_required": true,
+      "tokens": 225
+    },
+    {
+      "reference": "LongMedBench",
+      "task": "cross-visit documented instruction",
+      "seed": 7,
+      "expected": [
+        "amended",
+        "review"
+      ],
+      "observed": [
+        "amended",
+        "review"
+      ],
+      "all_required": true,
+      "tokens": 149
+    },
+    {
+      "reference": "LongMedBench",
+      "task": "cross-visit instruction and visit observation",
+      "seed": 7,
+      "expected": [
+        "amended",
+        "review",
+        "second"
+      ],
+      "observed": [
+        "amended",
+        "review"
+      ],
+      "all_required": false,
+      "tokens": 149
+    }
+  ]
+}

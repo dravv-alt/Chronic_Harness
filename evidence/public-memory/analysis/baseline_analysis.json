@@ -1,0 +1,785 @@
+{
+  "verified_sha256": {
+    "longmemeval_s_cleaned.json": "d6f21ea9d60a0d56f34a05b609c79c88a451d2ae03597821ea3d5a9678c3a442",
+    "locomo10.json": "79fa87e90f04081343b8c8debecb80a9a6842b76a7aa537dc9fdf651ea698ff4",
+    "accurate.parquet": "56c3cd80fb6731a3e53cd1a6be3148f54df60ff2d290ee50e28f8acebf9655c1"
+  },
+  "total_public_trials": 2133,
+  "by_benchmark_metric": {
+    "LoCoMo/all_gold_evidence": {
+      "n": 1533,
+      "success": 611,
+      "rate": 0.3986,
+      "wilson_95": [
+        0.3743,
+        0.4233
+      ],
+      "mean_tokens": 492.28,
+      "median_tokens": 495,
+      "p95_tokens": 512,
+      "mean_returned": 6.526,
+      "empty_packets": 0,
+      "truncated_queries": 0,
+      "any_hit_count": 740,
+      "any_hit_rate": 0.4827,
+      "total_gold": 2350,
+      "total_hits": 778,
+      "micro_recall": 0.3311,
+      "macro_recall": 0.4342,
+      "micro_precision": 0.0778,
+      "cluster_bootstrap_95": [
+        0.3844,
+        0.4141
+      ]
+    },
+    "LongMemEval-S/all_gold_evidence": {
+      "n": 470,
+      "success": 317,
+      "rate": 0.6745,
+      "wilson_95": [
+        0.6308,
+        0.7153
+      ],
+      "mean_tokens": 492.15,
+      "median_tokens": 497,
+      "p95_tokens": 511,
+      "mean_returned": 2.768,
+      "empty_packets": 0,
+      "truncated_queries": 22,
+      "any_hit_count": 426,
+      "any_hit_rate": 0.9064,
+      "total_gold": 890,
+      "total_hits": 639,
+      "micro_recall": 0.718,
+      "macro_recall": 0.7866,
+      "micro_precision": 0.4912
+    },
+    "LongMemEval-S/empty_packet_on_unanswerable": {
+      "n": 30,
+      "success": 0,
+      "rate": 0.0,
+      "wilson_95": [
+        0.0,
+        0.1135
+      ],
+      "mean_tokens": 490.03,
+      "median_tokens": 496,
+      "p95_tokens": 511,
+      "mean_returned": 2.967,
+      "empty_packets": 0,
+      "truncated_queries": 0,
+      "any_hit_count": 27,
+      "any_hit_rate": 0.9,
+      "total_gold": 58,
+      "total_hits": 37,
+      "micro_recall": 0.6379,
+      "macro_recall": 0.675,
+      "micro_precision": 0.4157
+    },
+    "MemoryAgentBench/gold_string_in_evidence": {
+      "n": 100,
+      "success": 84,
+      "rate": 0.84,
+      "wilson_95": [
+        0.7558,
+        0.899
+      ],
+      "mean_tokens": 477.82,
+      "median_tokens": 485,
+      "p95_tokens": 511,
+      "mean_returned": 2.72,
+      "empty_packets": 0,
+      "truncated_queries": 0,
+      "micro_precision": 0.0
+    }
+  },
+  "longmemeval_s": {
+    "by_category": {
+      "knowledge-update": {
+        "n": 72,
+        "success": 57,
+        "rate": 0.7917,
+        "wilson_95": [
+          0.6843,
+          0.8695
+        ],
+        "mean_tokens": 495.56,
+        "median_tokens": 498,
+        "p95_tokens": 512,
+        "mean_returned": 2.819,
+        "empty_packets": 0,
+        "truncated_queries": 0,
+        "any_hit_count": 71,
+        "any_hit_rate": 0.9861,
+        "total_gold": 144,
+        "total_hits": 128,
+        "micro_recall": 0.8889,
+        "macro_recall": 0.8889,
+        "micro_precision": 0.6305
+      },
+      "multi-session": {
+        "n": 121,
+        "success": 47,
+        "rate": 0.3884,
+        "wilson_95": [
+          0.3063,
+          0.4774
+        ],
+        "mean_tokens": 492.02,
+        "median_tokens": 498,
+        "p95_tokens": 511,
+        "mean_returned": 2.76,
+        "empty_packets": 0,
+        "truncated_queries": 0,
+        "any_hit_count": 110,
+        "any_hit_rate": 0.9091,
+        "total_gold": 316,
+        "total_hits": 186,
+        "micro_recall": 0.5886,
+        "macro_recall": 0.6428,
+        "micro_precision": 0.5569
+      },
+      "single-session-assistant": {
+        "n": 56,
+        "success": 54,
+        "rate": 0.9643,
+        "wilson_95": [
+          0.8788,
+          0.9902
+        ],
+        "mean_tokens": 495.3,
+        "median_tokens": 501,
+        "p95_tokens": 511,
+        "mean_returned": 1.929,
+        "empty_packets": 0,
+        "truncated_queries": 19,
+        "any_hit_count": 54,
+        "any_hit_rate": 0.9643,
+        "total_gold": 56,
+        "total_hits": 54,
+        "micro_recall": 0.9643,
+        "macro_recall": 0.9643,
+        "micro_precision": 0.5
+      },
+      "single-session-preference": {
+        "n": 30,
+        "success": 15,
+        "rate": 0.5,
+        "wilson_95": [
+          0.3315,
+          0.6685
+        ],
+        "mean_tokens": 495.87,
+        "median_tokens": 501,
+        "p95_tokens": 512,
+        "mean_returned": 3.6,
+        "empty_packets": 0,
+        "truncated_queries": 0,
+        "any_hit_count": 15,
+        "any_hit_rate": 0.5,
+        "total_gold": 30,
+        "total_hits": 15,
+        "micro_recall": 0.5,
+        "macro_recall": 0.5,
+        "micro_precision": 0.1389
+      },
+      "single-session-user": {
+        "n": 64,
+        "success": 62,
+        "rate": 0.9688,
+        "wilson_95": [
+          0.893,
+          0.9914
+        ],
+        "mean_tokens": 488.0,
+        "median_tokens": 492,
+        "p95_tokens": 510,
+        "mean_returned": 2.688,
+        "empty_packets": 0,
+        "truncated_queries": 0,
+        "any_hit_count": 62,
+        "any_hit_rate": 0.9688,
+        "total_gold": 64,
+        "total_hits": 62,
+        "micro_recall": 0.9688,
+        "macro_recall": 0.9688,
+        "micro_precision": 0.3605
+      },
+      "temporal-reasoning": {
+        "n": 127,
+        "success": 82,
+        "rate": 0.6457,
+        "wilson_95": [
+          0.5593,
+          0.7235
+        ],
+        "mean_tokens": 490.17,
+        "median_tokens": 496,
+        "p95_tokens": 511,
+        "mean_returned": 2.961,
+        "empty_packets": 0,
+        "truncated_queries": 3,
+        "any_hit_count": 114,
+        "any_hit_rate": 0.8976,
+        "total_gold": 280,
+        "total_hits": 194,
+        "micro_recall": 0.6929,
+        "macro_recall": 0.763,
+        "micro_precision": 0.516
+      },
+      "unanswerable": {
+        "n": 30,
+        "success": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.1135
+        ],
+        "mean_tokens": 490.03,
+        "median_tokens": 496,
+        "p95_tokens": 511,
+        "mean_returned": 2.967,
+        "empty_packets": 0,
+        "truncated_queries": 0,
+        "any_hit_count": 27,
+        "any_hit_rate": 0.9,
+        "total_gold": 58,
+        "total_hits": 37,
+        "micro_recall": 0.6379,
+        "macro_recall": 0.675,
+        "micro_precision": 0.4157
+      }
+    },
+    "answerable_by_gold_cardinality": {
+      "gold_eq_1": {
+        "n": 170,
+        "success": 149,
+        "rate": 0.8765,
+        "wilson_95": [
+          0.8185,
+          0.9178
+        ],
+        "mean_tokens": 492.07,
+        "median_tokens": 496,
+        "p95_tokens": 512,
+        "mean_returned": 2.671,
+        "empty_packets": 0,
+        "truncated_queries": 19,
+        "any_hit_count": 149,
+        "any_hit_rate": 0.8765,
+        "total_gold": 170,
+        "total_hits": 149,
+        "micro_recall": 0.8765,
+        "macro_recall": 0.8765,
+        "micro_precision": 0.3282
+      },
+      "gold_ge_2": {
+        "n": 300,
+        "success": 168,
+        "rate": 0.56,
+        "wilson_95": [
+          0.5034,
+          0.6151
+        ],
+        "mean_tokens": 492.2,
+        "median_tokens": 498,
+        "p95_tokens": 511,
+        "mean_returned": 2.823,
+        "empty_packets": 0,
+        "truncated_queries": 3,
+        "any_hit_count": 277,
+        "any_hit_rate": 0.9233,
+        "total_gold": 720,
+        "total_hits": 490,
+        "micro_recall": 0.6806,
+        "macro_recall": 0.7356,
+        "micro_precision": 0.5785
+      }
+    },
+    "answerable_by_truncation": {
+      "truncated_false": {
+        "n": 448,
+        "success": 296,
+        "rate": 0.6607,
+        "wilson_95": [
+          0.6157,
+          0.703
+        ],
+        "mean_tokens": 492.03,
+        "median_tokens": 497,
+        "p95_tokens": 511,
+        "mean_returned": 2.81,
+        "empty_packets": 0,
+        "truncated_queries": 0,
+        "any_hit_count": 404,
+        "any_hit_rate": 0.9018,
+        "total_gold": 863,
+        "total_hits": 613,
+        "micro_recall": 0.7103,
+        "macro_recall": 0.7768,
+        "micro_precision": 0.4869
+      },
+      "truncated_true": {
+        "n": 22,
+        "success": 21,
+        "rate": 0.9545,
+        "wilson_95": [
+          0.782,
+          0.9919
+        ],
+        "mean_tokens": 494.64,
+        "median_tokens": 501,
+        "p95_tokens": 509,
+        "mean_returned": 1.909,
+        "empty_packets": 0,
+        "truncated_queries": 22,
+        "any_hit_count": 22,
+        "any_hit_rate": 1.0,
+        "total_gold": 27,
+        "total_hits": 26,
+        "micro_recall": 0.963,
+        "macro_recall": 0.9848,
+        "micro_precision": 0.619
+      }
+    }
+  },
+  "locomo": {
+    "by_category": {
+      "1": {
+        "n": 280,
+        "success": 11,
+        "rate": 0.0393,
+        "wilson_95": [
+          0.0221,
+          0.069
+        ],
+        "mean_tokens": 491.73,
+        "median_tokens": 495,
+        "p95_tokens": 512,
+        "mean_returned": 6.493,
+        "empty_packets": 0,
+        "truncated_queries": 0,
+        "any_hit_count": 86,
+        "any_hit_rate": 0.3071,
+        "total_gold": 873,
+        "total_hits": 111,
+        "micro_recall": 0.1271,
+        "macro_recall": 0.1404,
+        "micro_precision": 0.0611,
+        "cluster_bootstrap_95": [
+          0.0233,
+          0.0549
+        ]
+      },
+      "2": {
+        "n": 320,
+        "success": 159,
+        "rate": 0.4969,
+        "wilson_95": [
+          0.4425,
+          0.5514
+        ],
+        "mean_tokens": 492.14,
+        "median_tokens": 495,
+        "p95_tokens": 512,
+        "mean_returned": 6.494,
+        "empty_packets": 0,
+        "truncated_queries": 0,
+        "any_hit_count": 177,
+        "any_hit_rate": 0.5531,
+        "total_gold": 374,
+        "total_hits": 182,
+        "micro_recall": 0.4866,
+        "macro_recall": 0.5247,
+        "micro_precision": 0.0876,
+        "cluster_bootstrap_95": [
+          0.4353,
+          0.5627
+        ]
+      },
+      "3": {
+        "n": 92,
+        "success": 10,
+        "rate": 0.1087,
+        "wilson_95": [
+          0.0601,
+          0.1886
+        ],
+        "mean_tokens": 494.96,
+        "median_tokens": 501,
+        "p95_tokens": 512,
+        "mean_returned": 6.554,
+        "empty_packets": 0,
+        "truncated_queries": 0,
+        "any_hit_count": 25,
+        "any_hit_rate": 0.2717,
+        "total_gold": 208,
+        "total_hits": 27,
+        "micro_recall": 0.1298,
+        "macro_recall": 0.1797,
+        "micro_precision": 0.0448,
+        "cluster_bootstrap_95": [
+          0.025,
+          0.1979
+        ]
+      },
+      "4": {
+        "n": 841,
+        "success": 431,
+        "rate": 0.5125,
+        "wilson_95": [
+          0.4787,
+          0.5461
+        ],
+        "mean_tokens": 492.22,
+        "median_tokens": 494,
+        "p95_tokens": 512,
+        "mean_returned": 6.546,
+        "empty_packets": 0,
+        "truncated_queries": 0,
+        "any_hit_count": 452,
+        "any_hit_rate": 0.5375,
+        "total_gold": 895,
+        "total_hits": 458,
+        "micro_recall": 0.5117,
+        "macro_recall": 0.5254,
+        "micro_precision": 0.0832,
+        "cluster_bootstrap_95": [
+          0.479,
+          0.5486
+        ]
+      }
+    },
+    "by_conversation": {
+      "conv-26": {
+        "n": 150,
+        "success": 58,
+        "rate": 0.3867,
+        "wilson_95": [
+          0.3125,
+          0.4665
+        ],
+        "mean_tokens": 492.58,
+        "median_tokens": 496,
+        "p95_tokens": 512,
+        "mean_returned": 6.453,
+        "empty_packets": 0,
+        "truncated_queries": 0,
+        "any_hit_count": 68,
+        "any_hit_rate": 0.4533,
+        "total_gold": 203,
+        "total_hits": 68,
+        "micro_recall": 0.335,
+        "macro_recall": 0.4167,
+        "micro_precision": 0.0702
+      },
+      "conv-30": {
+        "n": 81,
+        "success": 37,
+        "rate": 0.4568,
+        "wilson_95": [
+          0.3527,
+          0.5648
+        ],
+        "mean_tokens": 488.8,
+        "median_tokens": 489,
+        "p95_tokens": 511,
+        "mean_returned": 6.481,
+        "empty_packets": 0,
+        "truncated_queries": 0,
+        "any_hit_count": 41,
+        "any_hit_rate": 0.5062,
+        "total_gold": 106,
+        "total_hits": 43,
+        "micro_recall": 0.4057,
+        "macro_recall": 0.4767,
+        "micro_precision": 0.0819
+      },
+      "conv-41": {
+        "n": 152,
+        "success": 60,
+        "rate": 0.3947,
+        "wilson_95": [
+          0.3205,
+          0.4741
+        ],
+        "mean_tokens": 491.93,
+        "median_tokens": 495,
+        "p95_tokens": 512,
+        "mean_returned": 6.441,
+        "empty_packets": 0,
+        "truncated_queries": 0,
+        "any_hit_count": 78,
+        "any_hit_rate": 0.5132,
+        "total_gold": 210,
+        "total_hits": 79,
+        "micro_recall": 0.3762,
+        "macro_recall": 0.4438,
+        "micro_precision": 0.0807
+      },
+      "conv-42": {
+        "n": 198,
+        "success": 82,
+        "rate": 0.4141,
+        "wilson_95": [
+          0.3478,
+          0.4837
+        ],
+        "mean_tokens": 492.42,
+        "median_tokens": 495,
+        "p95_tokens": 512,
+        "mean_returned": 6.616,
+        "empty_packets": 0,
+        "truncated_queries": 0,
+        "any_hit_count": 97,
+        "any_hit_rate": 0.4899,
+        "total_gold": 303,
+        "total_hits": 106,
+        "micro_recall": 0.3498,
+        "macro_recall": 0.4463,
+        "micro_precision": 0.0809
+      },
+      "conv-43": {
+        "n": 178,
+        "success": 78,
+        "rate": 0.4382,
+        "wilson_95": [
+          0.3674,
+          0.5116
+        ],
+        "mean_tokens": 493.71,
+        "median_tokens": 495,
+        "p95_tokens": 512,
+        "mean_returned": 6.517,
+        "empty_packets": 0,
+        "truncated_queries": 0,
+        "any_hit_count": 93,
+        "any_hit_rate": 0.5225,
+        "total_gold": 277,
+        "total_hits": 96,
+        "micro_recall": 0.3466,
+        "macro_recall": 0.4757,
+        "micro_precision": 0.0828
+      },
+      "conv-44": {
+        "n": 123,
+        "success": 44,
+        "rate": 0.3577,
+        "wilson_95": [
+          0.2785,
+          0.4456
+        ],
+        "mean_tokens": 491.04,
+        "median_tokens": 491,
+        "p95_tokens": 512,
+        "mean_returned": 6.325,
+        "empty_packets": 0,
+        "truncated_queries": 0,
+        "any_hit_count": 52,
+        "any_hit_rate": 0.4228,
+        "total_gold": 203,
+        "total_hits": 53,
+        "micro_recall": 0.2611,
+        "macro_recall": 0.3834,
+        "micro_precision": 0.0681
+      },
+      "conv-47": {
+        "n": 149,
+        "success": 57,
+        "rate": 0.3826,
+        "wilson_95": [
+          0.3084,
+          0.4626
+        ],
+        "mean_tokens": 494.08,
+        "median_tokens": 499,
+        "p95_tokens": 512,
+        "mean_returned": 6.859,
+        "empty_packets": 0,
+        "truncated_queries": 0,
+        "any_hit_count": 65,
+        "any_hit_rate": 0.4362,
+        "total_gold": 200,
+        "total_hits": 67,
+        "micro_recall": 0.335,
+        "macro_recall": 0.4066,
+        "micro_precision": 0.0656
+      },
+      "conv-48": {
+        "n": 191,
+        "success": 78,
+        "rate": 0.4084,
+        "wilson_95": [
+          0.3411,
+          0.4792
+        ],
+        "mean_tokens": 491.85,
+        "median_tokens": 495,
+        "p95_tokens": 512,
+        "mean_returned": 6.89,
+        "empty_packets": 0,
+        "truncated_queries": 0,
+        "any_hit_count": 102,
+        "any_hit_rate": 0.534,
+        "total_gold": 292,
+        "total_hits": 109,
+        "micro_recall": 0.3733,
+        "macro_recall": 0.4623,
+        "micro_precision": 0.0828
+      },
+      "conv-49": {
+        "n": 156,
+        "success": 58,
+        "rate": 0.3718,
+        "wilson_95": [
+          0.2999,
+          0.4499
+        ],
+        "mean_tokens": 492.97,
+        "median_tokens": 497,
+        "p95_tokens": 512,
+        "mean_returned": 6.391,
+        "empty_packets": 0,
+        "truncated_queries": 0,
+        "any_hit_count": 76,
+        "any_hit_rate": 0.4872,
+        "total_gold": 336,
+        "total_hits": 84,
+        "micro_recall": 0.25,
+        "macro_recall": 0.4131,
+        "micro_precision": 0.0843
+      },
+      "conv-50": {
+        "n": 155,
+        "success": 59,
+        "rate": 0.3806,
+        "wilson_95": [
+          0.308,
+          0.4591
+        ],
+        "mean_tokens": 491.41,
+        "median_tokens": 493,
+        "p95_tokens": 512,
+        "mean_returned": 6.123,
+        "empty_packets": 0,
+        "truncated_queries": 0,
+        "any_hit_count": 68,
+        "any_hit_rate": 0.4387,
+        "total_gold": 220,
+        "total_hits": 73,
+        "micro_recall": 0.3318,
+        "macro_recall": 0.4097,
+        "micro_precision": 0.0769
+      }
+    },
+    "by_gold_cardinality": {
+      "gold_eq_1": {
+        "n": 1122,
+        "success": 597,
+        "rate": 0.5321,
+        "wilson_95": [
+          0.5028,
+          0.5611
+        ],
+        "mean_tokens": 492.26,
+        "median_tokens": 495,
+        "p95_tokens": 512,
+        "mean_returned": 6.518,
+        "empty_packets": 0,
+        "truncated_queries": 0,
+        "any_hit_count": 597,
+        "any_hit_rate": 0.5321,
+        "total_gold": 1122,
+        "total_hits": 597,
+        "micro_recall": 0.5321,
+        "macro_recall": 0.5321,
+        "micro_precision": 0.0816,
+        "cluster_bootstrap_95": [
+          0.5122,
+          0.5537
+        ]
+      },
+      "gold_ge_2": {
+        "n": 411,
+        "success": 14,
+        "rate": 0.0341,
+        "wilson_95": [
+          0.0204,
+          0.0564
+        ],
+        "mean_tokens": 492.33,
+        "median_tokens": 495,
+        "p95_tokens": 512,
+        "mean_returned": 6.547,
+        "empty_packets": 0,
+        "truncated_queries": 0,
+        "any_hit_count": 143,
+        "any_hit_rate": 0.3479,
+        "total_gold": 1228,
+        "total_hits": 181,
+        "micro_recall": 0.1474,
+        "macro_recall": 0.1669,
+        "micro_precision": 0.0673,
+        "cluster_bootstrap_95": [
+          0.0205,
+          0.0483
+        ]
+      }
+    }
+  },
+  "health_analogues": {
+    "ESL-Bench": {
+      "complete": 24,
+      "queries": 24,
+      "tasks": {
+        "explanation input pair": {
+          "complete": 8,
+          "queries": 8,
+          "mean_tokens": 225.0
+        },
+        "lookup before second measurement": {
+          "complete": 8,
+          "queries": 8,
+          "mean_tokens": 110.0
+        },
+        "trend input pair": {
+          "complete": 8,
+          "queries": 8,
+          "mean_tokens": 225.0
+        }
+      }
+    },
+    "LongMedBench": {
+      "complete": 8,
+      "queries": 16,
+      "tasks": {
+        "cross-visit documented instruction": {
+          "complete": 8,
+          "queries": 8,
+          "mean_tokens": 149.0
+        },
+        "cross-visit instruction and visit observation": {
+          "complete": 0,
+          "queries": 8,
+          "mean_tokens": 149.0
+        }
+      }
+    },
+    "MedMemoryBench": {
+      "complete": 16,
+      "queries": 16,
+      "tasks": {
+        "temporal localization": {
+          "complete": 8,
+          "queries": 8,
+          "mean_tokens": 134.0
+        },
+        "updated instruction": {
+          "complete": 8,
+          "queries": 8,
+          "mean_tokens": 149.0
+        }
+      }
+    }
+  }
+}

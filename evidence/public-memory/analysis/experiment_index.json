@@ -1,0 +1,216 @@
+{
+  "vector_backend": {
+    "model": "all-MiniLM-L6-v2",
+    "archive_sha256": "913d7300ceae3b2dbc2c50d1de4baacab4be7b9380491c27fab7418616a16ec3",
+    "provider": "CUDAExecutionProvider",
+    "batch_size": 64,
+    "unique_texts_encoded": 12596,
+    "embedding_batches": 3220,
+    "versions": {
+      "onnxruntime": "1.21.0",
+      "numpy": "1.26.4",
+      "tokenizers": "0.15.2"
+    },
+    "longmemeval_unique_texts_encoded": 192169,
+    "longmemeval_embedding_batches": 3003,
+    "remaining_datasets_unique_texts_encoded": 12596
+  },
+  "PB-LME-01": {
+    "benchmark": "LongMemEval-S (cleaned)",
+    "source_file": "longmemeval_s_cleaned.json",
+    "sha256": "d6f21ea9d60a0d56f34a05b609c79c88a451d2ae03597821ea3d5a9678c3a442",
+    "protocol": "adapted retrieval only (observation-flattened, effective=0, recorded=0, role=monitoring)",
+    "methods": [
+      "governed"
+    ],
+    "budgets": [
+      512
+    ],
+    "queries": {
+      "answerable": 470,
+      "unanswerable": 30,
+      "total": 500
+    },
+    "artifact": "evidence/public-memory/summary.json"
+  },
+  "PB-LME-02": {
+    "benchmark": "LongMemEval-S (cleaned)",
+    "source_file": "longmemeval_s_cleaned.json",
+    "sha256": "d6f21ea9d60a0d56f34a05b609c79c88a451d2ae03597821ea3d5a9678c3a442",
+    "protocol": "full 3-method x 4-budget retrieval sweep across all 500 queries",
+    "methods": [
+      "governed",
+      "bm25",
+      "vector"
+    ],
+    "budgets": [
+      256,
+      512,
+      1024,
+      2048
+    ],
+    "queries": {
+      "answerable": 470,
+      "unanswerable": 30,
+      "total": 500
+    },
+    "artifact": "evidence/public-memory/analysis/comparative_summary.json"
+  },
+  "PB-LCM-01": {
+    "benchmark": "LoCoMo (Cat 1-4)",
+    "source_file": "locomo10.json",
+    "sha256": "79fa87e90f04081343b8c8debecb80a9a6842b76a7aa537dc9fdf651ea698ff4",
+    "protocol": "adapted retrieval only (turn-level all_gold_evidence, Cat 5 & unresolvable skipped)",
+    "methods": [
+      "governed"
+    ],
+    "budgets": [
+      512
+    ],
+    "queries": {
+      "evaluated": 1533,
+      "skipped": 453,
+      "total_raw": 1986
+    },
+    "artifact": "evidence/public-memory/summary.json"
+  },
+  "PB-LCM-02": {
+    "benchmark": "LoCoMo (Cat 1-4)",
+    "source_file": "locomo10.json",
+    "sha256": "79fa87e90f04081343b8c8debecb80a9a6842b76a7aa537dc9fdf651ea698ff4",
+    "protocol": "full 3-method x 4-budget comparative sweep across all 10 conversations",
+    "methods": [
+      "governed",
+      "bm25",
+      "vector"
+    ],
+    "budgets": [
+      256,
+      512,
+      1024,
+      2048
+    ],
+    "queries": {
+      "evaluated": 1533,
+      "conversations": 10
+    },
+    "artifact": "evidence/public-memory/analysis/comparative_summary.json"
+  },
+  "PB-LCM-03": {
+    "benchmark": "LoCoMo (Cat 5 Adversarial)",
+    "source_file": "locomo10.json",
+    "sha256": "79fa87e90f04081343b8c8debecb80a9a6842b76a7aa537dc9fdf651ea698ff4",
+    "protocol": "empty_packet_on_unanswerable abstention diagnostic on Cat 5 adversarial queries",
+    "methods": [
+      "governed",
+      "bm25",
+      "vector"
+    ],
+    "budgets": [
+      256,
+      512,
+      1024,
+      2048
+    ],
+    "queries": {
+      "evaluated": 446,
+      "conversations": 10
+    },
+    "artifact": "evidence/public-memory/analysis/comparative_summary.json"
+  },
+  "PB-MAB-01": {
+    "benchmark": "MemoryAgentBench (Accurate Retrieval: ruler_qa1_197K)",
+    "source_file": "accurate.parquet",
+    "sha256": "56c3cd80fb6731a3e53cd1a6be3148f54df60ff2d290ee50e28f8acebf9655c1",
+    "protocol": "adapted retrieval only (gold_string_in_evidence, word-boundary match)",
+    "methods": [
+      "governed"
+    ],
+    "budgets": [
+      512
+    ],
+    "queries": {
+      "evaluated": 100
+    },
+    "artifact": "evidence/public-memory/summary.json"
+  },
+  "PB-MAB-02": {
+    "benchmark": "MemoryAgentBench (Accurate Retrieval: ruler_qa1_197K)",
+    "source_file": "accurate.parquet",
+    "sha256": "56c3cd80fb6731a3e53cd1a6be3148f54df60ff2d290ee50e28f8acebf9655c1",
+    "protocol": "full 3-method x 4-budget comparative sweep on single-hop QA (1,204 docs)",
+    "methods": [
+      "governed",
+      "bm25",
+      "vector"
+    ],
+    "budgets": [
+      256,
+      512,
+      1024,
+      2048
+    ],
+    "queries": {
+      "evaluated": 100
+    },
+    "artifact": "evidence/public-memory/analysis/comparative_summary.json"
+  },
+  "PB-MAB-03": {
+    "benchmark": "MemoryAgentBench (Accurate Retrieval: ruler_qa2_421K)",
+    "source_file": "accurate.parquet",
+    "sha256": "56c3cd80fb6731a3e53cd1a6be3148f54df60ff2d290ee50e28f8acebf9655c1",
+    "protocol": "full 3-method x 4-budget multi-hop extension (3,307 docs) with binary/entity split",
+    "methods": [
+      "governed",
+      "bm25",
+      "vector"
+    ],
+    "budgets": [
+      256,
+      512,
+      1024,
+      2048
+    ],
+    "queries": {
+      "evaluated": 100,
+      "binary_yes_no": 12,
+      "non_binary_entity": 88
+    },
+    "artifact": "evidence/public-memory/analysis/comparative_summary.json"
+  },
+  "HA-01": {
+    "benchmark": "Team-Authored Healthcare Analogues (MedMemoryBench, ESL-Bench, LongMedBench)",
+    "source_file": "scripts/health_protocol_eval.py",
+    "protocol": "locally authored evidence coverage only (8 seeds x 7 tasks)",
+    "methods": [
+      "governed"
+    ],
+    "budgets": [
+      256
+    ],
+    "queries": {
+      "evaluated": 56
+    },
+    "artifact": "evidence/public-memory/health-analogues.json"
+  },
+  "HA-02": {
+    "benchmark": "Team-Authored Healthcare Analogues (Comparative)",
+    "source_file": "scripts/analyze_public_benchmarks.py",
+    "protocol": "4-method x 2-budget comparative run across the 8 seeds x 7 tasks",
+    "methods": [
+      "governed",
+      "bm25",
+      "ablation",
+      "vector"
+    ],
+    "budgets": [
+      256,
+      512
+    ],
+    "queries": {
+      "evaluated": 56,
+      "runs": 448
+    },
+    "artifact": "evidence/public-memory/analysis/health_comparative.json"
+  }
+}

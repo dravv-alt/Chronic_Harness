@@ -1,0 +1,38 @@
+[
+  {
+    "months": 6,
+    "simulated_days": 175,
+    "temporal_checks": 12,
+    "temporal_failures": 8,
+    "believed_at_checks": 12,
+    "believed_at_failures": 0,
+    "recall_bundle_verified": true,
+    "history_tokens": 685,
+    "governed_tokens": 500,
+    "expected_actions": "N/A (no task scheduler/outbox worker in carememory)"
+  },
+  {
+    "months": 12,
+    "simulated_days": 355,
+    "temporal_checks": 24,
+    "temporal_failures": 20,
+    "believed_at_checks": 24,
+    "believed_at_failures": 0,
+    "recall_bundle_verified": true,
+    "history_tokens": 1297,
+    "governed_tokens": 500,
+    "expected_actions": "N/A (no task scheduler/outbox worker in carememory)"
+  },
+  {
+    "months": 24,
+    "simulated_days": 715,
+    "temporal_checks": 48,
+    "temporal_failures": 44,
+    "believed_at_checks": 48,
+    "believed_at_failures": 0,
+    "recall_bundle_verified": true,
+    "history_tokens": 2521,
+    "governed_tokens": 500,
+    "expected_actions": "N/A (no task scheduler/outbox worker in carememory)"
+  }
+]

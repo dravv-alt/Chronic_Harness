@@ -1,0 +1,5194 @@
+{
+  "experiment_id": "HA-02",
+  "architecture": "carememory (eRST-GraphRAG)",
+  "summary": {
+    "eRST@256": {
+      "ESL-Bench": {
+        "complete": 16,
+        "queries": 24,
+        "mean_tokens": 230.67
+      },
+      "LongMedBench": {
+        "complete": 8,
+        "queries": 16,
+        "mean_tokens": 216
+      },
+      "MedMemoryBench": {
+        "complete": 8,
+        "queries": 16,
+        "mean_tokens": 220.69
+      }
+    },
+    "eRST@512": {
+      "ESL-Bench": {
+        "complete": 24,
+        "queries": 24,
+        "mean_tokens": 483.92
+      },
+      "LongMedBench": {
+        "complete": 16,
+        "queries": 16,
+        "mean_tokens": 500.25
+      },
+      "MedMemoryBench": {
+        "complete": 8,
+        "queries": 16,
+        "mean_tokens": 448.62
+      }
+    },
+    "eRST_no_closure@256": {
+      "ESL-Bench": {
+        "complete": 16,
+        "queries": 24,
+        "mean_tokens": 214
+      },
+      "LongMedBench": {
+        "complete": 0,
+        "queries": 16,
+        "mean_tokens": 249.69
+      },
+      "MedMemoryBench": {
+        "complete": 0,
+        "queries": 16,
+        "mean_tokens": 239.38
+      }
+    },
+    "eRST_no_closure@512": {
+      "ESL-Bench": {
+        "complete": 24,
+        "queries": 24,
+        "mean_tokens": 472.92
+      },
+      "LongMedBench": {
+        "complete": 0,
+        "queries": 16,
+        "mean_tokens": 500.69
+      },
+      "MedMemoryBench": {
+        "complete": 0,
+        "queries": 16,
+        "mean_tokens": 454.25
+      }
+    }
+  },
+  "task_breakdown": {
+    "eRST@256": {
+      "ESL-Bench :: explanation input pair": {
+        "complete": 0,
+        "queries": 8
+      },
+      "ESL-Bench :: lookup before second measurement": {
+        "complete": 8,
+        "queries": 8
+      },
+      "ESL-Bench :: trend input pair": {
+        "complete": 8,
+        "queries": 8
+      },
+      "LongMedBench :: cross-visit documented instruction": {
+        "complete": 8,
+        "queries": 8
+      },
+      "LongMedBench :: cross-visit instruction and visit observation": {
+        "complete": 0,
+        "queries": 8
+      },
+      "MedMemoryBench :: temporal localization": {
+        "complete": 0,
+        "queries": 8
+      },
+      "MedMemoryBench :: updated instruction": {
+        "complete": 8,
+        "queries": 8
+      }
+    },
+    "eRST@512": {
+      "ESL-Bench :: explanation input pair": {
+        "complete": 8,
+        "queries": 8
+      },
+      "ESL-Bench :: lookup before second measurement": {
+        "complete": 8,
+        "queries": 8
+      },
+      "ESL-Bench :: trend input pair": {
+        "complete": 8,
+        "queries": 8
+      },
+      "LongMedBench :: cross-visit documented instruction": {
+        "complete": 8,
+        "queries": 8
+      },
+      "LongMedBench :: cross-visit instruction and visit observation": {
+        "complete": 8,
+        "queries": 8
+      },
+      "MedMemoryBench :: temporal localization": {
+        "complete": 0,
+        "queries": 8
+      },
+      "MedMemoryBench :: updated instruction": {
+        "complete": 8,
+        "queries": 8
+      }
+    },
+    "eRST_no_closure@256": {
+      "ESL-Bench :: explanation input pair": {
+        "complete": 0,
+        "queries": 8
+      },
+      "ESL-Bench :: lookup before second measurement": {
+        "complete": 8,
+        "queries": 8
+      },
+      "ESL-Bench :: trend input pair": {
+        "complete": 8,
+        "queries": 8
+      },
+      "LongMedBench :: cross-visit documented instruction": {
+        "complete": 0,
+        "queries": 8
+      },
+      "LongMedBench :: cross-visit instruction and visit observation": {
+        "complete": 0,
+        "queries": 8
+      },
+      "MedMemoryBench :: temporal localization": {
+        "complete": 0,
+        "queries": 8
+      },
+      "MedMemoryBench :: updated instruction": {
+        "complete": 0,
+        "queries": 8
+      }
+    },
+    "eRST_no_closure@512": {
+      "ESL-Bench :: explanation input pair": {
+        "complete": 8,
+        "queries": 8
+      },
+      "ESL-Bench :: lookup before second measurement": {
+        "complete": 8,
+        "queries": 8
+      },
+      "ESL-Bench :: trend input pair": {
+        "complete": 8,
+        "queries": 8
+      },
+      "LongMedBench :: cross-visit documented instruction": {
+        "complete": 0,
+        "queries": 8
+      },
+      "LongMedBench :: cross-visit instruction and visit observation": {
+        "complete": 0,
+        "queries": 8
+      },
+      "MedMemoryBench :: temporal localization": {
+        "complete": 0,
+        "queries": 8
+      },
+      "MedMemoryBench :: updated instruction": {
+        "complete": 0,
+        "queries": 8
+      }
+    }
+  },
+  "trials": [
+    {
+      "experiment_id": "HA-02",
+      "reference": "MedMemoryBench",
+      "task": "updated instruction",
+      "seed": 0,
+      "method": "eRST",
+      "budget": 256,
+      "all_required": true,
+      "tokens": 216,
+      "expected": [
+        "amended",
+        "review"
+      ],
+      "observed": [
+        "amended",
+        "quotation",
+        "review"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "MedMemoryBench",
+      "task": "temporal localization",
+      "seed": 0,
+      "method": "eRST",
+      "budget": 256,
+      "all_required": false,
+      "tokens": 206,
+      "expected": [
+        "initial",
+        "review"
+      ],
+      "observed": [
+        "routine-0",
+        "routine-11",
+        "routine-7",
+        "routine-8"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "ESL-Bench",
+      "task": "lookup before second measurement",
+      "seed": 0,
+      "method": "eRST",
+      "budget": 256,
+      "all_required": true,
+      "tokens": 231,
+      "expected": [
+        "first"
+      ],
+      "observed": [
+        "amended",
+        "device",
+        "first",
+        "review"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "ESL-Bench",
+      "task": "trend input pair",
+      "seed": 0,
+      "method": "eRST",
+      "budget": 256,
+      "all_required": true,
+      "tokens": 230,
+      "expected": [
+        "first",
+        "second"
+      ],
+      "observed": [
+        "amended",
+        "first",
+        "review",
+        "second"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "ESL-Bench",
+      "task": "explanation input pair",
+      "seed": 0,
+      "method": "eRST",
+      "budget": 256,
+      "all_required": false,
+      "tokens": 231,
+      "expected": [
+        "comment",
+        "device"
+      ],
+      "observed": [
+        "amended",
+        "device",
+        "review",
+        "second"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "LongMedBench",
+      "task": "cross-visit documented instruction",
+      "seed": 0,
+      "method": "eRST",
+      "budget": 256,
+      "all_required": true,
+      "tokens": 216,
+      "expected": [
+        "amended",
+        "review"
+      ],
+      "observed": [
+        "amended",
+        "quotation",
+        "review"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "LongMedBench",
+      "task": "cross-visit instruction and visit observation",
+      "seed": 0,
+      "method": "eRST",
+      "budget": 256,
+      "all_required": false,
+      "tokens": 216,
+      "expected": [
+        "amended",
+        "review",
+        "second"
+      ],
+      "observed": [
+        "amended",
+        "quotation",
+        "review"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "MedMemoryBench",
+      "task": "updated instruction",
+      "seed": 0,
+      "method": "eRST",
+      "budget": 512,
+      "all_required": true,
+      "tokens": 512,
+      "expected": [
+        "amended",
+        "review"
+      ],
+      "observed": [
+        "amended",
+        "first",
+        "quotation",
+        "review",
+        "routine-0",
+        "routine-1",
+        "routine-10",
+        "routine-2",
+        "routine-3"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "MedMemoryBench",
+      "task": "temporal localization",
+      "seed": 0,
+      "method": "eRST",
+      "budget": 512,
+      "all_required": false,
+      "tokens": 310,
+      "expected": [
+        "initial",
+        "review"
+      ],
+      "observed": [
+        "handoff-report",
+        "review",
+        "routine-0",
+        "routine-11",
+        "routine-7",
+        "routine-8"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "ESL-Bench",
+      "task": "lookup before second measurement",
+      "seed": 0,
+      "method": "eRST",
+      "budget": 512,
+      "all_required": true,
+      "tokens": 493,
+      "expected": [
+        "first"
+      ],
+      "observed": [
+        "amended",
+        "device",
+        "first",
+        "review",
+        "routine-11",
+        "routine-6",
+        "routine-7",
+        "routine-8",
+        "routine-9"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "ESL-Bench",
+      "task": "trend input pair",
+      "seed": 0,
+      "method": "eRST",
+      "budget": 512,
+      "all_required": true,
+      "tokens": 480,
+      "expected": [
+        "first",
+        "second"
+      ],
+      "observed": [
+        "amended",
+        "comment",
+        "device",
+        "first",
+        "review",
+        "routine-11",
+        "routine-7",
+        "routine-8",
+        "second"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "ESL-Bench",
+      "task": "explanation input pair",
+      "seed": 0,
+      "method": "eRST",
+      "budget": 512,
+      "all_required": true,
+      "tokens": 480,
+      "expected": [
+        "comment",
+        "device"
+      ],
+      "observed": [
+        "amended",
+        "comment",
+        "device",
+        "first",
+        "review",
+        "routine-11",
+        "routine-7",
+        "routine-8",
+        "second"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "LongMedBench",
+      "task": "cross-visit documented instruction",
+      "seed": 0,
+      "method": "eRST",
+      "budget": 512,
+      "all_required": true,
+      "tokens": 512,
+      "expected": [
+        "amended",
+        "review"
+      ],
+      "observed": [
+        "amended",
+        "first",
+        "quotation",
+        "review",
+        "routine-0",
+        "routine-1",
+        "routine-10",
+        "routine-2",
+        "routine-3"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "LongMedBench",
+      "task": "cross-visit instruction and visit observation",
+      "seed": 0,
+      "method": "eRST",
+      "budget": 512,
+      "all_required": true,
+      "tokens": 505,
+      "expected": [
+        "amended",
+        "review",
+        "second"
+      ],
+      "observed": [
+        "amended",
+        "clinic-referral",
+        "comment",
+        "device",
+        "first",
+        "quotation",
+        "review",
+        "routine-6",
+        "second"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "MedMemoryBench",
+      "task": "updated instruction",
+      "seed": 0,
+      "method": "eRST_no_closure",
+      "budget": 256,
+      "all_required": false,
+      "tokens": 253,
+      "expected": [
+        "amended",
+        "review"
+      ],
+      "observed": [
+        "amended",
+        "quotation",
+        "routine-0",
+        "routine-2"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "MedMemoryBench",
+      "task": "temporal localization",
+      "seed": 0,
+      "method": "eRST_no_closure",
+      "budget": 256,
+      "all_required": false,
+      "tokens": 206,
+      "expected": [
+        "initial",
+        "review"
+      ],
+      "observed": [
+        "routine-0",
+        "routine-11",
+        "routine-7",
+        "routine-8"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "ESL-Bench",
+      "task": "lookup before second measurement",
+      "seed": 0,
+      "method": "eRST_no_closure",
+      "budget": 256,
+      "all_required": true,
+      "tokens": 220,
+      "expected": [
+        "first"
+      ],
+      "observed": [
+        "amended",
+        "device",
+        "first",
+        "routine-11"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "ESL-Bench",
+      "task": "trend input pair",
+      "seed": 0,
+      "method": "eRST_no_closure",
+      "budget": 256,
+      "all_required": true,
+      "tokens": 211,
+      "expected": [
+        "first",
+        "second"
+      ],
+      "observed": [
+        "amended",
+        "device",
+        "first",
+        "second"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "ESL-Bench",
+      "task": "explanation input pair",
+      "seed": 0,
+      "method": "eRST_no_closure",
+      "budget": 256,
+      "all_required": false,
+      "tokens": 211,
+      "expected": [
+        "comment",
+        "device"
+      ],
+      "observed": [
+        "amended",
+        "device",
+        "first",
+        "second"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "LongMedBench",
+      "task": "cross-visit documented instruction",
+      "seed": 0,
+      "method": "eRST_no_closure",
+      "budget": 256,
+      "all_required": false,
+      "tokens": 253,
+      "expected": [
+        "amended",
+        "review"
+      ],
+      "observed": [
+        "amended",
+        "quotation",
+        "routine-0",
+        "routine-2"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "LongMedBench",
+      "task": "cross-visit instruction and visit observation",
+      "seed": 0,
+      "method": "eRST_no_closure",
+      "budget": 256,
+      "all_required": false,
+      "tokens": 246,
+      "expected": [
+        "amended",
+        "review",
+        "second"
+      ],
+      "observed": [
+        "amended",
+        "comment",
+        "first",
+        "quotation"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "MedMemoryBench",
+      "task": "updated instruction",
+      "seed": 0,
+      "method": "eRST_no_closure",
+      "budget": 512,
+      "all_required": false,
+      "tokens": 512,
+      "expected": [
+        "amended",
+        "review"
+      ],
+      "observed": [
+        "amended",
+        "quotation",
+        "routine-0",
+        "routine-1",
+        "routine-10",
+        "routine-2",
+        "routine-3",
+        "routine-5",
+        "routine-6"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "MedMemoryBench",
+      "task": "temporal localization",
+      "seed": 0,
+      "method": "eRST_no_closure",
+      "budget": 512,
+      "all_required": false,
+      "tokens": 310,
+      "expected": [
+        "initial",
+        "review"
+      ],
+      "observed": [
+        "handoff-report",
+        "review",
+        "routine-0",
+        "routine-11",
+        "routine-7",
+        "routine-8"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "ESL-Bench",
+      "task": "lookup before second measurement",
+      "seed": 0,
+      "method": "eRST_no_closure",
+      "budget": 512,
+      "all_required": true,
+      "tokens": 483,
+      "expected": [
+        "first"
+      ],
+      "observed": [
+        "amended",
+        "device",
+        "first",
+        "routine-10",
+        "routine-11",
+        "routine-6",
+        "routine-7",
+        "routine-8",
+        "routine-9"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "ESL-Bench",
+      "task": "trend input pair",
+      "seed": 0,
+      "method": "eRST_no_closure",
+      "budget": 512,
+      "all_required": true,
+      "tokens": 470,
+      "expected": [
+        "first",
+        "second"
+      ],
+      "observed": [
+        "amended",
+        "comment",
+        "device",
+        "first",
+        "routine-11",
+        "routine-6",
+        "routine-7",
+        "routine-8",
+        "second"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "ESL-Bench",
+      "task": "explanation input pair",
+      "seed": 0,
+      "method": "eRST_no_closure",
+      "budget": 512,
+      "all_required": true,
+      "tokens": 467,
+      "expected": [
+        "comment",
+        "device"
+      ],
+      "observed": [
+        "amended",
+        "comment",
+        "device",
+        "first",
+        "routine-1",
+        "routine-11",
+        "routine-7",
+        "routine-8",
+        "second"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "LongMedBench",
+      "task": "cross-visit documented instruction",
+      "seed": 0,
+      "method": "eRST_no_closure",
+      "budget": 512,
+      "all_required": false,
+      "tokens": 512,
+      "expected": [
+        "amended",
+        "review"
+      ],
+      "observed": [
+        "amended",
+        "quotation",
+        "routine-0",
+        "routine-1",
+        "routine-10",
+        "routine-2",
+        "routine-3",
+        "routine-5",
+        "routine-6"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "LongMedBench",
+      "task": "cross-visit instruction and visit observation",
+      "seed": 0,
+      "method": "eRST_no_closure",
+      "budget": 512,
+      "all_required": false,
+      "tokens": 495,
+      "expected": [
+        "amended",
+        "review",
+        "second"
+      ],
+      "observed": [
+        "amended",
+        "clinic-referral",
+        "comment",
+        "device",
+        "first",
+        "quotation",
+        "routine-5",
+        "routine-6",
+        "second"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "MedMemoryBench",
+      "task": "updated instruction",
+      "seed": 1,
+      "method": "eRST",
+      "budget": 256,
+      "all_required": true,
+      "tokens": 216,
+      "expected": [
+        "amended",
+        "review"
+      ],
+      "observed": [
+        "amended",
+        "quotation",
+        "review"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "MedMemoryBench",
+      "task": "temporal localization",
+      "seed": 1,
+      "method": "eRST",
+      "budget": 256,
+      "all_required": false,
+      "tokens": 256,
+      "expected": [
+        "initial",
+        "review"
+      ],
+      "observed": [
+        "routine-0",
+        "routine-1",
+        "routine-10",
+        "routine-11",
+        "routine-4"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "ESL-Bench",
+      "task": "lookup before second measurement",
+      "seed": 1,
+      "method": "eRST",
+      "budget": 256,
+      "all_required": true,
+      "tokens": 231,
+      "expected": [
+        "first"
+      ],
+      "observed": [
+        "amended",
+        "device",
+        "first",
+        "review"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "ESL-Bench",
+      "task": "trend input pair",
+      "seed": 1,
+      "method": "eRST",
+      "budget": 256,
+      "all_required": true,
+      "tokens": 230,
+      "expected": [
+        "first",
+        "second"
+      ],
+      "observed": [
+        "amended",
+        "first",
+        "review",
+        "second"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "ESL-Bench",
+      "task": "explanation input pair",
+      "seed": 1,
+      "method": "eRST",
+      "budget": 256,
+      "all_required": false,
+      "tokens": 231,
+      "expected": [
+        "comment",
+        "device"
+      ],
+      "observed": [
+        "amended",
+        "device",
+        "first",
+        "review"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "LongMedBench",
+      "task": "cross-visit documented instruction",
+      "seed": 1,
+      "method": "eRST",
+      "budget": 256,
+      "all_required": true,
+      "tokens": 216,
+      "expected": [
+        "amended",
+        "review"
+      ],
+      "observed": [
+        "amended",
+        "quotation",
+        "review"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "LongMedBench",
+      "task": "cross-visit instruction and visit observation",
+      "seed": 1,
+      "method": "eRST",
+      "budget": 256,
+      "all_required": false,
+      "tokens": 216,
+      "expected": [
+        "amended",
+        "review",
+        "second"
+      ],
+      "observed": [
+        "amended",
+        "quotation",
+        "review"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "MedMemoryBench",
+      "task": "updated instruction",
+      "seed": 1,
+      "method": "eRST",
+      "budget": 512,
+      "all_required": true,
+      "tokens": 509,
+      "expected": [
+        "amended",
+        "review"
+      ],
+      "observed": [
+        "amended",
+        "quotation",
+        "review",
+        "routine-0",
+        "routine-1",
+        "routine-10",
+        "routine-3",
+        "routine-6",
+        "second"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "MedMemoryBench",
+      "task": "temporal localization",
+      "seed": 1,
+      "method": "eRST",
+      "budget": 512,
+      "all_required": false,
+      "tokens": 464,
+      "expected": [
+        "initial",
+        "review"
+      ],
+      "observed": [
+        "handoff-report",
+        "review",
+        "routine-0",
+        "routine-1",
+        "routine-10",
+        "routine-11",
+        "routine-12",
+        "routine-4",
+        "routine-9"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "ESL-Bench",
+      "task": "lookup before second measurement",
+      "seed": 1,
+      "method": "eRST",
+      "budget": 512,
+      "all_required": true,
+      "tokens": 494,
+      "expected": [
+        "first"
+      ],
+      "observed": [
+        "amended",
+        "device",
+        "first",
+        "review",
+        "routine-11",
+        "routine-12",
+        "routine-4",
+        "routine-5",
+        "routine-9"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "ESL-Bench",
+      "task": "trend input pair",
+      "seed": 1,
+      "method": "eRST",
+      "budget": 512,
+      "all_required": true,
+      "tokens": 481,
+      "expected": [
+        "first",
+        "second"
+      ],
+      "observed": [
+        "amended",
+        "comment",
+        "device",
+        "first",
+        "review",
+        "routine-11",
+        "routine-12",
+        "routine-9",
+        "second"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "ESL-Bench",
+      "task": "explanation input pair",
+      "seed": 1,
+      "method": "eRST",
+      "budget": 512,
+      "all_required": true,
+      "tokens": 478,
+      "expected": [
+        "comment",
+        "device"
+      ],
+      "observed": [
+        "amended",
+        "comment",
+        "device",
+        "first",
+        "review",
+        "routine-12",
+        "routine-3",
+        "routine-9",
+        "second"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "LongMedBench",
+      "task": "cross-visit documented instruction",
+      "seed": 1,
+      "method": "eRST",
+      "budget": 512,
+      "all_required": true,
+      "tokens": 509,
+      "expected": [
+        "amended",
+        "review"
+      ],
+      "observed": [
+        "amended",
+        "quotation",
+        "review",
+        "routine-0",
+        "routine-1",
+        "routine-10",
+        "routine-3",
+        "routine-6",
+        "second"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "LongMedBench",
+      "task": "cross-visit instruction and visit observation",
+      "seed": 1,
+      "method": "eRST",
+      "budget": 512,
+      "all_required": true,
+      "tokens": 505,
+      "expected": [
+        "amended",
+        "review",
+        "second"
+      ],
+      "observed": [
+        "amended",
+        "clinic-referral",
+        "comment",
+        "device",
+        "first",
+        "quotation",
+        "review",
+        "routine-4",
+        "second"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "MedMemoryBench",
+      "task": "updated instruction",
+      "seed": 1,
+      "method": "eRST_no_closure",
+      "budget": 256,
+      "all_required": false,
+      "tokens": 253,
+      "expected": [
+        "amended",
+        "review"
+      ],
+      "observed": [
+        "amended",
+        "quotation",
+        "routine-0",
+        "routine-10"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "MedMemoryBench",
+      "task": "temporal localization",
+      "seed": 1,
+      "method": "eRST_no_closure",
+      "budget": 256,
+      "all_required": false,
+      "tokens": 256,
+      "expected": [
+        "initial",
+        "review"
+      ],
+      "observed": [
+        "routine-0",
+        "routine-1",
+        "routine-10",
+        "routine-11",
+        "routine-4"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "ESL-Bench",
+      "task": "lookup before second measurement",
+      "seed": 1,
+      "method": "eRST_no_closure",
+      "budget": 256,
+      "all_required": true,
+      "tokens": 220,
+      "expected": [
+        "first"
+      ],
+      "observed": [
+        "amended",
+        "device",
+        "first",
+        "routine-12"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "ESL-Bench",
+      "task": "trend input pair",
+      "seed": 1,
+      "method": "eRST_no_closure",
+      "budget": 256,
+      "all_required": true,
+      "tokens": 211,
+      "expected": [
+        "first",
+        "second"
+      ],
+      "observed": [
+        "amended",
+        "device",
+        "first",
+        "second"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "ESL-Bench",
+      "task": "explanation input pair",
+      "seed": 1,
+      "method": "eRST_no_closure",
+      "budget": 256,
+      "all_required": false,
+      "tokens": 211,
+      "expected": [
+        "comment",
+        "device"
+      ],
+      "observed": [
+        "amended",
+        "device",
+        "first",
+        "second"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "LongMedBench",
+      "task": "cross-visit documented instruction",
+      "seed": 1,
+      "method": "eRST_no_closure",
+      "budget": 256,
+      "all_required": false,
+      "tokens": 253,
+      "expected": [
+        "amended",
+        "review"
+      ],
+      "observed": [
+        "amended",
+        "quotation",
+        "routine-0",
+        "routine-10"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "LongMedBench",
+      "task": "cross-visit instruction and visit observation",
+      "seed": 1,
+      "method": "eRST_no_closure",
+      "budget": 256,
+      "all_required": false,
+      "tokens": 246,
+      "expected": [
+        "amended",
+        "review",
+        "second"
+      ],
+      "observed": [
+        "amended",
+        "comment",
+        "quotation",
+        "second"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "MedMemoryBench",
+      "task": "updated instruction",
+      "seed": 1,
+      "method": "eRST_no_closure",
+      "budget": 512,
+      "all_required": false,
+      "tokens": 506,
+      "expected": [
+        "amended",
+        "review"
+      ],
+      "observed": [
+        "amended",
+        "quotation",
+        "routine-0",
+        "routine-1",
+        "routine-10",
+        "routine-11",
+        "routine-2",
+        "routine-3",
+        "routine-6"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "MedMemoryBench",
+      "task": "temporal localization",
+      "seed": 1,
+      "method": "eRST_no_closure",
+      "budget": 512,
+      "all_required": false,
+      "tokens": 464,
+      "expected": [
+        "initial",
+        "review"
+      ],
+      "observed": [
+        "handoff-report",
+        "review",
+        "routine-0",
+        "routine-1",
+        "routine-10",
+        "routine-11",
+        "routine-12",
+        "routine-4",
+        "routine-9"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "ESL-Bench",
+      "task": "lookup before second measurement",
+      "seed": 1,
+      "method": "eRST_no_closure",
+      "budget": 512,
+      "all_required": true,
+      "tokens": 484,
+      "expected": [
+        "first"
+      ],
+      "observed": [
+        "amended",
+        "device",
+        "first",
+        "routine-11",
+        "routine-12",
+        "routine-4",
+        "routine-5",
+        "routine-7",
+        "routine-9"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "ESL-Bench",
+      "task": "trend input pair",
+      "seed": 1,
+      "method": "eRST_no_closure",
+      "budget": 512,
+      "all_required": true,
+      "tokens": 471,
+      "expected": [
+        "first",
+        "second"
+      ],
+      "observed": [
+        "amended",
+        "comment",
+        "device",
+        "first",
+        "routine-11",
+        "routine-12",
+        "routine-4",
+        "routine-9",
+        "second"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "ESL-Bench",
+      "task": "explanation input pair",
+      "seed": 1,
+      "method": "eRST_no_closure",
+      "budget": 512,
+      "all_required": true,
+      "tokens": 465,
+      "expected": [
+        "comment",
+        "device"
+      ],
+      "observed": [
+        "amended",
+        "comment",
+        "device",
+        "first",
+        "routine-12",
+        "routine-3",
+        "routine-8",
+        "routine-9",
+        "second"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "LongMedBench",
+      "task": "cross-visit documented instruction",
+      "seed": 1,
+      "method": "eRST_no_closure",
+      "budget": 512,
+      "all_required": false,
+      "tokens": 506,
+      "expected": [
+        "amended",
+        "review"
+      ],
+      "observed": [
+        "amended",
+        "quotation",
+        "routine-0",
+        "routine-1",
+        "routine-10",
+        "routine-11",
+        "routine-2",
+        "routine-3",
+        "routine-6"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "LongMedBench",
+      "task": "cross-visit instruction and visit observation",
+      "seed": 1,
+      "method": "eRST_no_closure",
+      "budget": 512,
+      "all_required": false,
+      "tokens": 495,
+      "expected": [
+        "amended",
+        "review",
+        "second"
+      ],
+      "observed": [
+        "amended",
+        "clinic-referral",
+        "comment",
+        "device",
+        "first",
+        "quotation",
+        "routine-11",
+        "routine-4",
+        "second"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "MedMemoryBench",
+      "task": "updated instruction",
+      "seed": 2,
+      "method": "eRST",
+      "budget": 256,
+      "all_required": true,
+      "tokens": 216,
+      "expected": [
+        "amended",
+        "review"
+      ],
+      "observed": [
+        "amended",
+        "quotation",
+        "review"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "MedMemoryBench",
+      "task": "temporal localization",
+      "seed": 2,
+      "method": "eRST",
+      "budget": 256,
+      "all_required": false,
+      "tokens": 256,
+      "expected": [
+        "initial",
+        "review"
+      ],
+      "observed": [
+        "review",
+        "routine-0",
+        "routine-11",
+        "routine-5",
+        "routine-6"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "ESL-Bench",
+      "task": "lookup before second measurement",
+      "seed": 2,
+      "method": "eRST",
+      "budget": 256,
+      "all_required": true,
+      "tokens": 231,
+      "expected": [
+        "first"
+      ],
+      "observed": [
+        "amended",
+        "device",
+        "first",
+        "review"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "ESL-Bench",
+      "task": "trend input pair",
+      "seed": 2,
+      "method": "eRST",
+      "budget": 256,
+      "all_required": true,
+      "tokens": 230,
+      "expected": [
+        "first",
+        "second"
+      ],
+      "observed": [
+        "amended",
+        "first",
+        "review",
+        "second"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "ESL-Bench",
+      "task": "explanation input pair",
+      "seed": 2,
+      "method": "eRST",
+      "budget": 256,
+      "all_required": false,
+      "tokens": 231,
+      "expected": [
+        "comment",
+        "device"
+      ],
+      "observed": [
+        "amended",
+        "device",
+        "first",
+        "review"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "LongMedBench",
+      "task": "cross-visit documented instruction",
+      "seed": 2,
+      "method": "eRST",
+      "budget": 256,
+      "all_required": true,
+      "tokens": 216,
+      "expected": [
+        "amended",
+        "review"
+      ],
+      "observed": [
+        "amended",
+        "quotation",
+        "review"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "LongMedBench",
+      "task": "cross-visit instruction and visit observation",
+      "seed": 2,
+      "method": "eRST",
+      "budget": 256,
+      "all_required": false,
+      "tokens": 216,
+      "expected": [
+        "amended",
+        "review",
+        "second"
+      ],
+      "observed": [
+        "amended",
+        "quotation",
+        "review"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "MedMemoryBench",
+      "task": "updated instruction",
+      "seed": 2,
+      "method": "eRST",
+      "budget": 512,
+      "all_required": true,
+      "tokens": 509,
+      "expected": [
+        "amended",
+        "review"
+      ],
+      "observed": [
+        "amended",
+        "quotation",
+        "review",
+        "routine-0",
+        "routine-12",
+        "routine-13",
+        "routine-6",
+        "routine-9",
+        "second"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "MedMemoryBench",
+      "task": "temporal localization",
+      "seed": 2,
+      "method": "eRST",
+      "budget": 512,
+      "all_required": false,
+      "tokens": 413,
+      "expected": [
+        "initial",
+        "review"
+      ],
+      "observed": [
+        "handoff-report",
+        "review",
+        "routine-0",
+        "routine-1",
+        "routine-11",
+        "routine-4",
+        "routine-5",
+        "routine-6"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "ESL-Bench",
+      "task": "lookup before second measurement",
+      "seed": 2,
+      "method": "eRST",
+      "budget": 512,
+      "all_required": true,
+      "tokens": 492,
+      "expected": [
+        "first"
+      ],
+      "observed": [
+        "amended",
+        "device",
+        "first",
+        "review",
+        "routine-1",
+        "routine-11",
+        "routine-3",
+        "routine-4",
+        "routine-5"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "ESL-Bench",
+      "task": "trend input pair",
+      "seed": 2,
+      "method": "eRST",
+      "budget": 512,
+      "all_required": true,
+      "tokens": 480,
+      "expected": [
+        "first",
+        "second"
+      ],
+      "observed": [
+        "amended",
+        "comment",
+        "device",
+        "first",
+        "review",
+        "routine-1",
+        "routine-4",
+        "routine-5",
+        "second"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "ESL-Bench",
+      "task": "explanation input pair",
+      "seed": 2,
+      "method": "eRST",
+      "budget": 512,
+      "all_required": true,
+      "tokens": 480,
+      "expected": [
+        "comment",
+        "device"
+      ],
+      "observed": [
+        "amended",
+        "comment",
+        "device",
+        "first",
+        "review",
+        "routine-1",
+        "routine-4",
+        "routine-5",
+        "second"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "LongMedBench",
+      "task": "cross-visit documented instruction",
+      "seed": 2,
+      "method": "eRST",
+      "budget": 512,
+      "all_required": true,
+      "tokens": 509,
+      "expected": [
+        "amended",
+        "review"
+      ],
+      "observed": [
+        "amended",
+        "quotation",
+        "review",
+        "routine-0",
+        "routine-12",
+        "routine-13",
+        "routine-6",
+        "routine-9",
+        "second"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "LongMedBench",
+      "task": "cross-visit instruction and visit observation",
+      "seed": 2,
+      "method": "eRST",
+      "budget": 512,
+      "all_required": true,
+      "tokens": 505,
+      "expected": [
+        "amended",
+        "review",
+        "second"
+      ],
+      "observed": [
+        "amended",
+        "clinic-referral",
+        "comment",
+        "device",
+        "first",
+        "quotation",
+        "review",
+        "routine-11",
+        "second"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "MedMemoryBench",
+      "task": "updated instruction",
+      "seed": 2,
+      "method": "eRST_no_closure",
+      "budget": 256,
+      "all_required": false,
+      "tokens": 253,
+      "expected": [
+        "amended",
+        "review"
+      ],
+      "observed": [
+        "amended",
+        "quotation",
+        "routine-0",
+        "routine-12"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "MedMemoryBench",
+      "task": "temporal localization",
+      "seed": 2,
+      "method": "eRST_no_closure",
+      "budget": 256,
+      "all_required": false,
+      "tokens": 256,
+      "expected": [
+        "initial",
+        "review"
+      ],
+      "observed": [
+        "review",
+        "routine-0",
+        "routine-11",
+        "routine-5",
+        "routine-6"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "ESL-Bench",
+      "task": "lookup before second measurement",
+      "seed": 2,
+      "method": "eRST_no_closure",
+      "budget": 256,
+      "all_required": true,
+      "tokens": 220,
+      "expected": [
+        "first"
+      ],
+      "observed": [
+        "amended",
+        "device",
+        "first",
+        "routine-5"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "ESL-Bench",
+      "task": "trend input pair",
+      "seed": 2,
+      "method": "eRST_no_closure",
+      "budget": 256,
+      "all_required": true,
+      "tokens": 211,
+      "expected": [
+        "first",
+        "second"
+      ],
+      "observed": [
+        "amended",
+        "device",
+        "first",
+        "second"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "ESL-Bench",
+      "task": "explanation input pair",
+      "seed": 2,
+      "method": "eRST_no_closure",
+      "budget": 256,
+      "all_required": false,
+      "tokens": 211,
+      "expected": [
+        "comment",
+        "device"
+      ],
+      "observed": [
+        "amended",
+        "device",
+        "first",
+        "second"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "LongMedBench",
+      "task": "cross-visit documented instruction",
+      "seed": 2,
+      "method": "eRST_no_closure",
+      "budget": 256,
+      "all_required": false,
+      "tokens": 253,
+      "expected": [
+        "amended",
+        "review"
+      ],
+      "observed": [
+        "amended",
+        "quotation",
+        "routine-0",
+        "routine-12"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "LongMedBench",
+      "task": "cross-visit instruction and visit observation",
+      "seed": 2,
+      "method": "eRST_no_closure",
+      "budget": 256,
+      "all_required": false,
+      "tokens": 246,
+      "expected": [
+        "amended",
+        "review",
+        "second"
+      ],
+      "observed": [
+        "amended",
+        "comment",
+        "quotation",
+        "second"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "MedMemoryBench",
+      "task": "updated instruction",
+      "seed": 2,
+      "method": "eRST_no_closure",
+      "budget": 512,
+      "all_required": false,
+      "tokens": 503,
+      "expected": [
+        "amended",
+        "review"
+      ],
+      "observed": [
+        "amended",
+        "quotation",
+        "routine-0",
+        "routine-10",
+        "routine-12",
+        "routine-13",
+        "routine-6",
+        "routine-8",
+        "routine-9"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "MedMemoryBench",
+      "task": "temporal localization",
+      "seed": 2,
+      "method": "eRST_no_closure",
+      "budget": 512,
+      "all_required": false,
+      "tokens": 413,
+      "expected": [
+        "initial",
+        "review"
+      ],
+      "observed": [
+        "handoff-report",
+        "review",
+        "routine-0",
+        "routine-1",
+        "routine-11",
+        "routine-4",
+        "routine-5",
+        "routine-6"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "ESL-Bench",
+      "task": "lookup before second measurement",
+      "seed": 2,
+      "method": "eRST_no_closure",
+      "budget": 512,
+      "all_required": true,
+      "tokens": 479,
+      "expected": [
+        "first"
+      ],
+      "observed": [
+        "amended",
+        "device",
+        "first",
+        "routine-1",
+        "routine-11",
+        "routine-2",
+        "routine-3",
+        "routine-4",
+        "routine-5"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "ESL-Bench",
+      "task": "trend input pair",
+      "seed": 2,
+      "method": "eRST_no_closure",
+      "budget": 512,
+      "all_required": true,
+      "tokens": 469,
+      "expected": [
+        "first",
+        "second"
+      ],
+      "observed": [
+        "amended",
+        "comment",
+        "device",
+        "first",
+        "routine-1",
+        "routine-3",
+        "routine-4",
+        "routine-5",
+        "second"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "ESL-Bench",
+      "task": "explanation input pair",
+      "seed": 2,
+      "method": "eRST_no_closure",
+      "budget": 512,
+      "all_required": true,
+      "tokens": 469,
+      "expected": [
+        "comment",
+        "device"
+      ],
+      "observed": [
+        "amended",
+        "comment",
+        "device",
+        "first",
+        "routine-1",
+        "routine-3",
+        "routine-4",
+        "routine-5",
+        "second"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "LongMedBench",
+      "task": "cross-visit documented instruction",
+      "seed": 2,
+      "method": "eRST_no_closure",
+      "budget": 512,
+      "all_required": false,
+      "tokens": 503,
+      "expected": [
+        "amended",
+        "review"
+      ],
+      "observed": [
+        "amended",
+        "quotation",
+        "routine-0",
+        "routine-10",
+        "routine-12",
+        "routine-13",
+        "routine-6",
+        "routine-8",
+        "routine-9"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "LongMedBench",
+      "task": "cross-visit instruction and visit observation",
+      "seed": 2,
+      "method": "eRST_no_closure",
+      "budget": 512,
+      "all_required": false,
+      "tokens": 492,
+      "expected": [
+        "amended",
+        "review",
+        "second"
+      ],
+      "observed": [
+        "amended",
+        "clinic-referral",
+        "comment",
+        "device",
+        "first",
+        "quotation",
+        "routine-0",
+        "routine-11",
+        "second"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "MedMemoryBench",
+      "task": "updated instruction",
+      "seed": 3,
+      "method": "eRST",
+      "budget": 256,
+      "all_required": true,
+      "tokens": 216,
+      "expected": [
+        "amended",
+        "review"
+      ],
+      "observed": [
+        "amended",
+        "quotation",
+        "review"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "MedMemoryBench",
+      "task": "temporal localization",
+      "seed": 3,
+      "method": "eRST",
+      "budget": 256,
+      "all_required": false,
+      "tokens": 208,
+      "expected": [
+        "initial",
+        "review"
+      ],
+      "observed": [
+        "review",
+        "routine-11",
+        "routine-14",
+        "routine-7"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "ESL-Bench",
+      "task": "lookup before second measurement",
+      "seed": 3,
+      "method": "eRST",
+      "budget": 256,
+      "all_required": true,
+      "tokens": 231,
+      "expected": [
+        "first"
+      ],
+      "observed": [
+        "amended",
+        "device",
+        "first",
+        "review"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "ESL-Bench",
+      "task": "trend input pair",
+      "seed": 3,
+      "method": "eRST",
+      "budget": 256,
+      "all_required": true,
+      "tokens": 230,
+      "expected": [
+        "first",
+        "second"
+      ],
+      "observed": [
+        "amended",
+        "first",
+        "review",
+        "second"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "ESL-Bench",
+      "task": "explanation input pair",
+      "seed": 3,
+      "method": "eRST",
+      "budget": 256,
+      "all_required": false,
+      "tokens": 231,
+      "expected": [
+        "comment",
+        "device"
+      ],
+      "observed": [
+        "amended",
+        "device",
+        "first",
+        "review"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "LongMedBench",
+      "task": "cross-visit documented instruction",
+      "seed": 3,
+      "method": "eRST",
+      "budget": 256,
+      "all_required": true,
+      "tokens": 216,
+      "expected": [
+        "amended",
+        "review"
+      ],
+      "observed": [
+        "amended",
+        "quotation",
+        "review"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "LongMedBench",
+      "task": "cross-visit instruction and visit observation",
+      "seed": 3,
+      "method": "eRST",
+      "budget": 256,
+      "all_required": false,
+      "tokens": 216,
+      "expected": [
+        "amended",
+        "review",
+        "second"
+      ],
+      "observed": [
+        "amended",
+        "quotation",
+        "review"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "MedMemoryBench",
+      "task": "updated instruction",
+      "seed": 3,
+      "method": "eRST",
+      "budget": 512,
+      "all_required": true,
+      "tokens": 472,
+      "expected": [
+        "amended",
+        "review"
+      ],
+      "observed": [
+        "amended",
+        "quotation",
+        "review",
+        "routine-11",
+        "routine-12",
+        "routine-13",
+        "routine-5",
+        "routine-9"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "MedMemoryBench",
+      "task": "temporal localization",
+      "seed": 3,
+      "method": "eRST",
+      "budget": 512,
+      "all_required": false,
+      "tokens": 261,
+      "expected": [
+        "initial",
+        "review"
+      ],
+      "observed": [
+        "handoff-report",
+        "review",
+        "routine-11",
+        "routine-14",
+        "routine-7"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "ESL-Bench",
+      "task": "lookup before second measurement",
+      "seed": 3,
+      "method": "eRST",
+      "budget": 512,
+      "all_required": true,
+      "tokens": 491,
+      "expected": [
+        "first"
+      ],
+      "observed": [
+        "amended",
+        "device",
+        "first",
+        "review",
+        "routine-1",
+        "routine-10",
+        "routine-2",
+        "routine-7",
+        "routine-8"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "ESL-Bench",
+      "task": "trend input pair",
+      "seed": 3,
+      "method": "eRST",
+      "budget": 512,
+      "all_required": true,
+      "tokens": 480,
+      "expected": [
+        "first",
+        "second"
+      ],
+      "observed": [
+        "amended",
+        "comment",
+        "device",
+        "first",
+        "review",
+        "routine-1",
+        "routine-10",
+        "routine-7",
+        "second"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "ESL-Bench",
+      "task": "explanation input pair",
+      "seed": 3,
+      "method": "eRST",
+      "budget": 512,
+      "all_required": true,
+      "tokens": 480,
+      "expected": [
+        "comment",
+        "device"
+      ],
+      "observed": [
+        "amended",
+        "comment",
+        "device",
+        "first",
+        "review",
+        "routine-1",
+        "routine-14",
+        "routine-7",
+        "second"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "LongMedBench",
+      "task": "cross-visit documented instruction",
+      "seed": 3,
+      "method": "eRST",
+      "budget": 512,
+      "all_required": true,
+      "tokens": 472,
+      "expected": [
+        "amended",
+        "review"
+      ],
+      "observed": [
+        "amended",
+        "quotation",
+        "review",
+        "routine-11",
+        "routine-12",
+        "routine-13",
+        "routine-5",
+        "routine-9"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "LongMedBench",
+      "task": "cross-visit instruction and visit observation",
+      "seed": 3,
+      "method": "eRST",
+      "budget": 512,
+      "all_required": true,
+      "tokens": 505,
+      "expected": [
+        "amended",
+        "review",
+        "second"
+      ],
+      "observed": [
+        "amended",
+        "clinic-referral",
+        "comment",
+        "device",
+        "first",
+        "quotation",
+        "review",
+        "routine-11",
+        "second"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "MedMemoryBench",
+      "task": "updated instruction",
+      "seed": 3,
+      "method": "eRST_no_closure",
+      "budget": 256,
+      "all_required": false,
+      "tokens": 253,
+      "expected": [
+        "amended",
+        "review"
+      ],
+      "observed": [
+        "amended",
+        "quotation",
+        "routine-13",
+        "routine-5"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "MedMemoryBench",
+      "task": "temporal localization",
+      "seed": 3,
+      "method": "eRST_no_closure",
+      "budget": 256,
+      "all_required": false,
+      "tokens": 208,
+      "expected": [
+        "initial",
+        "review"
+      ],
+      "observed": [
+        "review",
+        "routine-11",
+        "routine-14",
+        "routine-7"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "ESL-Bench",
+      "task": "lookup before second measurement",
+      "seed": 3,
+      "method": "eRST_no_closure",
+      "budget": 256,
+      "all_required": true,
+      "tokens": 220,
+      "expected": [
+        "first"
+      ],
+      "observed": [
+        "amended",
+        "device",
+        "first",
+        "routine-2"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "ESL-Bench",
+      "task": "trend input pair",
+      "seed": 3,
+      "method": "eRST_no_closure",
+      "budget": 256,
+      "all_required": true,
+      "tokens": 211,
+      "expected": [
+        "first",
+        "second"
+      ],
+      "observed": [
+        "amended",
+        "device",
+        "first",
+        "second"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "ESL-Bench",
+      "task": "explanation input pair",
+      "seed": 3,
+      "method": "eRST_no_closure",
+      "budget": 256,
+      "all_required": false,
+      "tokens": 211,
+      "expected": [
+        "comment",
+        "device"
+      ],
+      "observed": [
+        "amended",
+        "device",
+        "first",
+        "second"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "LongMedBench",
+      "task": "cross-visit documented instruction",
+      "seed": 3,
+      "method": "eRST_no_closure",
+      "budget": 256,
+      "all_required": false,
+      "tokens": 253,
+      "expected": [
+        "amended",
+        "review"
+      ],
+      "observed": [
+        "amended",
+        "quotation",
+        "routine-13",
+        "routine-5"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "LongMedBench",
+      "task": "cross-visit instruction and visit observation",
+      "seed": 3,
+      "method": "eRST_no_closure",
+      "budget": 256,
+      "all_required": false,
+      "tokens": 246,
+      "expected": [
+        "amended",
+        "review",
+        "second"
+      ],
+      "observed": [
+        "amended",
+        "comment",
+        "quotation",
+        "second"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "MedMemoryBench",
+      "task": "updated instruction",
+      "seed": 3,
+      "method": "eRST_no_closure",
+      "budget": 512,
+      "all_required": false,
+      "tokens": 505,
+      "expected": [
+        "amended",
+        "review"
+      ],
+      "observed": [
+        "amended",
+        "first",
+        "quotation",
+        "routine-11",
+        "routine-12",
+        "routine-13",
+        "routine-4",
+        "routine-5",
+        "routine-9"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "MedMemoryBench",
+      "task": "temporal localization",
+      "seed": 3,
+      "method": "eRST_no_closure",
+      "budget": 512,
+      "all_required": false,
+      "tokens": 261,
+      "expected": [
+        "initial",
+        "review"
+      ],
+      "observed": [
+        "handoff-report",
+        "review",
+        "routine-11",
+        "routine-14",
+        "routine-7"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "ESL-Bench",
+      "task": "lookup before second measurement",
+      "seed": 3,
+      "method": "eRST_no_closure",
+      "budget": 512,
+      "all_required": true,
+      "tokens": 480,
+      "expected": [
+        "first"
+      ],
+      "observed": [
+        "amended",
+        "device",
+        "first",
+        "routine-1",
+        "routine-10",
+        "routine-14",
+        "routine-2",
+        "routine-7",
+        "routine-8"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "ESL-Bench",
+      "task": "trend input pair",
+      "seed": 3,
+      "method": "eRST_no_closure",
+      "budget": 512,
+      "all_required": true,
+      "tokens": 469,
+      "expected": [
+        "first",
+        "second"
+      ],
+      "observed": [
+        "amended",
+        "comment",
+        "device",
+        "first",
+        "routine-1",
+        "routine-10",
+        "routine-2",
+        "routine-7",
+        "second"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "ESL-Bench",
+      "task": "explanation input pair",
+      "seed": 3,
+      "method": "eRST_no_closure",
+      "budget": 512,
+      "all_required": true,
+      "tokens": 469,
+      "expected": [
+        "comment",
+        "device"
+      ],
+      "observed": [
+        "amended",
+        "comment",
+        "device",
+        "first",
+        "routine-1",
+        "routine-10",
+        "routine-14",
+        "routine-7",
+        "second"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "LongMedBench",
+      "task": "cross-visit documented instruction",
+      "seed": 3,
+      "method": "eRST_no_closure",
+      "budget": 512,
+      "all_required": false,
+      "tokens": 505,
+      "expected": [
+        "amended",
+        "review"
+      ],
+      "observed": [
+        "amended",
+        "first",
+        "quotation",
+        "routine-11",
+        "routine-12",
+        "routine-13",
+        "routine-4",
+        "routine-5",
+        "routine-9"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "LongMedBench",
+      "task": "cross-visit instruction and visit observation",
+      "seed": 3,
+      "method": "eRST_no_closure",
+      "budget": 512,
+      "all_required": false,
+      "tokens": 495,
+      "expected": [
+        "amended",
+        "review",
+        "second"
+      ],
+      "observed": [
+        "amended",
+        "clinic-referral",
+        "comment",
+        "device",
+        "first",
+        "quotation",
+        "routine-0",
+        "routine-11",
+        "second"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "MedMemoryBench",
+      "task": "updated instruction",
+      "seed": 4,
+      "method": "eRST",
+      "budget": 256,
+      "all_required": true,
+      "tokens": 216,
+      "expected": [
+        "amended",
+        "review"
+      ],
+      "observed": [
+        "amended",
+        "quotation",
+        "review"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "MedMemoryBench",
+      "task": "temporal localization",
+      "seed": 4,
+      "method": "eRST",
+      "budget": 256,
+      "all_required": false,
+      "tokens": 206,
+      "expected": [
+        "initial",
+        "review"
+      ],
+      "observed": [
+        "routine-13",
+        "routine-2",
+        "routine-3",
+        "routine-9"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "ESL-Bench",
+      "task": "lookup before second measurement",
+      "seed": 4,
+      "method": "eRST",
+      "budget": 256,
+      "all_required": true,
+      "tokens": 231,
+      "expected": [
+        "first"
+      ],
+      "observed": [
+        "amended",
+        "device",
+        "first",
+        "review"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "ESL-Bench",
+      "task": "trend input pair",
+      "seed": 4,
+      "method": "eRST",
+      "budget": 256,
+      "all_required": true,
+      "tokens": 230,
+      "expected": [
+        "first",
+        "second"
+      ],
+      "observed": [
+        "amended",
+        "first",
+        "review",
+        "second"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "ESL-Bench",
+      "task": "explanation input pair",
+      "seed": 4,
+      "method": "eRST",
+      "budget": 256,
+      "all_required": false,
+      "tokens": 231,
+      "expected": [
+        "comment",
+        "device"
+      ],
+      "observed": [
+        "amended",
+        "device",
+        "first",
+        "review"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "LongMedBench",
+      "task": "cross-visit documented instruction",
+      "seed": 4,
+      "method": "eRST",
+      "budget": 256,
+      "all_required": true,
+      "tokens": 216,
+      "expected": [
+        "amended",
+        "review"
+      ],
+      "observed": [
+        "amended",
+        "quotation",
+        "review"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "LongMedBench",
+      "task": "cross-visit instruction and visit observation",
+      "seed": 4,
+      "method": "eRST",
+      "budget": 256,
+      "all_required": false,
+      "tokens": 216,
+      "expected": [
+        "amended",
+        "review",
+        "second"
+      ],
+      "observed": [
+        "amended",
+        "quotation",
+        "review"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "MedMemoryBench",
+      "task": "updated instruction",
+      "seed": 4,
+      "method": "eRST",
+      "budget": 512,
+      "all_required": true,
+      "tokens": 509,
+      "expected": [
+        "amended",
+        "review"
+      ],
+      "observed": [
+        "amended",
+        "first",
+        "quotation",
+        "review",
+        "routine-1",
+        "routine-11",
+        "routine-13",
+        "routine-7",
+        "routine-9"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "MedMemoryBench",
+      "task": "temporal localization",
+      "seed": 4,
+      "method": "eRST",
+      "budget": 512,
+      "all_required": false,
+      "tokens": 467,
+      "expected": [
+        "initial",
+        "review"
+      ],
+      "observed": [
+        "handoff-report",
+        "review",
+        "routine-0",
+        "routine-10",
+        "routine-13",
+        "routine-2",
+        "routine-3",
+        "routine-6",
+        "routine-9"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "ESL-Bench",
+      "task": "lookup before second measurement",
+      "seed": 4,
+      "method": "eRST",
+      "budget": 512,
+      "all_required": true,
+      "tokens": 492,
+      "expected": [
+        "first"
+      ],
+      "observed": [
+        "amended",
+        "device",
+        "first",
+        "review",
+        "routine-0",
+        "routine-14",
+        "routine-15",
+        "routine-4",
+        "routine-6"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "ESL-Bench",
+      "task": "trend input pair",
+      "seed": 4,
+      "method": "eRST",
+      "budget": 512,
+      "all_required": true,
+      "tokens": 480,
+      "expected": [
+        "first",
+        "second"
+      ],
+      "observed": [
+        "amended",
+        "comment",
+        "device",
+        "first",
+        "review",
+        "routine-0",
+        "routine-14",
+        "routine-4",
+        "second"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "ESL-Bench",
+      "task": "explanation input pair",
+      "seed": 4,
+      "method": "eRST",
+      "budget": 512,
+      "all_required": true,
+      "tokens": 480,
+      "expected": [
+        "comment",
+        "device"
+      ],
+      "observed": [
+        "amended",
+        "comment",
+        "device",
+        "first",
+        "review",
+        "routine-0",
+        "routine-4",
+        "routine-6",
+        "second"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "LongMedBench",
+      "task": "cross-visit documented instruction",
+      "seed": 4,
+      "method": "eRST",
+      "budget": 512,
+      "all_required": true,
+      "tokens": 509,
+      "expected": [
+        "amended",
+        "review"
+      ],
+      "observed": [
+        "amended",
+        "first",
+        "quotation",
+        "review",
+        "routine-1",
+        "routine-11",
+        "routine-13",
+        "routine-7",
+        "routine-9"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "LongMedBench",
+      "task": "cross-visit instruction and visit observation",
+      "seed": 4,
+      "method": "eRST",
+      "budget": 512,
+      "all_required": true,
+      "tokens": 505,
+      "expected": [
+        "amended",
+        "review",
+        "second"
+      ],
+      "observed": [
+        "amended",
+        "clinic-referral",
+        "comment",
+        "device",
+        "first",
+        "quotation",
+        "review",
+        "routine-3",
+        "second"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "MedMemoryBench",
+      "task": "updated instruction",
+      "seed": 4,
+      "method": "eRST_no_closure",
+      "budget": 256,
+      "all_required": false,
+      "tokens": 253,
+      "expected": [
+        "amended",
+        "review"
+      ],
+      "observed": [
+        "amended",
+        "quotation",
+        "routine-13",
+        "routine-9"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "MedMemoryBench",
+      "task": "temporal localization",
+      "seed": 4,
+      "method": "eRST_no_closure",
+      "budget": 256,
+      "all_required": false,
+      "tokens": 206,
+      "expected": [
+        "initial",
+        "review"
+      ],
+      "observed": [
+        "routine-13",
+        "routine-2",
+        "routine-3",
+        "routine-9"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "ESL-Bench",
+      "task": "lookup before second measurement",
+      "seed": 4,
+      "method": "eRST_no_closure",
+      "budget": 256,
+      "all_required": true,
+      "tokens": 220,
+      "expected": [
+        "first"
+      ],
+      "observed": [
+        "amended",
+        "device",
+        "first",
+        "routine-4"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "ESL-Bench",
+      "task": "trend input pair",
+      "seed": 4,
+      "method": "eRST_no_closure",
+      "budget": 256,
+      "all_required": true,
+      "tokens": 211,
+      "expected": [
+        "first",
+        "second"
+      ],
+      "observed": [
+        "amended",
+        "device",
+        "first",
+        "second"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "ESL-Bench",
+      "task": "explanation input pair",
+      "seed": 4,
+      "method": "eRST_no_closure",
+      "budget": 256,
+      "all_required": false,
+      "tokens": 211,
+      "expected": [
+        "comment",
+        "device"
+      ],
+      "observed": [
+        "amended",
+        "device",
+        "first",
+        "second"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "LongMedBench",
+      "task": "cross-visit documented instruction",
+      "seed": 4,
+      "method": "eRST_no_closure",
+      "budget": 256,
+      "all_required": false,
+      "tokens": 253,
+      "expected": [
+        "amended",
+        "review"
+      ],
+      "observed": [
+        "amended",
+        "quotation",
+        "routine-13",
+        "routine-9"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "LongMedBench",
+      "task": "cross-visit instruction and visit observation",
+      "seed": 4,
+      "method": "eRST_no_closure",
+      "budget": 256,
+      "all_required": false,
+      "tokens": 246,
+      "expected": [
+        "amended",
+        "review",
+        "second"
+      ],
+      "observed": [
+        "amended",
+        "comment",
+        "first",
+        "quotation"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "MedMemoryBench",
+      "task": "updated instruction",
+      "seed": 4,
+      "method": "eRST_no_closure",
+      "budget": 512,
+      "all_required": false,
+      "tokens": 509,
+      "expected": [
+        "amended",
+        "review"
+      ],
+      "observed": [
+        "amended",
+        "quotation",
+        "routine-1",
+        "routine-11",
+        "routine-13",
+        "routine-15",
+        "routine-5",
+        "routine-7",
+        "routine-9"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "MedMemoryBench",
+      "task": "temporal localization",
+      "seed": 4,
+      "method": "eRST_no_closure",
+      "budget": 512,
+      "all_required": false,
+      "tokens": 467,
+      "expected": [
+        "initial",
+        "review"
+      ],
+      "observed": [
+        "handoff-report",
+        "review",
+        "routine-0",
+        "routine-10",
+        "routine-13",
+        "routine-2",
+        "routine-3",
+        "routine-6",
+        "routine-9"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "ESL-Bench",
+      "task": "lookup before second measurement",
+      "seed": 4,
+      "method": "eRST_no_closure",
+      "budget": 512,
+      "all_required": true,
+      "tokens": 482,
+      "expected": [
+        "first"
+      ],
+      "observed": [
+        "amended",
+        "device",
+        "first",
+        "routine-0",
+        "routine-14",
+        "routine-15",
+        "routine-4",
+        "routine-5",
+        "routine-6"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "ESL-Bench",
+      "task": "trend input pair",
+      "seed": 4,
+      "method": "eRST_no_closure",
+      "budget": 512,
+      "all_required": true,
+      "tokens": 469,
+      "expected": [
+        "first",
+        "second"
+      ],
+      "observed": [
+        "amended",
+        "comment",
+        "device",
+        "first",
+        "routine-0",
+        "routine-14",
+        "routine-4",
+        "routine-6",
+        "second"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "ESL-Bench",
+      "task": "explanation input pair",
+      "seed": 4,
+      "method": "eRST_no_closure",
+      "budget": 512,
+      "all_required": true,
+      "tokens": 469,
+      "expected": [
+        "comment",
+        "device"
+      ],
+      "observed": [
+        "amended",
+        "comment",
+        "device",
+        "first",
+        "routine-0",
+        "routine-14",
+        "routine-4",
+        "routine-6",
+        "second"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "LongMedBench",
+      "task": "cross-visit documented instruction",
+      "seed": 4,
+      "method": "eRST_no_closure",
+      "budget": 512,
+      "all_required": false,
+      "tokens": 509,
+      "expected": [
+        "amended",
+        "review"
+      ],
+      "observed": [
+        "amended",
+        "quotation",
+        "routine-1",
+        "routine-11",
+        "routine-13",
+        "routine-15",
+        "routine-5",
+        "routine-7",
+        "routine-9"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "LongMedBench",
+      "task": "cross-visit instruction and visit observation",
+      "seed": 4,
+      "method": "eRST_no_closure",
+      "budget": 512,
+      "all_required": false,
+      "tokens": 495,
+      "expected": [
+        "amended",
+        "review",
+        "second"
+      ],
+      "observed": [
+        "amended",
+        "clinic-referral",
+        "comment",
+        "device",
+        "first",
+        "quotation",
+        "routine-2",
+        "routine-3",
+        "second"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "MedMemoryBench",
+      "task": "updated instruction",
+      "seed": 5,
+      "method": "eRST",
+      "budget": 256,
+      "all_required": true,
+      "tokens": 216,
+      "expected": [
+        "amended",
+        "review"
+      ],
+      "observed": [
+        "amended",
+        "quotation",
+        "review"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "MedMemoryBench",
+      "task": "temporal localization",
+      "seed": 5,
+      "method": "eRST",
+      "budget": 256,
+      "all_required": false,
+      "tokens": 256,
+      "expected": [
+        "initial",
+        "review"
+      ],
+      "observed": [
+        "routine-1",
+        "routine-16",
+        "routine-3",
+        "routine-4",
+        "routine-9"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "ESL-Bench",
+      "task": "lookup before second measurement",
+      "seed": 5,
+      "method": "eRST",
+      "budget": 256,
+      "all_required": true,
+      "tokens": 231,
+      "expected": [
+        "first"
+      ],
+      "observed": [
+        "amended",
+        "device",
+        "first",
+        "review"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "ESL-Bench",
+      "task": "trend input pair",
+      "seed": 5,
+      "method": "eRST",
+      "budget": 256,
+      "all_required": true,
+      "tokens": 230,
+      "expected": [
+        "first",
+        "second"
+      ],
+      "observed": [
+        "amended",
+        "first",
+        "review",
+        "second"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "ESL-Bench",
+      "task": "explanation input pair",
+      "seed": 5,
+      "method": "eRST",
+      "budget": 256,
+      "all_required": false,
+      "tokens": 231,
+      "expected": [
+        "comment",
+        "device"
+      ],
+      "observed": [
+        "amended",
+        "device",
+        "first",
+        "review"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "LongMedBench",
+      "task": "cross-visit documented instruction",
+      "seed": 5,
+      "method": "eRST",
+      "budget": 256,
+      "all_required": true,
+      "tokens": 216,
+      "expected": [
+        "amended",
+        "review"
+      ],
+      "observed": [
+        "amended",
+        "quotation",
+        "review"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "LongMedBench",
+      "task": "cross-visit instruction and visit observation",
+      "seed": 5,
+      "method": "eRST",
+      "budget": 256,
+      "all_required": false,
+      "tokens": 216,
+      "expected": [
+        "amended",
+        "review",
+        "second"
+      ],
+      "observed": [
+        "amended",
+        "quotation",
+        "review"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "MedMemoryBench",
+      "task": "updated instruction",
+      "seed": 5,
+      "method": "eRST",
+      "budget": 512,
+      "all_required": true,
+      "tokens": 472,
+      "expected": [
+        "amended",
+        "review"
+      ],
+      "observed": [
+        "amended",
+        "quotation",
+        "review",
+        "routine-1",
+        "routine-16",
+        "routine-3",
+        "routine-4",
+        "routine-9"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "MedMemoryBench",
+      "task": "temporal localization",
+      "seed": 5,
+      "method": "eRST",
+      "budget": 512,
+      "all_required": false,
+      "tokens": 466,
+      "expected": [
+        "initial",
+        "review"
+      ],
+      "observed": [
+        "review",
+        "routine-1",
+        "routine-12",
+        "routine-15",
+        "routine-16",
+        "routine-3",
+        "routine-4",
+        "routine-8",
+        "routine-9"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "ESL-Bench",
+      "task": "lookup before second measurement",
+      "seed": 5,
+      "method": "eRST",
+      "budget": 512,
+      "all_required": true,
+      "tokens": 491,
+      "expected": [
+        "first"
+      ],
+      "observed": [
+        "amended",
+        "device",
+        "first",
+        "review",
+        "routine-0",
+        "routine-13",
+        "routine-2",
+        "routine-6",
+        "routine-7"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "ESL-Bench",
+      "task": "trend input pair",
+      "seed": 5,
+      "method": "eRST",
+      "budget": 512,
+      "all_required": true,
+      "tokens": 480,
+      "expected": [
+        "first",
+        "second"
+      ],
+      "observed": [
+        "amended",
+        "comment",
+        "device",
+        "first",
+        "review",
+        "routine-0",
+        "routine-13",
+        "routine-7",
+        "second"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "ESL-Bench",
+      "task": "explanation input pair",
+      "seed": 5,
+      "method": "eRST",
+      "budget": 512,
+      "all_required": true,
+      "tokens": 480,
+      "expected": [
+        "comment",
+        "device"
+      ],
+      "observed": [
+        "amended",
+        "comment",
+        "device",
+        "first",
+        "review",
+        "routine-0",
+        "routine-13",
+        "routine-7",
+        "second"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "LongMedBench",
+      "task": "cross-visit documented instruction",
+      "seed": 5,
+      "method": "eRST",
+      "budget": 512,
+      "all_required": true,
+      "tokens": 472,
+      "expected": [
+        "amended",
+        "review"
+      ],
+      "observed": [
+        "amended",
+        "quotation",
+        "review",
+        "routine-1",
+        "routine-16",
+        "routine-3",
+        "routine-4",
+        "routine-9"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "LongMedBench",
+      "task": "cross-visit instruction and visit observation",
+      "seed": 5,
+      "method": "eRST",
+      "budget": 512,
+      "all_required": true,
+      "tokens": 505,
+      "expected": [
+        "amended",
+        "review",
+        "second"
+      ],
+      "observed": [
+        "amended",
+        "clinic-referral",
+        "comment",
+        "device",
+        "first",
+        "quotation",
+        "review",
+        "routine-16",
+        "second"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "MedMemoryBench",
+      "task": "updated instruction",
+      "seed": 5,
+      "method": "eRST_no_closure",
+      "budget": 256,
+      "all_required": false,
+      "tokens": 256,
+      "expected": [
+        "amended",
+        "review"
+      ],
+      "observed": [
+        "amended",
+        "quotation",
+        "routine-1",
+        "routine-16"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "MedMemoryBench",
+      "task": "temporal localization",
+      "seed": 5,
+      "method": "eRST_no_closure",
+      "budget": 256,
+      "all_required": false,
+      "tokens": 256,
+      "expected": [
+        "initial",
+        "review"
+      ],
+      "observed": [
+        "routine-1",
+        "routine-16",
+        "routine-3",
+        "routine-4",
+        "routine-9"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "ESL-Bench",
+      "task": "lookup before second measurement",
+      "seed": 5,
+      "method": "eRST_no_closure",
+      "budget": 256,
+      "all_required": true,
+      "tokens": 220,
+      "expected": [
+        "first"
+      ],
+      "observed": [
+        "amended",
+        "device",
+        "first",
+        "routine-0"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "ESL-Bench",
+      "task": "trend input pair",
+      "seed": 5,
+      "method": "eRST_no_closure",
+      "budget": 256,
+      "all_required": true,
+      "tokens": 211,
+      "expected": [
+        "first",
+        "second"
+      ],
+      "observed": [
+        "amended",
+        "device",
+        "first",
+        "second"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "ESL-Bench",
+      "task": "explanation input pair",
+      "seed": 5,
+      "method": "eRST_no_closure",
+      "budget": 256,
+      "all_required": false,
+      "tokens": 211,
+      "expected": [
+        "comment",
+        "device"
+      ],
+      "observed": [
+        "amended",
+        "device",
+        "first",
+        "second"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "LongMedBench",
+      "task": "cross-visit documented instruction",
+      "seed": 5,
+      "method": "eRST_no_closure",
+      "budget": 256,
+      "all_required": false,
+      "tokens": 256,
+      "expected": [
+        "amended",
+        "review"
+      ],
+      "observed": [
+        "amended",
+        "quotation",
+        "routine-1",
+        "routine-16"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "LongMedBench",
+      "task": "cross-visit instruction and visit observation",
+      "seed": 5,
+      "method": "eRST_no_closure",
+      "budget": 256,
+      "all_required": false,
+      "tokens": 246,
+      "expected": [
+        "amended",
+        "review",
+        "second"
+      ],
+      "observed": [
+        "amended",
+        "comment",
+        "first",
+        "quotation"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "MedMemoryBench",
+      "task": "updated instruction",
+      "seed": 5,
+      "method": "eRST_no_closure",
+      "budget": 512,
+      "all_required": false,
+      "tokens": 505,
+      "expected": [
+        "amended",
+        "review"
+      ],
+      "observed": [
+        "amended",
+        "first",
+        "quotation",
+        "routine-1",
+        "routine-12",
+        "routine-16",
+        "routine-3",
+        "routine-4",
+        "routine-9"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "MedMemoryBench",
+      "task": "temporal localization",
+      "seed": 5,
+      "method": "eRST_no_closure",
+      "budget": 512,
+      "all_required": false,
+      "tokens": 466,
+      "expected": [
+        "initial",
+        "review"
+      ],
+      "observed": [
+        "review",
+        "routine-1",
+        "routine-12",
+        "routine-15",
+        "routine-16",
+        "routine-3",
+        "routine-4",
+        "routine-8",
+        "routine-9"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "ESL-Bench",
+      "task": "lookup before second measurement",
+      "seed": 5,
+      "method": "eRST_no_closure",
+      "budget": 512,
+      "all_required": true,
+      "tokens": 481,
+      "expected": [
+        "first"
+      ],
+      "observed": [
+        "amended",
+        "device",
+        "first",
+        "routine-0",
+        "routine-13",
+        "routine-2",
+        "routine-5",
+        "routine-6",
+        "routine-7"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "ESL-Bench",
+      "task": "trend input pair",
+      "seed": 5,
+      "method": "eRST_no_closure",
+      "budget": 512,
+      "all_required": true,
+      "tokens": 469,
+      "expected": [
+        "first",
+        "second"
+      ],
+      "observed": [
+        "amended",
+        "comment",
+        "device",
+        "first",
+        "routine-0",
+        "routine-13",
+        "routine-6",
+        "routine-7",
+        "second"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "ESL-Bench",
+      "task": "explanation input pair",
+      "seed": 5,
+      "method": "eRST_no_closure",
+      "budget": 512,
+      "all_required": true,
+      "tokens": 469,
+      "expected": [
+        "comment",
+        "device"
+      ],
+      "observed": [
+        "amended",
+        "comment",
+        "device",
+        "first",
+        "routine-0",
+        "routine-13",
+        "routine-6",
+        "routine-7",
+        "second"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "LongMedBench",
+      "task": "cross-visit documented instruction",
+      "seed": 5,
+      "method": "eRST_no_closure",
+      "budget": 512,
+      "all_required": false,
+      "tokens": 505,
+      "expected": [
+        "amended",
+        "review"
+      ],
+      "observed": [
+        "amended",
+        "first",
+        "quotation",
+        "routine-1",
+        "routine-12",
+        "routine-16",
+        "routine-3",
+        "routine-4",
+        "routine-9"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "LongMedBench",
+      "task": "cross-visit instruction and visit observation",
+      "seed": 5,
+      "method": "eRST_no_closure",
+      "budget": 512,
+      "all_required": false,
+      "tokens": 495,
+      "expected": [
+        "amended",
+        "review",
+        "second"
+      ],
+      "observed": [
+        "amended",
+        "clinic-referral",
+        "comment",
+        "device",
+        "first",
+        "quotation",
+        "routine-16",
+        "routine-3",
+        "second"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "MedMemoryBench",
+      "task": "updated instruction",
+      "seed": 6,
+      "method": "eRST",
+      "budget": 256,
+      "all_required": true,
+      "tokens": 216,
+      "expected": [
+        "amended",
+        "review"
+      ],
+      "observed": [
+        "amended",
+        "quotation",
+        "review"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "MedMemoryBench",
+      "task": "temporal localization",
+      "seed": 6,
+      "method": "eRST",
+      "budget": 256,
+      "all_required": false,
+      "tokens": 206,
+      "expected": [
+        "initial",
+        "review"
+      ],
+      "observed": [
+        "routine-1",
+        "routine-13",
+        "routine-5",
+        "routine-9"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "ESL-Bench",
+      "task": "lookup before second measurement",
+      "seed": 6,
+      "method": "eRST",
+      "budget": 256,
+      "all_required": true,
+      "tokens": 231,
+      "expected": [
+        "first"
+      ],
+      "observed": [
+        "amended",
+        "device",
+        "first",
+        "review"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "ESL-Bench",
+      "task": "trend input pair",
+      "seed": 6,
+      "method": "eRST",
+      "budget": 256,
+      "all_required": true,
+      "tokens": 230,
+      "expected": [
+        "first",
+        "second"
+      ],
+      "observed": [
+        "amended",
+        "first",
+        "review",
+        "second"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "ESL-Bench",
+      "task": "explanation input pair",
+      "seed": 6,
+      "method": "eRST",
+      "budget": 256,
+      "all_required": false,
+      "tokens": 231,
+      "expected": [
+        "comment",
+        "device"
+      ],
+      "observed": [
+        "amended",
+        "device",
+        "first",
+        "review"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "LongMedBench",
+      "task": "cross-visit documented instruction",
+      "seed": 6,
+      "method": "eRST",
+      "budget": 256,
+      "all_required": true,
+      "tokens": 216,
+      "expected": [
+        "amended",
+        "review"
+      ],
+      "observed": [
+        "amended",
+        "quotation",
+        "review"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "LongMedBench",
+      "task": "cross-visit instruction and visit observation",
+      "seed": 6,
+      "method": "eRST",
+      "budget": 256,
+      "all_required": false,
+      "tokens": 216,
+      "expected": [
+        "amended",
+        "review",
+        "second"
+      ],
+      "observed": [
+        "amended",
+        "quotation",
+        "review"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "MedMemoryBench",
+      "task": "updated instruction",
+      "seed": 6,
+      "method": "eRST",
+      "budget": 512,
+      "all_required": true,
+      "tokens": 509,
+      "expected": [
+        "amended",
+        "review"
+      ],
+      "observed": [
+        "amended",
+        "first",
+        "quotation",
+        "review",
+        "routine-13",
+        "routine-15",
+        "routine-16",
+        "routine-4",
+        "routine-5"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "MedMemoryBench",
+      "task": "temporal localization",
+      "seed": 6,
+      "method": "eRST",
+      "budget": 512,
+      "all_required": false,
+      "tokens": 363,
+      "expected": [
+        "initial",
+        "review"
+      ],
+      "observed": [
+        "handoff-report",
+        "review",
+        "routine-1",
+        "routine-13",
+        "routine-17",
+        "routine-5",
+        "routine-9"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "ESL-Bench",
+      "task": "lookup before second measurement",
+      "seed": 6,
+      "method": "eRST",
+      "budget": 512,
+      "all_required": true,
+      "tokens": 491,
+      "expected": [
+        "first"
+      ],
+      "observed": [
+        "amended",
+        "device",
+        "first",
+        "review",
+        "routine-10",
+        "routine-11",
+        "routine-12",
+        "routine-2",
+        "routine-8"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "ESL-Bench",
+      "task": "trend input pair",
+      "seed": 6,
+      "method": "eRST",
+      "budget": 512,
+      "all_required": true,
+      "tokens": 480,
+      "expected": [
+        "first",
+        "second"
+      ],
+      "observed": [
+        "amended",
+        "comment",
+        "device",
+        "first",
+        "review",
+        "routine-12",
+        "routine-3",
+        "routine-7",
+        "second"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "ESL-Bench",
+      "task": "explanation input pair",
+      "seed": 6,
+      "method": "eRST",
+      "budget": 512,
+      "all_required": true,
+      "tokens": 480,
+      "expected": [
+        "comment",
+        "device"
+      ],
+      "observed": [
+        "amended",
+        "comment",
+        "device",
+        "first",
+        "review",
+        "routine-10",
+        "routine-12",
+        "routine-2",
+        "second"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "LongMedBench",
+      "task": "cross-visit documented instruction",
+      "seed": 6,
+      "method": "eRST",
+      "budget": 512,
+      "all_required": true,
+      "tokens": 509,
+      "expected": [
+        "amended",
+        "review"
+      ],
+      "observed": [
+        "amended",
+        "first",
+        "quotation",
+        "review",
+        "routine-13",
+        "routine-15",
+        "routine-16",
+        "routine-4",
+        "routine-5"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "LongMedBench",
+      "task": "cross-visit instruction and visit observation",
+      "seed": 6,
+      "method": "eRST",
+      "budget": 512,
+      "all_required": true,
+      "tokens": 505,
+      "expected": [
+        "amended",
+        "review",
+        "second"
+      ],
+      "observed": [
+        "amended",
+        "clinic-referral",
+        "comment",
+        "device",
+        "first",
+        "quotation",
+        "review",
+        "routine-9",
+        "second"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "MedMemoryBench",
+      "task": "updated instruction",
+      "seed": 6,
+      "method": "eRST_no_closure",
+      "budget": 256,
+      "all_required": false,
+      "tokens": 253,
+      "expected": [
+        "amended",
+        "review"
+      ],
+      "observed": [
+        "amended",
+        "quotation",
+        "routine-13",
+        "routine-5"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "MedMemoryBench",
+      "task": "temporal localization",
+      "seed": 6,
+      "method": "eRST_no_closure",
+      "budget": 256,
+      "all_required": false,
+      "tokens": 206,
+      "expected": [
+        "initial",
+        "review"
+      ],
+      "observed": [
+        "routine-1",
+        "routine-13",
+        "routine-5",
+        "routine-9"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "ESL-Bench",
+      "task": "lookup before second measurement",
+      "seed": 6,
+      "method": "eRST_no_closure",
+      "budget": 256,
+      "all_required": true,
+      "tokens": 220,
+      "expected": [
+        "first"
+      ],
+      "observed": [
+        "amended",
+        "device",
+        "first",
+        "routine-2"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "ESL-Bench",
+      "task": "trend input pair",
+      "seed": 6,
+      "method": "eRST_no_closure",
+      "budget": 256,
+      "all_required": true,
+      "tokens": 211,
+      "expected": [
+        "first",
+        "second"
+      ],
+      "observed": [
+        "amended",
+        "device",
+        "first",
+        "second"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "ESL-Bench",
+      "task": "explanation input pair",
+      "seed": 6,
+      "method": "eRST_no_closure",
+      "budget": 256,
+      "all_required": false,
+      "tokens": 211,
+      "expected": [
+        "comment",
+        "device"
+      ],
+      "observed": [
+        "amended",
+        "device",
+        "first",
+        "second"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "LongMedBench",
+      "task": "cross-visit documented instruction",
+      "seed": 6,
+      "method": "eRST_no_closure",
+      "budget": 256,
+      "all_required": false,
+      "tokens": 253,
+      "expected": [
+        "amended",
+        "review"
+      ],
+      "observed": [
+        "amended",
+        "quotation",
+        "routine-13",
+        "routine-5"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "LongMedBench",
+      "task": "cross-visit instruction and visit observation",
+      "seed": 6,
+      "method": "eRST_no_closure",
+      "budget": 256,
+      "all_required": false,
+      "tokens": 246,
+      "expected": [
+        "amended",
+        "review",
+        "second"
+      ],
+      "observed": [
+        "amended",
+        "comment",
+        "first",
+        "quotation"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "MedMemoryBench",
+      "task": "updated instruction",
+      "seed": 6,
+      "method": "eRST_no_closure",
+      "budget": 512,
+      "all_required": false,
+      "tokens": 509,
+      "expected": [
+        "amended",
+        "review"
+      ],
+      "observed": [
+        "amended",
+        "quotation",
+        "routine-1",
+        "routine-13",
+        "routine-14",
+        "routine-15",
+        "routine-16",
+        "routine-4",
+        "routine-5"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "MedMemoryBench",
+      "task": "temporal localization",
+      "seed": 6,
+      "method": "eRST_no_closure",
+      "budget": 512,
+      "all_required": false,
+      "tokens": 363,
+      "expected": [
+        "initial",
+        "review"
+      ],
+      "observed": [
+        "handoff-report",
+        "review",
+        "routine-1",
+        "routine-13",
+        "routine-17",
+        "routine-5",
+        "routine-9"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "ESL-Bench",
+      "task": "lookup before second measurement",
+      "seed": 6,
+      "method": "eRST_no_closure",
+      "budget": 512,
+      "all_required": true,
+      "tokens": 480,
+      "expected": [
+        "first"
+      ],
+      "observed": [
+        "amended",
+        "device",
+        "first",
+        "routine-10",
+        "routine-11",
+        "routine-12",
+        "routine-2",
+        "routine-7",
+        "routine-8"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "ESL-Bench",
+      "task": "trend input pair",
+      "seed": 6,
+      "method": "eRST_no_closure",
+      "budget": 512,
+      "all_required": true,
+      "tokens": 469,
+      "expected": [
+        "first",
+        "second"
+      ],
+      "observed": [
+        "amended",
+        "comment",
+        "device",
+        "first",
+        "routine-11",
+        "routine-12",
+        "routine-3",
+        "routine-7",
+        "second"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "ESL-Bench",
+      "task": "explanation input pair",
+      "seed": 6,
+      "method": "eRST_no_closure",
+      "budget": 512,
+      "all_required": true,
+      "tokens": 469,
+      "expected": [
+        "comment",
+        "device"
+      ],
+      "observed": [
+        "amended",
+        "comment",
+        "device",
+        "first",
+        "routine-10",
+        "routine-12",
+        "routine-2",
+        "routine-8",
+        "second"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "LongMedBench",
+      "task": "cross-visit documented instruction",
+      "seed": 6,
+      "method": "eRST_no_closure",
+      "budget": 512,
+      "all_required": false,
+      "tokens": 509,
+      "expected": [
+        "amended",
+        "review"
+      ],
+      "observed": [
+        "amended",
+        "quotation",
+        "routine-1",
+        "routine-13",
+        "routine-14",
+        "routine-15",
+        "routine-16",
+        "routine-4",
+        "routine-5"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "LongMedBench",
+      "task": "cross-visit instruction and visit observation",
+      "seed": 6,
+      "method": "eRST_no_closure",
+      "budget": 512,
+      "all_required": false,
+      "tokens": 495,
+      "expected": [
+        "amended",
+        "review",
+        "second"
+      ],
+      "observed": [
+        "amended",
+        "clinic-referral",
+        "comment",
+        "device",
+        "first",
+        "quotation",
+        "routine-17",
+        "routine-9",
+        "second"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "MedMemoryBench",
+      "task": "updated instruction",
+      "seed": 7,
+      "method": "eRST",
+      "budget": 256,
+      "all_required": true,
+      "tokens": 216,
+      "expected": [
+        "amended",
+        "review"
+      ],
+      "observed": [
+        "amended",
+        "quotation",
+        "review"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "MedMemoryBench",
+      "task": "temporal localization",
+      "seed": 7,
+      "method": "eRST",
+      "budget": 256,
+      "all_required": false,
+      "tokens": 209,
+      "expected": [
+        "initial",
+        "review"
+      ],
+      "observed": [
+        "routine-1",
+        "routine-11",
+        "routine-5",
+        "routine-6"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "ESL-Bench",
+      "task": "lookup before second measurement",
+      "seed": 7,
+      "method": "eRST",
+      "budget": 256,
+      "all_required": true,
+      "tokens": 231,
+      "expected": [
+        "first"
+      ],
+      "observed": [
+        "amended",
+        "device",
+        "first",
+        "review"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "ESL-Bench",
+      "task": "trend input pair",
+      "seed": 7,
+      "method": "eRST",
+      "budget": 256,
+      "all_required": true,
+      "tokens": 230,
+      "expected": [
+        "first",
+        "second"
+      ],
+      "observed": [
+        "amended",
+        "first",
+        "review",
+        "second"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "ESL-Bench",
+      "task": "explanation input pair",
+      "seed": 7,
+      "method": "eRST",
+      "budget": 256,
+      "all_required": false,
+      "tokens": 231,
+      "expected": [
+        "comment",
+        "device"
+      ],
+      "observed": [
+        "amended",
+        "device",
+        "first",
+        "review"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "LongMedBench",
+      "task": "cross-visit documented instruction",
+      "seed": 7,
+      "method": "eRST",
+      "budget": 256,
+      "all_required": true,
+      "tokens": 216,
+      "expected": [
+        "amended",
+        "review"
+      ],
+      "observed": [
+        "amended",
+        "quotation",
+        "review"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "LongMedBench",
+      "task": "cross-visit instruction and visit observation",
+      "seed": 7,
+      "method": "eRST",
+      "budget": 256,
+      "all_required": false,
+      "tokens": 216,
+      "expected": [
+        "amended",
+        "review",
+        "second"
+      ],
+      "observed": [
+        "amended",
+        "quotation",
+        "review"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "MedMemoryBench",
+      "task": "updated instruction",
+      "seed": 7,
+      "method": "eRST",
+      "budget": 512,
+      "all_required": true,
+      "tokens": 472,
+      "expected": [
+        "amended",
+        "review"
+      ],
+      "observed": [
+        "amended",
+        "quotation",
+        "review",
+        "routine-1",
+        "routine-18",
+        "routine-6",
+        "routine-8",
+        "routine-9"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "MedMemoryBench",
+      "task": "temporal localization",
+      "seed": 7,
+      "method": "eRST",
+      "budget": 512,
+      "all_required": false,
+      "tokens": 470,
+      "expected": [
+        "initial",
+        "review"
+      ],
+      "observed": [
+        "review",
+        "routine-1",
+        "routine-10",
+        "routine-11",
+        "routine-16",
+        "routine-4",
+        "routine-5",
+        "routine-6",
+        "routine-8"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "ESL-Bench",
+      "task": "lookup before second measurement",
+      "seed": 7,
+      "method": "eRST",
+      "budget": 512,
+      "all_required": true,
+      "tokens": 491,
+      "expected": [
+        "first"
+      ],
+      "observed": [
+        "amended",
+        "device",
+        "first",
+        "review",
+        "routine-0",
+        "routine-12",
+        "routine-14",
+        "routine-3",
+        "routine-4"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "ESL-Bench",
+      "task": "trend input pair",
+      "seed": 7,
+      "method": "eRST",
+      "budget": 512,
+      "all_required": true,
+      "tokens": 480,
+      "expected": [
+        "first",
+        "second"
+      ],
+      "observed": [
+        "amended",
+        "comment",
+        "device",
+        "first",
+        "review",
+        "routine-12",
+        "routine-14",
+        "routine-3",
+        "second"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "ESL-Bench",
+      "task": "explanation input pair",
+      "seed": 7,
+      "method": "eRST",
+      "budget": 512,
+      "all_required": true,
+      "tokens": 480,
+      "expected": [
+        "comment",
+        "device"
+      ],
+      "observed": [
+        "amended",
+        "comment",
+        "device",
+        "first",
+        "review",
+        "routine-12",
+        "routine-14",
+        "routine-3",
+        "second"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "LongMedBench",
+      "task": "cross-visit documented instruction",
+      "seed": 7,
+      "method": "eRST",
+      "budget": 512,
+      "all_required": true,
+      "tokens": 472,
+      "expected": [
+        "amended",
+        "review"
+      ],
+      "observed": [
+        "amended",
+        "quotation",
+        "review",
+        "routine-1",
+        "routine-18",
+        "routine-6",
+        "routine-8",
+        "routine-9"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "LongMedBench",
+      "task": "cross-visit instruction and visit observation",
+      "seed": 7,
+      "method": "eRST",
+      "budget": 512,
+      "all_required": true,
+      "tokens": 505,
+      "expected": [
+        "amended",
+        "review",
+        "second"
+      ],
+      "observed": [
+        "amended",
+        "clinic-referral",
+        "comment",
+        "device",
+        "first",
+        "quotation",
+        "review",
+        "routine-1",
+        "second"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "MedMemoryBench",
+      "task": "updated instruction",
+      "seed": 7,
+      "method": "eRST_no_closure",
+      "budget": 256,
+      "all_required": false,
+      "tokens": 253,
+      "expected": [
+        "amended",
+        "review"
+      ],
+      "observed": [
+        "amended",
+        "quotation",
+        "routine-18",
+        "routine-6"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "MedMemoryBench",
+      "task": "temporal localization",
+      "seed": 7,
+      "method": "eRST_no_closure",
+      "budget": 256,
+      "all_required": false,
+      "tokens": 209,
+      "expected": [
+        "initial",
+        "review"
+      ],
+      "observed": [
+        "routine-1",
+        "routine-11",
+        "routine-5",
+        "routine-6"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "ESL-Bench",
+      "task": "lookup before second measurement",
+      "seed": 7,
+      "method": "eRST_no_closure",
+      "budget": 256,
+      "all_required": true,
+      "tokens": 220,
+      "expected": [
+        "first"
+      ],
+      "observed": [
+        "amended",
+        "device",
+        "first",
+        "routine-12"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "ESL-Bench",
+      "task": "trend input pair",
+      "seed": 7,
+      "method": "eRST_no_closure",
+      "budget": 256,
+      "all_required": true,
+      "tokens": 211,
+      "expected": [
+        "first",
+        "second"
+      ],
+      "observed": [
+        "amended",
+        "device",
+        "first",
+        "second"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "ESL-Bench",
+      "task": "explanation input pair",
+      "seed": 7,
+      "method": "eRST_no_closure",
+      "budget": 256,
+      "all_required": false,
+      "tokens": 211,
+      "expected": [
+        "comment",
+        "device"
+      ],
+      "observed": [
+        "amended",
+        "device",
+        "first",
+        "second"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "LongMedBench",
+      "task": "cross-visit documented instruction",
+      "seed": 7,
+      "method": "eRST_no_closure",
+      "budget": 256,
+      "all_required": false,
+      "tokens": 253,
+      "expected": [
+        "amended",
+        "review"
+      ],
+      "observed": [
+        "amended",
+        "quotation",
+        "routine-18",
+        "routine-6"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "LongMedBench",
+      "task": "cross-visit instruction and visit observation",
+      "seed": 7,
+      "method": "eRST_no_closure",
+      "budget": 256,
+      "all_required": false,
+      "tokens": 246,
+      "expected": [
+        "amended",
+        "review",
+        "second"
+      ],
+      "observed": [
+        "amended",
+        "comment",
+        "first",
+        "quotation"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "MedMemoryBench",
+      "task": "updated instruction",
+      "seed": 7,
+      "method": "eRST_no_closure",
+      "budget": 512,
+      "all_required": false,
+      "tokens": 505,
+      "expected": [
+        "amended",
+        "review"
+      ],
+      "observed": [
+        "amended",
+        "quotation",
+        "routine-1",
+        "routine-11",
+        "routine-18",
+        "routine-6",
+        "routine-8",
+        "routine-9",
+        "second"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "MedMemoryBench",
+      "task": "temporal localization",
+      "seed": 7,
+      "method": "eRST_no_closure",
+      "budget": 512,
+      "all_required": false,
+      "tokens": 470,
+      "expected": [
+        "initial",
+        "review"
+      ],
+      "observed": [
+        "review",
+        "routine-1",
+        "routine-10",
+        "routine-11",
+        "routine-16",
+        "routine-4",
+        "routine-5",
+        "routine-6",
+        "routine-8"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "ESL-Bench",
+      "task": "lookup before second measurement",
+      "seed": 7,
+      "method": "eRST_no_closure",
+      "budget": 512,
+      "all_required": true,
+      "tokens": 480,
+      "expected": [
+        "first"
+      ],
+      "observed": [
+        "amended",
+        "device",
+        "first",
+        "routine-0",
+        "routine-10",
+        "routine-12",
+        "routine-14",
+        "routine-3",
+        "routine-4"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "ESL-Bench",
+      "task": "trend input pair",
+      "seed": 7,
+      "method": "eRST_no_closure",
+      "budget": 512,
+      "all_required": true,
+      "tokens": 469,
+      "expected": [
+        "first",
+        "second"
+      ],
+      "observed": [
+        "amended",
+        "comment",
+        "device",
+        "first",
+        "routine-0",
+        "routine-12",
+        "routine-14",
+        "routine-3",
+        "second"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "ESL-Bench",
+      "task": "explanation input pair",
+      "seed": 7,
+      "method": "eRST_no_closure",
+      "budget": 512,
+      "all_required": true,
+      "tokens": 469,
+      "expected": [
+        "comment",
+        "device"
+      ],
+      "observed": [
+        "amended",
+        "comment",
+        "device",
+        "first",
+        "routine-0",
+        "routine-12",
+        "routine-14",
+        "routine-3",
+        "second"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "LongMedBench",
+      "task": "cross-visit documented instruction",
+      "seed": 7,
+      "method": "eRST_no_closure",
+      "budget": 512,
+      "all_required": false,
+      "tokens": 505,
+      "expected": [
+        "amended",
+        "review"
+      ],
+      "observed": [
+        "amended",
+        "quotation",
+        "routine-1",
+        "routine-11",
+        "routine-18",
+        "routine-6",
+        "routine-8",
+        "routine-9",
+        "second"
+      ]
+    },
+    {
+      "experiment_id": "HA-02",
+      "reference": "LongMedBench",
+      "task": "cross-visit instruction and visit observation",
+      "seed": 7,
+      "method": "eRST_no_closure",
+      "budget": 512,
+      "all_required": false,
+      "tokens": 495,
+      "expected": [
+        "amended",
+        "review",
+        "second"
+      ],
+      "observed": [
+        "amended",
+        "clinic-referral",
+        "comment",
+        "device",
+        "first",
+        "quotation",
+        "routine-1",
+        "routine-11",
+        "second"
+      ]
+    }
+  ]
+}

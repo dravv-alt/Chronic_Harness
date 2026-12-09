@@ -1,0 +1,1878 @@
+{
+  "PB-LCM-02": {
+    "carememory@256": {
+      "overall": {
+        "n": 1533,
+        "success": 367,
+        "rate": 0.2394,
+        "wilson_95": [
+          0.2187,
+          0.2614
+        ],
+        "mean_tokens": 241.08,
+        "median_tokens": 242,
+        "p95_tokens": 256,
+        "mean_returned": 5.169,
+        "empty_packets": 0,
+        "truncated_queries": 0,
+        "any_hit_count": 474,
+        "any_hit_rate": 0.3092,
+        "total_gold": 2350,
+        "total_hits": 499,
+        "micro_recall": 0.2123,
+        "macro_recall": 0.2683,
+        "micro_precision": 0.063,
+        "cluster_bootstrap_95": [
+          0.2154,
+          0.2666
+        ],
+        "mean_latency_ms": 41.206,
+        "p95_latency_ms": 54.305
+      },
+      "by_category": {
+        "1": {
+          "n": 280,
+          "success": 2,
+          "rate": 0.0071,
+          "wilson_95": [
+            0.002,
+            0.0257
+          ],
+          "mean_tokens": 240.39,
+          "median_tokens": 241,
+          "p95_tokens": 256,
+          "mean_returned": 5.218,
+          "empty_packets": 0,
+          "truncated_queries": 0,
+          "any_hit_count": 65,
+          "any_hit_rate": 0.2321,
+          "total_gold": 873,
+          "total_hits": 79,
+          "micro_recall": 0.0905,
+          "macro_recall": 0.0897,
+          "micro_precision": 0.0541,
+          "cluster_bootstrap_95": [
+            0.0,
+            0.0157
+          ],
+          "mean_latency_ms": 40.593,
+          "p95_latency_ms": 53.487
+        },
+        "2": {
+          "n": 320,
+          "success": 81,
+          "rate": 0.2531,
+          "wilson_95": [
+            0.2086,
+            0.3035
+          ],
+          "mean_tokens": 240.84,
+          "median_tokens": 242,
+          "p95_tokens": 256,
+          "mean_returned": 5.269,
+          "empty_packets": 0,
+          "truncated_queries": 0,
+          "any_hit_count": 101,
+          "any_hit_rate": 0.3156,
+          "total_gold": 374,
+          "total_hits": 102,
+          "micro_recall": 0.2727,
+          "macro_recall": 0.282,
+          "micro_precision": 0.0605,
+          "cluster_bootstrap_95": [
+            0.2186,
+            0.2883
+          ],
+          "mean_latency_ms": 40.368,
+          "p95_latency_ms": 52.647
+        },
+        "3": {
+          "n": 92,
+          "success": 6,
+          "rate": 0.0652,
+          "wilson_95": [
+            0.0302,
+            0.1351
+          ],
+          "mean_tokens": 238.82,
+          "median_tokens": 238,
+          "p95_tokens": 255,
+          "mean_returned": 5.196,
+          "empty_packets": 0,
+          "truncated_queries": 0,
+          "any_hit_count": 13,
+          "any_hit_rate": 0.1413,
+          "total_gold": 208,
+          "total_hits": 14,
+          "micro_recall": 0.0673,
+          "macro_recall": 0.0987,
+          "micro_precision": 0.0293,
+          "cluster_bootstrap_95": [
+            0.0227,
+            0.1125
+          ],
+          "mean_latency_ms": 41.035,
+          "p95_latency_ms": 54.305
+        },
+        "4": {
+          "n": 841,
+          "success": 278,
+          "rate": 0.3306,
+          "wilson_95": [
+            0.2996,
+            0.3631
+          ],
+          "mean_tokens": 241.65,
+          "median_tokens": 243,
+          "p95_tokens": 256,
+          "mean_returned": 5.112,
+          "empty_packets": 0,
+          "truncated_queries": 0,
+          "any_hit_count": 295,
+          "any_hit_rate": 0.3508,
+          "total_gold": 895,
+          "total_hits": 304,
+          "micro_recall": 0.3397,
+          "macro_recall": 0.3411,
+          "micro_precision": 0.0707,
+          "cluster_bootstrap_95": [
+            0.2852,
+            0.3729
+          ],
+          "mean_latency_ms": 41.748,
+          "p95_latency_ms": 54.906
+        }
+      }
+    },
+    "carememory@512": {
+      "overall": {
+        "n": 1533,
+        "success": 508,
+        "rate": 0.3314,
+        "wilson_95": [
+          0.3083,
+          0.3553
+        ],
+        "mean_tokens": 496.6,
+        "median_tokens": 498,
+        "p95_tokens": 512,
+        "mean_returned": 10.556,
+        "empty_packets": 0,
+        "truncated_queries": 0,
+        "any_hit_count": 656,
+        "any_hit_rate": 0.4279,
+        "total_gold": 2350,
+        "total_hits": 706,
+        "micro_recall": 0.3004,
+        "macro_recall": 0.3723,
+        "micro_precision": 0.0436,
+        "cluster_bootstrap_95": [
+          0.2952,
+          0.3774
+        ],
+        "mean_latency_ms": 41.007,
+        "p95_latency_ms": 53.299
+      },
+      "by_category": {
+        "1": {
+          "n": 280,
+          "success": 8,
+          "rate": 0.0286,
+          "wilson_95": [
+            0.0145,
+            0.0554
+          ],
+          "mean_tokens": 496.49,
+          "median_tokens": 497,
+          "p95_tokens": 512,
+          "mean_returned": 10.571,
+          "empty_packets": 0,
+          "truncated_queries": 0,
+          "any_hit_count": 106,
+          "any_hit_rate": 0.3786,
+          "total_gold": 873,
+          "total_hits": 136,
+          "micro_recall": 0.1558,
+          "macro_recall": 0.1644,
+          "micro_precision": 0.0459,
+          "cluster_bootstrap_95": [
+            0.0204,
+            0.0361
+          ],
+          "mean_latency_ms": 40.525,
+          "p95_latency_ms": 53.031
+        },
+        "2": {
+          "n": 320,
+          "success": 117,
+          "rate": 0.3656,
+          "wilson_95": [
+            0.3147,
+            0.4197
+          ],
+          "mean_tokens": 496.55,
+          "median_tokens": 497,
+          "p95_tokens": 512,
+          "mean_returned": 10.781,
+          "empty_packets": 0,
+          "truncated_queries": 0,
+          "any_hit_count": 136,
+          "any_hit_rate": 0.425,
+          "total_gold": 374,
+          "total_hits": 143,
+          "micro_recall": 0.3824,
+          "macro_recall": 0.3956,
+          "micro_precision": 0.0414,
+          "cluster_bootstrap_95": [
+            0.3254,
+            0.4118
+          ],
+          "mean_latency_ms": 40.382,
+          "p95_latency_ms": 53.814
+        },
+        "3": {
+          "n": 92,
+          "success": 12,
+          "rate": 0.1304,
+          "wilson_95": [
+            0.0762,
+            0.2143
+          ],
+          "mean_tokens": 498.39,
+          "median_tokens": 499,
+          "p95_tokens": 512,
+          "mean_returned": 10.815,
+          "empty_packets": 0,
+          "truncated_queries": 0,
+          "any_hit_count": 20,
+          "any_hit_rate": 0.2174,
+          "total_gold": 208,
+          "total_hits": 21,
+          "micro_recall": 0.101,
+          "macro_recall": 0.1667,
+          "micro_precision": 0.0211,
+          "cluster_bootstrap_95": [
+            0.0645,
+            0.1974
+          ],
+          "mean_latency_ms": 42.136,
+          "p95_latency_ms": 55.65
+        },
+        "4": {
+          "n": 841,
+          "success": 371,
+          "rate": 0.4411,
+          "wilson_95": [
+            0.4079,
+            0.4749
+          ],
+          "mean_tokens": 496.47,
+          "median_tokens": 497,
+          "p95_tokens": 512,
+          "mean_returned": 10.436,
+          "empty_packets": 0,
+          "truncated_queries": 0,
+          "any_hit_count": 394,
+          "any_hit_rate": 0.4685,
+          "total_gold": 895,
+          "total_hits": 406,
+          "micro_recall": 0.4536,
+          "macro_recall": 0.4552,
+          "micro_precision": 0.0463,
+          "cluster_bootstrap_95": [
+            0.3757,
+            0.5093
+          ],
+          "mean_latency_ms": 41.281,
+          "p95_latency_ms": 52.771
+        }
+      }
+    },
+    "carememory@1024": {
+      "overall": {
+        "n": 1533,
+        "success": 652,
+        "rate": 0.4253,
+        "wilson_95": [
+          0.4008,
+          0.4502
+        ],
+        "mean_tokens": 1008.81,
+        "median_tokens": 1010,
+        "p95_tokens": 1024,
+        "mean_returned": 21.192,
+        "empty_packets": 0,
+        "truncated_queries": 0,
+        "any_hit_count": 825,
+        "any_hit_rate": 0.5382,
+        "total_gold": 2350,
+        "total_hits": 917,
+        "micro_recall": 0.3902,
+        "macro_recall": 0.4755,
+        "micro_precision": 0.0282,
+        "cluster_bootstrap_95": [
+          0.3858,
+          0.4718
+        ],
+        "mean_latency_ms": 41.416,
+        "p95_latency_ms": 54.495
+      },
+      "by_category": {
+        "1": {
+          "n": 280,
+          "success": 18,
+          "rate": 0.0643,
+          "wilson_95": [
+            0.041,
+            0.0993
+          ],
+          "mean_tokens": 1008.14,
+          "median_tokens": 1009,
+          "p95_tokens": 1023,
+          "mean_returned": 20.961,
+          "empty_packets": 0,
+          "truncated_queries": 0,
+          "any_hit_count": 140,
+          "any_hit_rate": 0.5,
+          "total_gold": 873,
+          "total_hits": 201,
+          "micro_recall": 0.2302,
+          "macro_recall": 0.2475,
+          "micro_precision": 0.0342,
+          "cluster_bootstrap_95": [
+            0.0476,
+            0.0804
+          ],
+          "mean_latency_ms": 41.487,
+          "p95_latency_ms": 55.196
+        },
+        "2": {
+          "n": 320,
+          "success": 147,
+          "rate": 0.4594,
+          "wilson_95": [
+            0.4056,
+            0.5141
+          ],
+          "mean_tokens": 1009.15,
+          "median_tokens": 1013,
+          "p95_tokens": 1024,
+          "mean_returned": 21.712,
+          "empty_packets": 0,
+          "truncated_queries": 0,
+          "any_hit_count": 167,
+          "any_hit_rate": 0.5219,
+          "total_gold": 374,
+          "total_hits": 177,
+          "micro_recall": 0.4733,
+          "macro_recall": 0.4909,
+          "micro_precision": 0.0255,
+          "cluster_bootstrap_95": [
+            0.3866,
+            0.5348
+          ],
+          "mean_latency_ms": 40.84,
+          "p95_latency_ms": 52.997
+        },
+        "3": {
+          "n": 92,
+          "success": 18,
+          "rate": 0.1957,
+          "wilson_95": [
+            0.1275,
+            0.2882
+          ],
+          "mean_tokens": 1007.76,
+          "median_tokens": 1008,
+          "p95_tokens": 1024,
+          "mean_returned": 21.5,
+          "empty_packets": 0,
+          "truncated_queries": 0,
+          "any_hit_count": 29,
+          "any_hit_rate": 0.3152,
+          "total_gold": 208,
+          "total_hits": 33,
+          "micro_recall": 0.1587,
+          "macro_recall": 0.2527,
+          "micro_precision": 0.0167,
+          "cluster_bootstrap_95": [
+            0.1034,
+            0.2772
+          ],
+          "mean_latency_ms": 42.295,
+          "p95_latency_ms": 53.862
+        },
+        "4": {
+          "n": 841,
+          "success": 469,
+          "rate": 0.5577,
+          "wilson_95": [
+            0.5239,
+            0.5909
+          ],
+          "mean_tokens": 1009.02,
+          "median_tokens": 1010,
+          "p95_tokens": 1024,
+          "mean_returned": 21.038,
+          "empty_packets": 0,
+          "truncated_queries": 0,
+          "any_hit_count": 489,
+          "any_hit_rate": 0.5815,
+          "total_gold": 895,
+          "total_hits": 506,
+          "micro_recall": 0.5654,
+          "macro_recall": 0.57,
+          "micro_precision": 0.0286,
+          "cluster_bootstrap_95": [
+            0.4965,
+            0.626
+          ],
+          "mean_latency_ms": 41.515,
+          "p95_latency_ms": 54.807
+        }
+      }
+    },
+    "carememory@2048": {
+      "overall": {
+        "n": 1533,
+        "success": 848,
+        "rate": 0.5532,
+        "wilson_95": [
+          0.5282,
+          0.5779
+        ],
+        "mean_tokens": 2034.08,
+        "median_tokens": 2037,
+        "p95_tokens": 2048,
+        "mean_returned": 39.785,
+        "empty_packets": 0,
+        "truncated_queries": 0,
+        "any_hit_count": 1067,
+        "any_hit_rate": 0.696,
+        "total_gold": 2350,
+        "total_hits": 1248,
+        "micro_recall": 0.5311,
+        "macro_recall": 0.6187,
+        "micro_precision": 0.0205,
+        "cluster_bootstrap_95": [
+          0.5108,
+          0.5954
+        ],
+        "mean_latency_ms": 42.261,
+        "p95_latency_ms": 55.297
+      },
+      "by_category": {
+        "1": {
+          "n": 280,
+          "success": 38,
+          "rate": 0.1357,
+          "wilson_95": [
+            0.1005,
+            0.1808
+          ],
+          "mean_tokens": 2034.32,
+          "median_tokens": 2038,
+          "p95_tokens": 2048,
+          "mean_returned": 39.2,
+          "empty_packets": 0,
+          "truncated_queries": 0,
+          "any_hit_count": 196,
+          "any_hit_rate": 0.7,
+          "total_gold": 873,
+          "total_hits": 325,
+          "micro_recall": 0.3723,
+          "macro_recall": 0.3928,
+          "micro_precision": 0.0296,
+          "cluster_bootstrap_95": [
+            0.0912,
+            0.1812
+          ],
+          "mean_latency_ms": 41.573,
+          "p95_latency_ms": 54.8
+        },
+        "2": {
+          "n": 320,
+          "success": 195,
+          "rate": 0.6094,
+          "wilson_95": [
+            0.5549,
+            0.6612
+          ],
+          "mean_tokens": 2032.98,
+          "median_tokens": 2035,
+          "p95_tokens": 2048,
+          "mean_returned": 40.506,
+          "empty_packets": 0,
+          "truncated_queries": 0,
+          "any_hit_count": 217,
+          "any_hit_rate": 0.6781,
+          "total_gold": 374,
+          "total_hits": 234,
+          "micro_recall": 0.6257,
+          "macro_recall": 0.6445,
+          "micro_precision": 0.0181,
+          "cluster_bootstrap_95": [
+            0.5505,
+            0.6716
+          ],
+          "mean_latency_ms": 41.52,
+          "p95_latency_ms": 53.824
+        },
+        "3": {
+          "n": 92,
+          "success": 28,
+          "rate": 0.3043,
+          "wilson_95": [
+            0.2197,
+            0.4046
+          ],
+          "mean_tokens": 2034.7,
+          "median_tokens": 2037,
+          "p95_tokens": 2048,
+          "mean_returned": 40.207,
+          "empty_packets": 0,
+          "truncated_queries": 0,
+          "any_hit_count": 51,
+          "any_hit_rate": 0.5543,
+          "total_gold": 208,
+          "total_hits": 63,
+          "micro_recall": 0.3029,
+          "macro_recall": 0.4041,
+          "micro_precision": 0.017,
+          "cluster_bootstrap_95": [
+            0.18,
+            0.4149
+          ],
+          "mean_latency_ms": 42.728,
+          "p95_latency_ms": 56.301
+        },
+        "4": {
+          "n": 841,
+          "success": 587,
+          "rate": 0.698,
+          "wilson_95": [
+            0.6661,
+            0.7281
+          ],
+          "mean_tokens": 2034.36,
+          "median_tokens": 2037,
+          "p95_tokens": 2048,
+          "mean_returned": 39.66,
+          "empty_packets": 0,
+          "truncated_queries": 0,
+          "any_hit_count": 603,
+          "any_hit_rate": 0.717,
+          "total_gold": 895,
+          "total_hits": 626,
+          "micro_recall": 0.6994,
+          "macro_recall": 0.7075,
+          "micro_precision": 0.0188,
+          "cluster_bootstrap_95": [
+            0.6555,
+            0.7518
+          ],
+          "mean_latency_ms": 42.721,
+          "p95_latency_ms": 56.079
+        }
+      }
+    }
+  },
+  "PB-LCM-03": {
+    "carememory@256": {
+      "overall": {
+        "n": 446,
+        "success": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.0085
+        ],
+        "mean_tokens": 241.16,
+        "median_tokens": 242,
+        "p95_tokens": 256,
+        "mean_returned": 5.155,
+        "empty_packets": 0,
+        "truncated_queries": 0,
+        "micro_precision": 0.0,
+        "cluster_bootstrap_95": [
+          0.0,
+          0.0
+        ],
+        "mean_latency_ms": 40.949,
+        "p95_latency_ms": 54.336
+      }
+    },
+    "carememory@512": {
+      "overall": {
+        "n": 446,
+        "success": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.0085
+        ],
+        "mean_tokens": 497.48,
+        "median_tokens": 500,
+        "p95_tokens": 512,
+        "mean_returned": 10.563,
+        "empty_packets": 0,
+        "truncated_queries": 0,
+        "micro_precision": 0.0,
+        "cluster_bootstrap_95": [
+          0.0,
+          0.0
+        ],
+        "mean_latency_ms": 41.22,
+        "p95_latency_ms": 54.294
+      }
+    },
+    "carememory@1024": {
+      "overall": {
+        "n": 446,
+        "success": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.0085
+        ],
+        "mean_tokens": 1009.34,
+        "median_tokens": 1012,
+        "p95_tokens": 1024,
+        "mean_returned": 21.291,
+        "empty_packets": 0,
+        "truncated_queries": 0,
+        "micro_precision": 0.0,
+        "cluster_bootstrap_95": [
+          0.0,
+          0.0
+        ],
+        "mean_latency_ms": 41.059,
+        "p95_latency_ms": 54.179
+      }
+    },
+    "carememory@2048": {
+      "overall": {
+        "n": 446,
+        "success": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.0085
+        ],
+        "mean_tokens": 2034.18,
+        "median_tokens": 2037,
+        "p95_tokens": 2048,
+        "mean_returned": 40.123,
+        "empty_packets": 0,
+        "truncated_queries": 0,
+        "micro_precision": 0.0,
+        "cluster_bootstrap_95": [
+          0.0,
+          0.0
+        ],
+        "mean_latency_ms": 42.128,
+        "p95_latency_ms": 53.682
+      }
+    }
+  },
+  "PB-LME-02": {
+    "carememory@256": {
+      "answerable": {
+        "n": 470,
+        "success": 291,
+        "rate": 0.6191,
+        "wilson_95": [
+          0.5744,
+          0.6619
+        ],
+        "mean_tokens": 240.95,
+        "median_tokens": 243,
+        "p95_tokens": 256,
+        "mean_returned": 2.528,
+        "empty_packets": 0,
+        "truncated_queries": 22,
+        "any_hit_count": 449,
+        "any_hit_rate": 0.9553,
+        "total_gold": 890,
+        "total_hits": 627,
+        "micro_recall": 0.7045,
+        "macro_recall": 0.7819,
+        "micro_precision": 0.5278,
+        "mean_latency_ms": 71.01,
+        "p95_latency_ms": 86.852
+      },
+      "unanswerable": {
+        "n": 30,
+        "success": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.1135
+        ],
+        "mean_tokens": 240.73,
+        "median_tokens": 245,
+        "p95_tokens": 255,
+        "mean_returned": 2.867,
+        "empty_packets": 0,
+        "truncated_queries": 0,
+        "any_hit_count": 26,
+        "any_hit_rate": 0.8667,
+        "total_gold": 58,
+        "total_hits": 34,
+        "micro_recall": 0.5862,
+        "macro_recall": 0.6083,
+        "micro_precision": 0.3953,
+        "mean_latency_ms": 75.681,
+        "p95_latency_ms": 101.859
+      },
+      "by_category": {
+        "knowledge-update": {
+          "n": 72,
+          "success": 45,
+          "rate": 0.625,
+          "wilson_95": [
+            0.5095,
+            0.7278
+          ],
+          "mean_tokens": 240.9,
+          "median_tokens": 242,
+          "p95_tokens": 256,
+          "mean_returned": 2.194,
+          "empty_packets": 0,
+          "truncated_queries": 0,
+          "any_hit_count": 72,
+          "any_hit_rate": 1.0,
+          "total_gold": 144,
+          "total_hits": 117,
+          "micro_recall": 0.8125,
+          "macro_recall": 0.8125,
+          "micro_precision": 0.7405,
+          "mean_latency_ms": 71.423,
+          "p95_latency_ms": 93.529
+        },
+        "multi-session": {
+          "n": 121,
+          "success": 39,
+          "rate": 0.3223,
+          "wilson_95": [
+            0.2456,
+            0.4099
+          ],
+          "mean_tokens": 239.55,
+          "median_tokens": 243,
+          "p95_tokens": 256,
+          "mean_returned": 2.554,
+          "empty_packets": 0,
+          "truncated_queries": 0,
+          "any_hit_count": 117,
+          "any_hit_rate": 0.9669,
+          "total_gold": 316,
+          "total_hits": 185,
+          "micro_recall": 0.5854,
+          "macro_recall": 0.6293,
+          "micro_precision": 0.5987,
+          "mean_latency_ms": 70.29,
+          "p95_latency_ms": 82.826
+        },
+        "single-session-assistant": {
+          "n": 56,
+          "success": 55,
+          "rate": 0.9821,
+          "wilson_95": [
+            0.9055,
+            0.9968
+          ],
+          "mean_tokens": 241.11,
+          "median_tokens": 241,
+          "p95_tokens": 255,
+          "mean_returned": 2.179,
+          "empty_packets": 0,
+          "truncated_queries": 19,
+          "any_hit_count": 55,
+          "any_hit_rate": 0.9821,
+          "total_gold": 56,
+          "total_hits": 55,
+          "micro_recall": 0.9821,
+          "macro_recall": 0.9821,
+          "micro_precision": 0.4508,
+          "mean_latency_ms": 73.638,
+          "p95_latency_ms": 92.11
+        },
+        "single-session-preference": {
+          "n": 30,
+          "success": 26,
+          "rate": 0.8667,
+          "wilson_95": [
+            0.7032,
+            0.9469
+          ],
+          "mean_tokens": 240.97,
+          "median_tokens": 244,
+          "p95_tokens": 254,
+          "mean_returned": 2.8,
+          "empty_packets": 0,
+          "truncated_queries": 0,
+          "any_hit_count": 26,
+          "any_hit_rate": 0.8667,
+          "total_gold": 30,
+          "total_hits": 26,
+          "micro_recall": 0.8667,
+          "macro_recall": 0.8667,
+          "micro_precision": 0.3095,
+          "mean_latency_ms": 70.791,
+          "p95_latency_ms": 85.231
+        },
+        "single-session-user": {
+          "n": 64,
+          "success": 63,
+          "rate": 0.9844,
+          "wilson_95": [
+            0.9167,
+            0.9972
+          ],
+          "mean_tokens": 241.44,
+          "median_tokens": 244,
+          "p95_tokens": 256,
+          "mean_returned": 2.578,
+          "empty_packets": 0,
+          "truncated_queries": 0,
+          "any_hit_count": 63,
+          "any_hit_rate": 0.9844,
+          "total_gold": 64,
+          "total_hits": 63,
+          "micro_recall": 0.9844,
+          "macro_recall": 0.9844,
+          "micro_precision": 0.3818,
+          "mean_latency_ms": 71.271,
+          "p95_latency_ms": 85.238
+        },
+        "temporal-reasoning": {
+          "n": 127,
+          "success": 63,
+          "rate": 0.4961,
+          "wilson_95": [
+            0.4105,
+            0.5818
+          ],
+          "mean_tokens": 241.98,
+          "median_tokens": 244,
+          "p95_tokens": 256,
+          "mean_returned": 2.756,
+          "empty_packets": 0,
+          "truncated_queries": 3,
+          "any_hit_count": 116,
+          "any_hit_rate": 0.9134,
+          "total_gold": 280,
+          "total_hits": 181,
+          "micro_recall": 0.6464,
+          "macro_recall": 0.6995,
+          "micro_precision": 0.5171,
+          "mean_latency_ms": 70.222,
+          "p95_latency_ms": 84.629
+        },
+        "unanswerable": {
+          "n": 30,
+          "success": 0,
+          "rate": 0.0,
+          "wilson_95": [
+            0.0,
+            0.1135
+          ],
+          "mean_tokens": 240.73,
+          "median_tokens": 245,
+          "p95_tokens": 255,
+          "mean_returned": 2.867,
+          "empty_packets": 0,
+          "truncated_queries": 0,
+          "any_hit_count": 26,
+          "any_hit_rate": 0.8667,
+          "total_gold": 58,
+          "total_hits": 34,
+          "micro_recall": 0.5862,
+          "macro_recall": 0.6083,
+          "micro_precision": 0.3953,
+          "mean_latency_ms": 75.681,
+          "p95_latency_ms": 101.859
+        }
+      }
+    },
+    "carememory@512": {
+      "answerable": {
+        "n": 470,
+        "success": 384,
+        "rate": 0.817,
+        "wilson_95": [
+          0.7795,
+          0.8494
+        ],
+        "mean_tokens": 496.11,
+        "median_tokens": 498,
+        "p95_tokens": 511,
+        "mean_returned": 4.064,
+        "empty_packets": 0,
+        "truncated_queries": 22,
+        "any_hit_count": 463,
+        "any_hit_rate": 0.9851,
+        "total_gold": 890,
+        "total_hits": 763,
+        "micro_recall": 0.8573,
+        "macro_recall": 0.9072,
+        "micro_precision": 0.3995,
+        "mean_latency_ms": 69.383,
+        "p95_latency_ms": 85.638
+      },
+      "unanswerable": {
+        "n": 30,
+        "success": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.1135
+        ],
+        "mean_tokens": 494.73,
+        "median_tokens": 494,
+        "p95_tokens": 511,
+        "mean_returned": 4.9,
+        "empty_packets": 0,
+        "truncated_queries": 0,
+        "any_hit_count": 28,
+        "any_hit_rate": 0.9333,
+        "total_gold": 58,
+        "total_hits": 48,
+        "micro_recall": 0.8276,
+        "macro_recall": 0.8306,
+        "micro_precision": 0.3265,
+        "mean_latency_ms": 73.584,
+        "p95_latency_ms": 98.714
+      },
+      "by_category": {
+        "knowledge-update": {
+          "n": 72,
+          "success": 63,
+          "rate": 0.875,
+          "wilson_95": [
+            0.7792,
+            0.9328
+          ],
+          "mean_tokens": 497.88,
+          "median_tokens": 500,
+          "p95_tokens": 511,
+          "mean_returned": 3.528,
+          "empty_packets": 0,
+          "truncated_queries": 0,
+          "any_hit_count": 72,
+          "any_hit_rate": 1.0,
+          "total_gold": 144,
+          "total_hits": 135,
+          "micro_recall": 0.9375,
+          "macro_recall": 0.9375,
+          "micro_precision": 0.5315,
+          "mean_latency_ms": 70.564,
+          "p95_latency_ms": 96.885
+        },
+        "multi-session": {
+          "n": 121,
+          "success": 78,
+          "rate": 0.6446,
+          "wilson_95": [
+            0.5561,
+            0.7243
+          ],
+          "mean_tokens": 496.47,
+          "median_tokens": 499,
+          "p95_tokens": 511,
+          "mean_returned": 4.149,
+          "empty_packets": 0,
+          "truncated_queries": 0,
+          "any_hit_count": 119,
+          "any_hit_rate": 0.9835,
+          "total_gold": 316,
+          "total_hits": 256,
+          "micro_recall": 0.8101,
+          "macro_recall": 0.842,
+          "micro_precision": 0.51,
+          "mean_latency_ms": 68.124,
+          "p95_latency_ms": 83.272
+        },
+        "single-session-assistant": {
+          "n": 56,
+          "success": 56,
+          "rate": 1.0,
+          "wilson_95": [
+            0.9358,
+            1.0
+          ],
+          "mean_tokens": 495.18,
+          "median_tokens": 496,
+          "p95_tokens": 512,
+          "mean_returned": 3.536,
+          "empty_packets": 0,
+          "truncated_queries": 19,
+          "any_hit_count": 56,
+          "any_hit_rate": 1.0,
+          "total_gold": 56,
+          "total_hits": 56,
+          "micro_recall": 1.0,
+          "macro_recall": 1.0,
+          "micro_precision": 0.2828,
+          "mean_latency_ms": 72.595,
+          "p95_latency_ms": 85.563
+        },
+        "single-session-preference": {
+          "n": 30,
+          "success": 29,
+          "rate": 0.9667,
+          "wilson_95": [
+            0.8333,
+            0.9941
+          ],
+          "mean_tokens": 495.4,
+          "median_tokens": 494,
+          "p95_tokens": 511,
+          "mean_returned": 4.5,
+          "empty_packets": 0,
+          "truncated_queries": 0,
+          "any_hit_count": 29,
+          "any_hit_rate": 0.9667,
+          "total_gold": 30,
+          "total_hits": 29,
+          "micro_recall": 0.9667,
+          "macro_recall": 0.9667,
+          "micro_precision": 0.2148,
+          "mean_latency_ms": 70.461,
+          "p95_latency_ms": 83.927
+        },
+        "single-session-user": {
+          "n": 64,
+          "success": 64,
+          "rate": 1.0,
+          "wilson_95": [
+            0.9434,
+            1.0
+          ],
+          "mean_tokens": 495.44,
+          "median_tokens": 496,
+          "p95_tokens": 510,
+          "mean_returned": 4.344,
+          "empty_packets": 0,
+          "truncated_queries": 0,
+          "any_hit_count": 64,
+          "any_hit_rate": 1.0,
+          "total_gold": 64,
+          "total_hits": 64,
+          "micro_recall": 1.0,
+          "macro_recall": 1.0,
+          "micro_precision": 0.2302,
+          "mean_latency_ms": 68.494,
+          "p95_latency_ms": 78.388
+        },
+        "temporal-reasoning": {
+          "n": 127,
+          "success": 94,
+          "rate": 0.7402,
+          "wilson_95": [
+            0.6576,
+            0.8086
+          ],
+          "mean_tokens": 495.69,
+          "median_tokens": 498,
+          "p95_tokens": 511,
+          "mean_returned": 4.276,
+          "empty_packets": 0,
+          "truncated_queries": 3,
+          "any_hit_count": 123,
+          "any_hit_rate": 0.9685,
+          "total_gold": 280,
+          "total_hits": 223,
+          "micro_recall": 0.7964,
+          "macro_recall": 0.8503,
+          "micro_precision": 0.4107,
+          "mean_latency_ms": 68.69,
+          "p95_latency_ms": 83.816
+        },
+        "unanswerable": {
+          "n": 30,
+          "success": 0,
+          "rate": 0.0,
+          "wilson_95": [
+            0.0,
+            0.1135
+          ],
+          "mean_tokens": 494.73,
+          "median_tokens": 494,
+          "p95_tokens": 511,
+          "mean_returned": 4.9,
+          "empty_packets": 0,
+          "truncated_queries": 0,
+          "any_hit_count": 28,
+          "any_hit_rate": 0.9333,
+          "total_gold": 58,
+          "total_hits": 48,
+          "micro_recall": 0.8276,
+          "macro_recall": 0.8306,
+          "micro_precision": 0.3265,
+          "mean_latency_ms": 73.584,
+          "p95_latency_ms": 98.714
+        }
+      }
+    },
+    "carememory@1024": {
+      "answerable": {
+        "n": 470,
+        "success": 426,
+        "rate": 0.9064,
+        "wilson_95": [
+          0.8767,
+          0.9295
+        ],
+        "mean_tokens": 1008.85,
+        "median_tokens": 1011,
+        "p95_tokens": 1023,
+        "mean_returned": 7.257,
+        "empty_packets": 0,
+        "truncated_queries": 22,
+        "any_hit_count": 464,
+        "any_hit_rate": 0.9872,
+        "total_gold": 890,
+        "total_hits": 830,
+        "micro_recall": 0.9326,
+        "macro_recall": 0.953,
+        "micro_precision": 0.2433,
+        "mean_latency_ms": 70.317,
+        "p95_latency_ms": 86.493
+      },
+      "unanswerable": {
+        "n": 30,
+        "success": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.1135
+        ],
+        "mean_tokens": 1006.67,
+        "median_tokens": 1009,
+        "p95_tokens": 1023,
+        "mean_returned": 8.1,
+        "empty_packets": 0,
+        "truncated_queries": 0,
+        "any_hit_count": 30,
+        "any_hit_rate": 1.0,
+        "total_gold": 58,
+        "total_hits": 54,
+        "micro_recall": 0.931,
+        "macro_recall": 0.9389,
+        "micro_precision": 0.2222,
+        "mean_latency_ms": 74.848,
+        "p95_latency_ms": 104.33
+      },
+      "by_category": {
+        "knowledge-update": {
+          "n": 72,
+          "success": 72,
+          "rate": 1.0,
+          "wilson_95": [
+            0.9493,
+            1.0
+          ],
+          "mean_tokens": 1010.39,
+          "median_tokens": 1013,
+          "p95_tokens": 1023,
+          "mean_returned": 6.667,
+          "empty_packets": 0,
+          "truncated_queries": 0,
+          "any_hit_count": 72,
+          "any_hit_rate": 1.0,
+          "total_gold": 144,
+          "total_hits": 144,
+          "micro_recall": 1.0,
+          "macro_recall": 1.0,
+          "micro_precision": 0.3,
+          "mean_latency_ms": 73.587,
+          "p95_latency_ms": 105.22
+        },
+        "multi-session": {
+          "n": 121,
+          "success": 99,
+          "rate": 0.8182,
+          "wilson_95": [
+            0.74,
+            0.8768
+          ],
+          "mean_tokens": 1008.23,
+          "median_tokens": 1010,
+          "p95_tokens": 1023,
+          "mean_returned": 7.099,
+          "empty_packets": 0,
+          "truncated_queries": 0,
+          "any_hit_count": 120,
+          "any_hit_rate": 0.9917,
+          "total_gold": 316,
+          "total_hits": 287,
+          "micro_recall": 0.9082,
+          "macro_recall": 0.9215,
+          "micro_precision": 0.3341,
+          "mean_latency_ms": 68.756,
+          "p95_latency_ms": 80.262
+        },
+        "single-session-assistant": {
+          "n": 56,
+          "success": 56,
+          "rate": 1.0,
+          "wilson_95": [
+            0.9358,
+            1.0
+          ],
+          "mean_tokens": 1010.25,
+          "median_tokens": 1014,
+          "p95_tokens": 1024,
+          "mean_returned": 6.232,
+          "empty_packets": 0,
+          "truncated_queries": 19,
+          "any_hit_count": 56,
+          "any_hit_rate": 1.0,
+          "total_gold": 56,
+          "total_hits": 56,
+          "micro_recall": 1.0,
+          "macro_recall": 1.0,
+          "micro_precision": 0.1605,
+          "mean_latency_ms": 73.787,
+          "p95_latency_ms": 87.387
+        },
+        "single-session-preference": {
+          "n": 30,
+          "success": 28,
+          "rate": 0.9333,
+          "wilson_95": [
+            0.7868,
+            0.9815
+          ],
+          "mean_tokens": 1007.67,
+          "median_tokens": 1011,
+          "p95_tokens": 1021,
+          "mean_returned": 8.333,
+          "empty_packets": 0,
+          "truncated_queries": 0,
+          "any_hit_count": 28,
+          "any_hit_rate": 0.9333,
+          "total_gold": 30,
+          "total_hits": 28,
+          "micro_recall": 0.9333,
+          "macro_recall": 0.9333,
+          "micro_precision": 0.112,
+          "mean_latency_ms": 67.171,
+          "p95_latency_ms": 78.196
+        },
+        "single-session-user": {
+          "n": 64,
+          "success": 64,
+          "rate": 1.0,
+          "wilson_95": [
+            0.9434,
+            1.0
+          ],
+          "mean_tokens": 1009.36,
+          "median_tokens": 1016,
+          "p95_tokens": 1023,
+          "mean_returned": 8.422,
+          "empty_packets": 0,
+          "truncated_queries": 0,
+          "any_hit_count": 64,
+          "any_hit_rate": 1.0,
+          "total_gold": 64,
+          "total_hits": 64,
+          "micro_recall": 1.0,
+          "macro_recall": 1.0,
+          "micro_precision": 0.1187,
+          "mean_latency_ms": 68.858,
+          "p95_latency_ms": 81.869
+        },
+        "temporal-reasoning": {
+          "n": 127,
+          "success": 107,
+          "rate": 0.8425,
+          "wilson_95": [
+            0.7692,
+            0.8957
+          ],
+          "mean_tokens": 1007.96,
+          "median_tokens": 1010,
+          "p95_tokens": 1023,
+          "mean_returned": 7.354,
+          "empty_packets": 0,
+          "truncated_queries": 3,
+          "any_hit_count": 124,
+          "any_hit_rate": 0.9764,
+          "total_gold": 280,
+          "total_hits": 251,
+          "micro_recall": 0.8964,
+          "macro_recall": 0.9165,
+          "micro_precision": 0.2687,
+          "mean_latency_ms": 69.898,
+          "p95_latency_ms": 89.096
+        },
+        "unanswerable": {
+          "n": 30,
+          "success": 0,
+          "rate": 0.0,
+          "wilson_95": [
+            0.0,
+            0.1135
+          ],
+          "mean_tokens": 1006.67,
+          "median_tokens": 1009,
+          "p95_tokens": 1023,
+          "mean_returned": 8.1,
+          "empty_packets": 0,
+          "truncated_queries": 0,
+          "any_hit_count": 30,
+          "any_hit_rate": 1.0,
+          "total_gold": 58,
+          "total_hits": 54,
+          "micro_recall": 0.931,
+          "macro_recall": 0.9389,
+          "micro_precision": 0.2222,
+          "mean_latency_ms": 74.848,
+          "p95_latency_ms": 104.33
+        }
+      }
+    },
+    "carememory@2048": {
+      "answerable": {
+        "n": 470,
+        "success": 448,
+        "rate": 0.9532,
+        "wilson_95": [
+          0.9301,
+          0.9689
+        ],
+        "mean_tokens": 2031.2,
+        "median_tokens": 2034,
+        "p95_tokens": 2047,
+        "mean_returned": 12.481,
+        "empty_packets": 0,
+        "truncated_queries": 22,
+        "any_hit_count": 468,
+        "any_hit_rate": 0.9957,
+        "total_gold": 890,
+        "total_hits": 864,
+        "micro_recall": 0.9708,
+        "macro_recall": 0.9786,
+        "micro_precision": 0.1473,
+        "mean_latency_ms": 70.91,
+        "p95_latency_ms": 88.991
+      },
+      "unanswerable": {
+        "n": 30,
+        "success": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.1135
+        ],
+        "mean_tokens": 2032.77,
+        "median_tokens": 2036,
+        "p95_tokens": 2047,
+        "mean_returned": 13.767,
+        "empty_packets": 0,
+        "truncated_queries": 0,
+        "any_hit_count": 30,
+        "any_hit_rate": 1.0,
+        "total_gold": 58,
+        "total_hits": 57,
+        "micro_recall": 0.9828,
+        "macro_recall": 0.9833,
+        "micro_precision": 0.138,
+        "mean_latency_ms": 72.149,
+        "p95_latency_ms": 96.717
+      },
+      "by_category": {
+        "knowledge-update": {
+          "n": 72,
+          "success": 72,
+          "rate": 1.0,
+          "wilson_95": [
+            0.9493,
+            1.0
+          ],
+          "mean_tokens": 2029.44,
+          "median_tokens": 2032,
+          "p95_tokens": 2047,
+          "mean_returned": 11.806,
+          "empty_packets": 0,
+          "truncated_queries": 0,
+          "any_hit_count": 72,
+          "any_hit_rate": 1.0,
+          "total_gold": 144,
+          "total_hits": 144,
+          "micro_recall": 1.0,
+          "macro_recall": 1.0,
+          "micro_precision": 0.1694,
+          "mean_latency_ms": 73.562,
+          "p95_latency_ms": 99.865
+        },
+        "multi-session": {
+          "n": 121,
+          "success": 112,
+          "rate": 0.9256,
+          "wilson_95": [
+            0.8647,
+            0.9604
+          ],
+          "mean_tokens": 2030.93,
+          "median_tokens": 2034,
+          "p95_tokens": 2047,
+          "mean_returned": 11.893,
+          "empty_packets": 0,
+          "truncated_queries": 0,
+          "any_hit_count": 121,
+          "any_hit_rate": 1.0,
+          "total_gold": 316,
+          "total_hits": 306,
+          "micro_recall": 0.9684,
+          "macro_recall": 0.9694,
+          "micro_precision": 0.2126,
+          "mean_latency_ms": 69.458,
+          "p95_latency_ms": 84.075
+        },
+        "single-session-assistant": {
+          "n": 56,
+          "success": 56,
+          "rate": 1.0,
+          "wilson_95": [
+            0.9358,
+            1.0
+          ],
+          "mean_tokens": 2033.71,
+          "median_tokens": 2039,
+          "p95_tokens": 2048,
+          "mean_returned": 11.393,
+          "empty_packets": 0,
+          "truncated_queries": 19,
+          "any_hit_count": 56,
+          "any_hit_rate": 1.0,
+          "total_gold": 56,
+          "total_hits": 56,
+          "micro_recall": 1.0,
+          "macro_recall": 1.0,
+          "micro_precision": 0.0878,
+          "mean_latency_ms": 72.674,
+          "p95_latency_ms": 84.044
+        },
+        "single-session-preference": {
+          "n": 30,
+          "success": 29,
+          "rate": 0.9667,
+          "wilson_95": [
+            0.8333,
+            0.9941
+          ],
+          "mean_tokens": 2029.43,
+          "median_tokens": 2033,
+          "p95_tokens": 2047,
+          "mean_returned": 13.8,
+          "empty_packets": 0,
+          "truncated_queries": 0,
+          "any_hit_count": 29,
+          "any_hit_rate": 0.9667,
+          "total_gold": 30,
+          "total_hits": 29,
+          "micro_recall": 0.9667,
+          "macro_recall": 0.9667,
+          "micro_precision": 0.07,
+          "mean_latency_ms": 69.991,
+          "p95_latency_ms": 79.787
+        },
+        "single-session-user": {
+          "n": 64,
+          "success": 64,
+          "rate": 1.0,
+          "wilson_95": [
+            0.9434,
+            1.0
+          ],
+          "mean_tokens": 2032.62,
+          "median_tokens": 2035,
+          "p95_tokens": 2047,
+          "mean_returned": 14.5,
+          "empty_packets": 0,
+          "truncated_queries": 0,
+          "any_hit_count": 64,
+          "any_hit_rate": 1.0,
+          "total_gold": 64,
+          "total_hits": 64,
+          "micro_recall": 1.0,
+          "macro_recall": 1.0,
+          "micro_precision": 0.069,
+          "mean_latency_ms": 69.507,
+          "p95_latency_ms": 85.113
+        },
+        "temporal-reasoning": {
+          "n": 127,
+          "success": 115,
+          "rate": 0.9055,
+          "wilson_95": [
+            0.8421,
+            0.9451
+          ],
+          "mean_tokens": 2031.05,
+          "median_tokens": 2033,
+          "p95_tokens": 2047,
+          "mean_returned": 12.575,
+          "empty_packets": 0,
+          "truncated_queries": 3,
+          "any_hit_count": 126,
+          "any_hit_rate": 0.9921,
+          "total_gold": 280,
+          "total_hits": 265,
+          "micro_recall": 0.9464,
+          "macro_recall": 0.9577,
+          "micro_precision": 0.1659,
+          "mean_latency_ms": 70.937,
+          "p95_latency_ms": 94.402
+        },
+        "unanswerable": {
+          "n": 30,
+          "success": 0,
+          "rate": 0.0,
+          "wilson_95": [
+            0.0,
+            0.1135
+          ],
+          "mean_tokens": 2032.77,
+          "median_tokens": 2036,
+          "p95_tokens": 2047,
+          "mean_returned": 13.767,
+          "empty_packets": 0,
+          "truncated_queries": 0,
+          "any_hit_count": 30,
+          "any_hit_rate": 1.0,
+          "total_gold": 58,
+          "total_hits": 57,
+          "micro_recall": 0.9828,
+          "macro_recall": 0.9833,
+          "micro_precision": 0.138,
+          "mean_latency_ms": 72.149,
+          "p95_latency_ms": 96.717
+        }
+      }
+    }
+  },
+  "PB-MAB-02": {
+    "carememory@256": {
+      "overall": {
+        "n": 100,
+        "success": 71,
+        "rate": 0.71,
+        "wilson_95": [
+          0.6146,
+          0.7899
+        ],
+        "mean_tokens": 220.49,
+        "median_tokens": 226,
+        "p95_tokens": 253,
+        "mean_returned": 2.01,
+        "empty_packets": 0,
+        "truncated_queries": 0,
+        "micro_precision": 0.0,
+        "mean_latency_ms": 128.352,
+        "p95_latency_ms": 159.734
+      }
+    },
+    "carememory@512": {
+      "overall": {
+        "n": 100,
+        "success": 83,
+        "rate": 0.83,
+        "wilson_95": [
+          0.7445,
+          0.8911
+        ],
+        "mean_tokens": 483.03,
+        "median_tokens": 491,
+        "p95_tokens": 511,
+        "mean_returned": 4.11,
+        "empty_packets": 0,
+        "truncated_queries": 0,
+        "micro_precision": 0.0,
+        "mean_latency_ms": 139.843,
+        "p95_latency_ms": 175.579
+      }
+    },
+    "carememory@1024": {
+      "overall": {
+        "n": 100,
+        "success": 90,
+        "rate": 0.9,
+        "wilson_95": [
+          0.8256,
+          0.9448
+        ],
+        "mean_tokens": 989.23,
+        "median_tokens": 993,
+        "p95_tokens": 1023,
+        "mean_returned": 7.98,
+        "empty_packets": 0,
+        "truncated_queries": 0,
+        "micro_precision": 0.0,
+        "mean_latency_ms": 128.032,
+        "p95_latency_ms": 154.334
+      }
+    },
+    "carememory@2048": {
+      "overall": {
+        "n": 100,
+        "success": 96,
+        "rate": 0.96,
+        "wilson_95": [
+          0.9016,
+          0.9843
+        ],
+        "mean_tokens": 2012.65,
+        "median_tokens": 2020,
+        "p95_tokens": 2044,
+        "mean_returned": 15.19,
+        "empty_packets": 0,
+        "truncated_queries": 0,
+        "micro_precision": 0.0,
+        "mean_latency_ms": 130.024,
+        "p95_latency_ms": 186.161
+      }
+    }
+  },
+  "PB-MAB-03": {
+    "carememory@256": {
+      "overall": {
+        "n": 100,
+        "success": 49,
+        "rate": 0.49,
+        "wilson_95": [
+          0.3942,
+          0.5865
+        ],
+        "mean_tokens": 234.5,
+        "median_tokens": 239,
+        "p95_tokens": 255,
+        "mean_returned": 2.8,
+        "empty_packets": 0,
+        "truncated_queries": 0,
+        "micro_precision": 0.0,
+        "mean_latency_ms": 289.435,
+        "p95_latency_ms": 338.355
+      }
+    },
+    "carememory@512": {
+      "overall": {
+        "n": 100,
+        "success": 61,
+        "rate": 0.61,
+        "wilson_95": [
+          0.512,
+          0.6998
+        ],
+        "mean_tokens": 489.92,
+        "median_tokens": 493,
+        "p95_tokens": 512,
+        "mean_returned": 5.35,
+        "empty_packets": 0,
+        "truncated_queries": 0,
+        "micro_precision": 0.0,
+        "mean_latency_ms": 291.585,
+        "p95_latency_ms": 324.267
+      }
+    },
+    "carememory@1024": {
+      "overall": {
+        "n": 100,
+        "success": 72,
+        "rate": 0.72,
+        "wilson_95": [
+          0.6251,
+          0.7986
+        ],
+        "mean_tokens": 1002.58,
+        "median_tokens": 1008,
+        "p95_tokens": 1023,
+        "mean_returned": 10.01,
+        "empty_packets": 0,
+        "truncated_queries": 0,
+        "micro_precision": 0.0,
+        "mean_latency_ms": 307.52,
+        "p95_latency_ms": 346.147
+      }
+    },
+    "carememory@2048": {
+      "overall": {
+        "n": 100,
+        "success": 81,
+        "rate": 0.81,
+        "wilson_95": [
+          0.7222,
+          0.8749
+        ],
+        "mean_tokens": 2022.2,
+        "median_tokens": 2028,
+        "p95_tokens": 2046,
+        "mean_returned": 19.49,
+        "empty_packets": 0,
+        "truncated_queries": 0,
+        "micro_precision": 0.0,
+        "mean_latency_ms": 289.787,
+        "p95_latency_ms": 318.771
+      }
+    }
+  },
+  "PB-MAB-03_answer_split": {
+    "carememory@256": {
+      "binary_yes_no": {
+        "n": 12,
+        "success": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.2425
+        ],
+        "mean_tokens": 240.67,
+        "median_tokens": 249,
+        "p95_tokens": 252,
+        "mean_returned": 3.25,
+        "empty_packets": 0,
+        "truncated_queries": 0,
+        "micro_precision": 0.0,
+        "mean_latency_ms": 290.053,
+        "p95_latency_ms": 320.945
+      },
+      "non_binary_entity": {
+        "n": 88,
+        "success": 49,
+        "rate": 0.5568,
+        "wilson_95": [
+          0.4528,
+          0.6561
+        ],
+        "mean_tokens": 233.66,
+        "median_tokens": 236,
+        "p95_tokens": 254,
+        "mean_returned": 2.739,
+        "empty_packets": 0,
+        "truncated_queries": 0,
+        "micro_precision": 0.0,
+        "mean_latency_ms": 289.351,
+        "p95_latency_ms": 338.355
+      }
+    },
+    "carememory@512": {
+      "binary_yes_no": {
+        "n": 12,
+        "success": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.2425
+        ],
+        "mean_tokens": 490.33,
+        "median_tokens": 491,
+        "p95_tokens": 509,
+        "mean_returned": 5.833,
+        "empty_packets": 0,
+        "truncated_queries": 0,
+        "micro_precision": 0.0,
+        "mean_latency_ms": 290.72,
+        "p95_latency_ms": 315.244
+      },
+      "non_binary_entity": {
+        "n": 88,
+        "success": 61,
+        "rate": 0.6932,
+        "wilson_95": [
+          0.5904,
+          0.7798
+        ],
+        "mean_tokens": 489.86,
+        "median_tokens": 493,
+        "p95_tokens": 511,
+        "mean_returned": 5.284,
+        "empty_packets": 0,
+        "truncated_queries": 0,
+        "micro_precision": 0.0,
+        "mean_latency_ms": 291.703,
+        "p95_latency_ms": 317.506
+      }
+    },
+    "carememory@1024": {
+      "binary_yes_no": {
+        "n": 12,
+        "success": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.2425
+        ],
+        "mean_tokens": 1005.0,
+        "median_tokens": 1011,
+        "p95_tokens": 1017,
+        "mean_returned": 10.333,
+        "empty_packets": 0,
+        "truncated_queries": 0,
+        "micro_precision": 0.0,
+        "mean_latency_ms": 296.572,
+        "p95_latency_ms": 329.109
+      },
+      "non_binary_entity": {
+        "n": 88,
+        "success": 72,
+        "rate": 0.8182,
+        "wilson_95": [
+          0.7249,
+          0.8849
+        ],
+        "mean_tokens": 1002.25,
+        "median_tokens": 1006,
+        "p95_tokens": 1023,
+        "mean_returned": 9.966,
+        "empty_packets": 0,
+        "truncated_queries": 0,
+        "micro_precision": 0.0,
+        "mean_latency_ms": 309.013,
+        "p95_latency_ms": 346.147
+      }
+    },
+    "carememory@2048": {
+      "binary_yes_no": {
+        "n": 12,
+        "success": 1,
+        "rate": 0.0833,
+        "wilson_95": [
+          0.0149,
+          0.3539
+        ],
+        "mean_tokens": 2019.25,
+        "median_tokens": 2027,
+        "p95_tokens": 2039,
+        "mean_returned": 20.25,
+        "empty_packets": 0,
+        "truncated_queries": 0,
+        "micro_precision": 0.0,
+        "mean_latency_ms": 297.524,
+        "p95_latency_ms": 318.771
+      },
+      "non_binary_entity": {
+        "n": 88,
+        "success": 80,
+        "rate": 0.9091,
+        "wilson_95": [
+          0.8307,
+          0.9532
+        ],
+        "mean_tokens": 2022.6,
+        "median_tokens": 2028,
+        "p95_tokens": 2046,
+        "mean_returned": 19.386,
+        "empty_packets": 0,
+        "truncated_queries": 0,
+        "micro_precision": 0.0,
+        "mean_latency_ms": 288.731,
+        "p95_latency_ms": 315.036
+      }
+    }
+  }
+}

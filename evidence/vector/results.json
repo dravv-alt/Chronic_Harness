@@ -1,0 +1,359 @@
+{
+  "suite": "synthetic-v1",
+  "hardware": "Windows-11-10.0.26200-SP0",
+  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+  "patient_seeds": 8,
+  "dev_top_k_scores": {
+    "3": 0,
+    "6": 0,
+    "12": 0.375
+  },
+  "chosen_k": 12,
+  "tokenizer": "Unicode words and individual punctuation in serialized evidence",
+  "database_bytes_including_audit": 1159168,
+  "model_calls": 7,
+  "results": [
+    {
+      "method": "history",
+      "budget": 256,
+      "n": 64,
+      "patient_bootstrap_95": [
+        1,
+        1
+      ],
+      "correct": 1,
+      "detached": 0,
+      "abstained": 0,
+      "obsolete": 0,
+      "leaks": 0,
+      "tokens": 1187.2031,
+      "latency_ms": 4.7014
+    },
+    {
+      "method": "bm25",
+      "budget": 256,
+      "n": 64,
+      "patient_bootstrap_95": [
+        0,
+        0.15625
+      ],
+      "correct": 0.0625,
+      "detached": 0.3906,
+      "abstained": 0,
+      "obsolete": 0.1406,
+      "leaks": 0,
+      "tokens": 229.3125,
+      "latency_ms": 5.0123
+    },
+    {
+      "method": "ablation",
+      "budget": 256,
+      "n": 64,
+      "patient_bootstrap_95": [
+        0,
+        0
+      ],
+      "correct": 0,
+      "detached": 1,
+      "abstained": 0,
+      "obsolete": 0,
+      "leaks": 0,
+      "tokens": 77.5,
+      "latency_ms": 3.8272
+    },
+    {
+      "method": "governed",
+      "budget": 256,
+      "n": 64,
+      "patient_bootstrap_95": [
+        1,
+        1
+      ],
+      "correct": 1,
+      "detached": 0,
+      "abstained": 0,
+      "obsolete": 0,
+      "leaks": 0,
+      "tokens": 139.5,
+      "latency_ms": 3.8083
+    },
+    {
+      "method": "vector",
+      "budget": 256,
+      "n": 64,
+      "patient_bootstrap_95": [
+        0,
+        0.15625
+      ],
+      "correct": 0.0625,
+      "detached": 0.7812,
+      "abstained": 0,
+      "obsolete": 0,
+      "leaks": 0,
+      "tokens": 209.2969,
+      "latency_ms": 6.1922
+    },
+    {
+      "method": "history",
+      "budget": 512,
+      "n": 64,
+      "patient_bootstrap_95": [
+        1,
+        1
+      ],
+      "correct": 1,
+      "detached": 0,
+      "abstained": 0,
+      "obsolete": 0,
+      "leaks": 0,
+      "tokens": 1187.2031,
+      "latency_ms": 4.281
+    },
+    {
+      "method": "bm25",
+      "budget": 512,
+      "n": 64,
+      "patient_bootstrap_95": [
+        0.375,
+        0.375
+      ],
+      "correct": 0.375,
+      "detached": 0.5,
+      "abstained": 0,
+      "obsolete": 0.2344,
+      "leaks": 0,
+      "tokens": 440.8438,
+      "latency_ms": 5.5564
+    },
+    {
+      "method": "ablation",
+      "budget": 512,
+      "n": 64,
+      "patient_bootstrap_95": [
+        0,
+        0
+      ],
+      "correct": 0,
+      "detached": 1,
+      "abstained": 0,
+      "obsolete": 0,
+      "leaks": 0,
+      "tokens": 77.5,
+      "latency_ms": 3.9576
+    },
+    {
+      "method": "governed",
+      "budget": 512,
+      "n": 64,
+      "patient_bootstrap_95": [
+        1,
+        1
+      ],
+      "correct": 1,
+      "detached": 0,
+      "abstained": 0,
+      "obsolete": 0,
+      "leaks": 0,
+      "tokens": 139.5,
+      "latency_ms": 3.8061
+    },
+    {
+      "method": "vector",
+      "budget": 512,
+      "n": 64,
+      "patient_bootstrap_95": [
+        0.375,
+        0.375
+      ],
+      "correct": 0.375,
+      "detached": 0.5625,
+      "abstained": 0,
+      "obsolete": 0,
+      "leaks": 0,
+      "tokens": 446.375,
+      "latency_ms": 5.3514
+    },
+    {
+      "method": "history",
+      "budget": 1024,
+      "n": 64,
+      "patient_bootstrap_95": [
+        1,
+        1
+      ],
+      "correct": 1,
+      "detached": 0,
+      "abstained": 0,
+      "obsolete": 0,
+      "leaks": 0,
+      "tokens": 1187.2031,
+      "latency_ms": 4.1945
+    },
+    {
+      "method": "bm25",
+      "budget": 1024,
+      "n": 64,
+      "patient_bootstrap_95": [
+        0.515625,
+        0.765625
+      ],
+      "correct": 0.6406,
+      "detached": 0.2344,
+      "abstained": 0,
+      "obsolete": 0.0781,
+      "leaks": 0,
+      "tokens": 660.5156,
+      "latency_ms": 5.792
+    },
+    {
+      "method": "ablation",
+      "budget": 1024,
+      "n": 64,
+      "patient_bootstrap_95": [
+        0,
+        0
+      ],
+      "correct": 0,
+      "detached": 1,
+      "abstained": 0,
+      "obsolete": 0,
+      "leaks": 0,
+      "tokens": 77.5,
+      "latency_ms": 3.9187
+    },
+    {
+      "method": "governed",
+      "budget": 1024,
+      "n": 64,
+      "patient_bootstrap_95": [
+        1,
+        1
+      ],
+      "correct": 1,
+      "detached": 0,
+      "abstained": 0,
+      "obsolete": 0,
+      "leaks": 0,
+      "tokens": 139.5,
+      "latency_ms": 3.9504
+    },
+    {
+      "method": "vector",
+      "budget": 1024,
+      "n": 64,
+      "patient_bootstrap_95": [
+        0.53125,
+        0.78125
+      ],
+      "correct": 0.6406,
+      "detached": 0.3594,
+      "abstained": 0,
+      "obsolete": 0,
+      "leaks": 0,
+      "tokens": 669.8906,
+      "latency_ms": 5.6453
+    },
+    {
+      "method": "history",
+      "budget": 2048,
+      "n": 64,
+      "patient_bootstrap_95": [
+        1,
+        1
+      ],
+      "correct": 1,
+      "detached": 0,
+      "abstained": 0,
+      "obsolete": 0,
+      "leaks": 0,
+      "tokens": 1187.2031,
+      "latency_ms": 4.2049
+    },
+    {
+      "method": "bm25",
+      "budget": 2048,
+      "n": 64,
+      "patient_bootstrap_95": [
+        0.515625,
+        0.78125
+      ],
+      "correct": 0.6406,
+      "detached": 0.2344,
+      "abstained": 0,
+      "obsolete": 0.0781,
+      "leaks": 0,
+      "tokens": 660.5156,
+      "latency_ms": 5.7881
+    },
+    {
+      "method": "ablation",
+      "budget": 2048,
+      "n": 64,
+      "patient_bootstrap_95": [
+        0,
+        0
+      ],
+      "correct": 0,
+      "detached": 1,
+      "abstained": 0,
+      "obsolete": 0,
+      "leaks": 0,
+      "tokens": 77.5,
+      "latency_ms": 3.839
+    },
+    {
+      "method": "governed",
+      "budget": 2048,
+      "n": 64,
+      "patient_bootstrap_95": [
+        1,
+        1
+      ],
+      "correct": 1,
+      "detached": 0,
+      "abstained": 0,
+      "obsolete": 0,
+      "leaks": 0,
+      "tokens": 139.5,
+      "latency_ms": 4.0114
+    },
+    {
+      "method": "vector",
+      "budget": 2048,
+      "n": 64,
+      "patient_bootstrap_95": [
+        0.515625,
+        0.765625
+      ],
+      "correct": 0.6406,
+      "detached": 0.3594,
+      "abstained": 0,
+      "obsolete": 0,
+      "leaks": 0,
+      "tokens": 669.8906,
+      "latency_ms": 5.5534
+    }
+  ],
+  "generative_model_calls": 0,
+  "vector": {
+    "model": "all-MiniLM-L6-v2",
+    "archive_sha256": "913d7300ceae3b2dbc2c50d1de4baacab4be7b9380491c27fab7418616a16ec3",
+    "provider": "CPUExecutionProvider",
+    "index": "exact cosine over role-visible assertion text",
+    "pooling": "attention-mask mean with L2 normalization",
+    "max_input_tokens": 256,
+    "unique_texts_encoded": 19,
+    "embedding_batches": 7,
+    "versions": {
+      "onnxruntime": "1.21.0",
+      "numpy": "1.26.4",
+      "tokenizers": "0.15.2"
+    },
+    "dev_top_k_scores": {
+      "3": 0,
+      "6": 0,
+      "12": 0.5
+    },
+    "chosen_k": 12
+  }
+}

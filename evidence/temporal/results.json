@@ -1,0 +1,337 @@
+{
+  "suite": "synthetic-v1",
+  "hardware": "Windows-11-10.0.26200-SP0",
+  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+  "patient_seeds": 8,
+  "dev_top_k_scores": {
+    "3": 0,
+    "6": 0,
+    "12": 0.375
+  },
+  "chosen_k": 12,
+  "tokenizer": "Unicode words and individual punctuation in serialized evidence",
+  "database_bytes_including_audit": 1085440,
+  "model_calls": 0,
+  "results": [
+    {
+      "method": "history",
+      "budget": 256,
+      "n": 64,
+      "patient_bootstrap_95": [
+        1,
+        1
+      ],
+      "correct": 1,
+      "detached": 0,
+      "abstained": 0,
+      "obsolete": 0,
+      "leaks": 0,
+      "tokens": 1187.2031,
+      "latency_ms": 5.2006
+    },
+    {
+      "method": "bm25",
+      "budget": 256,
+      "n": 64,
+      "patient_bootstrap_95": [
+        0,
+        0.15625
+      ],
+      "correct": 0.0625,
+      "detached": 0.3906,
+      "abstained": 0,
+      "obsolete": 0.1406,
+      "leaks": 0,
+      "tokens": 229.3125,
+      "latency_ms": 4.8392
+    },
+    {
+      "method": "ablation",
+      "budget": 256,
+      "n": 64,
+      "patient_bootstrap_95": [
+        0,
+        0
+      ],
+      "correct": 0,
+      "detached": 1,
+      "abstained": 0,
+      "obsolete": 0,
+      "leaks": 0,
+      "tokens": 77.5,
+      "latency_ms": 3.702
+    },
+    {
+      "method": "governed",
+      "budget": 256,
+      "n": 64,
+      "patient_bootstrap_95": [
+        1,
+        1
+      ],
+      "correct": 1,
+      "detached": 0,
+      "abstained": 0,
+      "obsolete": 0,
+      "leaks": 0,
+      "tokens": 139.5,
+      "latency_ms": 3.7754
+    },
+    {
+      "method": "temporal_join",
+      "budget": 256,
+      "n": 64,
+      "patient_bootstrap_95": [
+        1,
+        1
+      ],
+      "correct": 1,
+      "detached": 0,
+      "abstained": 0,
+      "obsolete": 0,
+      "leaks": 0,
+      "tokens": 139.5,
+      "latency_ms": 6.5754
+    },
+    {
+      "method": "history",
+      "budget": 512,
+      "n": 64,
+      "patient_bootstrap_95": [
+        1,
+        1
+      ],
+      "correct": 1,
+      "detached": 0,
+      "abstained": 0,
+      "obsolete": 0,
+      "leaks": 0,
+      "tokens": 1187.2031,
+      "latency_ms": 4.0882
+    },
+    {
+      "method": "bm25",
+      "budget": 512,
+      "n": 64,
+      "patient_bootstrap_95": [
+        0.375,
+        0.375
+      ],
+      "correct": 0.375,
+      "detached": 0.5,
+      "abstained": 0,
+      "obsolete": 0.2344,
+      "leaks": 0,
+      "tokens": 440.8438,
+      "latency_ms": 5.3822
+    },
+    {
+      "method": "ablation",
+      "budget": 512,
+      "n": 64,
+      "patient_bootstrap_95": [
+        0,
+        0
+      ],
+      "correct": 0,
+      "detached": 1,
+      "abstained": 0,
+      "obsolete": 0,
+      "leaks": 0,
+      "tokens": 77.5,
+      "latency_ms": 3.7716
+    },
+    {
+      "method": "governed",
+      "budget": 512,
+      "n": 64,
+      "patient_bootstrap_95": [
+        1,
+        1
+      ],
+      "correct": 1,
+      "detached": 0,
+      "abstained": 0,
+      "obsolete": 0,
+      "leaks": 0,
+      "tokens": 139.5,
+      "latency_ms": 3.8183
+    },
+    {
+      "method": "temporal_join",
+      "budget": 512,
+      "n": 64,
+      "patient_bootstrap_95": [
+        1,
+        1
+      ],
+      "correct": 1,
+      "detached": 0,
+      "abstained": 0,
+      "obsolete": 0,
+      "leaks": 0,
+      "tokens": 139.5,
+      "latency_ms": 6.5253
+    },
+    {
+      "method": "history",
+      "budget": 1024,
+      "n": 64,
+      "patient_bootstrap_95": [
+        1,
+        1
+      ],
+      "correct": 1,
+      "detached": 0,
+      "abstained": 0,
+      "obsolete": 0,
+      "leaks": 0,
+      "tokens": 1187.2031,
+      "latency_ms": 4.0938
+    },
+    {
+      "method": "bm25",
+      "budget": 1024,
+      "n": 64,
+      "patient_bootstrap_95": [
+        0.515625,
+        0.765625
+      ],
+      "correct": 0.6406,
+      "detached": 0.2344,
+      "abstained": 0,
+      "obsolete": 0.0781,
+      "leaks": 0,
+      "tokens": 660.5156,
+      "latency_ms": 5.5036
+    },
+    {
+      "method": "ablation",
+      "budget": 1024,
+      "n": 64,
+      "patient_bootstrap_95": [
+        0,
+        0
+      ],
+      "correct": 0,
+      "detached": 1,
+      "abstained": 0,
+      "obsolete": 0,
+      "leaks": 0,
+      "tokens": 77.5,
+      "latency_ms": 3.7351
+    },
+    {
+      "method": "governed",
+      "budget": 1024,
+      "n": 64,
+      "patient_bootstrap_95": [
+        1,
+        1
+      ],
+      "correct": 1,
+      "detached": 0,
+      "abstained": 0,
+      "obsolete": 0,
+      "leaks": 0,
+      "tokens": 139.5,
+      "latency_ms": 3.8729
+    },
+    {
+      "method": "temporal_join",
+      "budget": 1024,
+      "n": 64,
+      "patient_bootstrap_95": [
+        1,
+        1
+      ],
+      "correct": 1,
+      "detached": 0,
+      "abstained": 0,
+      "obsolete": 0,
+      "leaks": 0,
+      "tokens": 139.5,
+      "latency_ms": 6.4074
+    },
+    {
+      "method": "history",
+      "budget": 2048,
+      "n": 64,
+      "patient_bootstrap_95": [
+        1,
+        1
+      ],
+      "correct": 1,
+      "detached": 0,
+      "abstained": 0,
+      "obsolete": 0,
+      "leaks": 0,
+      "tokens": 1187.2031,
+      "latency_ms": 4.0532
+    },
+    {
+      "method": "bm25",
+      "budget": 2048,
+      "n": 64,
+      "patient_bootstrap_95": [
+        0.515625,
+        0.78125
+      ],
+      "correct": 0.6406,
+      "detached": 0.2344,
+      "abstained": 0,
+      "obsolete": 0.0781,
+      "leaks": 0,
+      "tokens": 660.5156,
+      "latency_ms": 5.6772
+    },
+    {
+      "method": "ablation",
+      "budget": 2048,
+      "n": 64,
+      "patient_bootstrap_95": [
+        0,
+        0
+      ],
+      "correct": 0,
+      "detached": 1,
+      "abstained": 0,
+      "obsolete": 0,
+      "leaks": 0,
+      "tokens": 77.5,
+      "latency_ms": 3.7076
+    },
+    {
+      "method": "governed",
+      "budget": 2048,
+      "n": 64,
+      "patient_bootstrap_95": [
+        1,
+        1
+      ],
+      "correct": 1,
+      "detached": 0,
+      "abstained": 0,
+      "obsolete": 0,
+      "leaks": 0,
+      "tokens": 139.5,
+      "latency_ms": 3.7511
+    },
+    {
+      "method": "temporal_join",
+      "budget": 2048,
+      "n": 64,
+      "patient_bootstrap_95": [
+        1,
+        1
+      ],
+      "correct": 1,
+      "detached": 0,
+      "abstained": 0,
+      "obsolete": 0,
+      "leaks": 0,
+      "tokens": 139.5,
+      "latency_ms": 6.3956
+    }
+  ]
+}

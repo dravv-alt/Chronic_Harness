@@ -1,0 +1,44 @@
+name: chronic-care-harness
+x-backend: &backend
+  image: chronic-care-harness:local
+  environment:
+    DATABASE_URL: postgresql+psycopg://harness:local-synthetic@db:5432/harness
+  volumes:
+    - keys:/app/.runtime
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: harness
+      POSTGRES_USER: harness
+      POSTGRES_PASSWORD: local-synthetic
+    volumes:
+      - data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U harness -d harness"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  init:
+    <<: *backend
+    command: ["python","-m","harness","init"]
+    depends_on:
+      db: {condition: service_healthy}
+  api:
+    <<: *backend
+    build: .
+    ports: ["127.0.0.1:8765:8000"]
+    depends_on:
+      init: {condition: service_completed_successfully}
+  worker:
+    <<: *backend
+    command: ["python","-m","harness","worker"]
+    depends_on:
+      init: {condition: service_completed_successfully}
+  frontend:
+    build: frontend
+    ports: ["127.0.0.1:5173:80"]
+    depends_on: [api]
+volumes:
+  data:
+  keys:

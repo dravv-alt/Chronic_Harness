@@ -1,0 +1,204 @@
+{
+  "trajectory_days": 180,
+  "checks": [
+    {
+      "day": 1,
+      "case": "initial version and condition",
+      "observed": [
+        "condition",
+        "r1"
+      ],
+      "expected": [
+        "condition",
+        "r1"
+      ],
+      "passed": true
+    },
+    {
+      "day": 1,
+      "case": "scope missing required condition",
+      "observed": [],
+      "expected": [],
+      "passed": true
+    },
+    {
+      "day": 20,
+      "case": "report preserves author",
+      "observed": "triage",
+      "expected": "triage",
+      "passed": true
+    },
+    {
+      "day": 20,
+      "case": "unrelated hypothetical has no support",
+      "observed": [],
+      "expected": [],
+      "passed": true
+    },
+    {
+      "day": 20,
+      "case": "asking changes no assertions",
+      "observed": 3,
+      "expected": 3,
+      "passed": true
+    },
+    {
+      "day": 30,
+      "case": "authorized complete temporary exception",
+      "observed": [
+        "condition",
+        "exception",
+        "r1b"
+      ],
+      "expected": [
+        "condition",
+        "exception",
+        "r1b"
+      ],
+      "passed": true
+    },
+    {
+      "day": 30,
+      "case": "documented expiry is explicit",
+      "observed": 50,
+      "expected": 50,
+      "passed": true
+    },
+    {
+      "day": 45,
+      "case": "monitoring can retrieve its observation",
+      "observed": [
+        "reading"
+      ],
+      "expected": [
+        "reading"
+      ],
+      "passed": true
+    },
+    {
+      "day": 60,
+      "case": "complete after adjacent noise",
+      "observed": [
+        "condition",
+        "exception",
+        "r1b"
+      ],
+      "expected": [
+        "condition",
+        "exception",
+        "r1b"
+      ],
+      "passed": true
+    },
+    {
+      "day": 60,
+      "case": "whole-bundle budget abstention",
+      "observed": [],
+      "expected": [],
+      "passed": true
+    },
+    {
+      "day": 100,
+      "case": "agent still holds superseded version",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "day": 100,
+      "case": "last delivered version is traceable",
+      "observed": "r1b",
+      "expected": "r1b",
+      "passed": true
+    },
+    {
+      "day": 120,
+      "case": "belief before late correction",
+      "observed": [
+        "condition",
+        "exception",
+        "r1b"
+      ],
+      "expected": [
+        "condition",
+        "exception",
+        "r1b"
+      ],
+      "passed": true
+    },
+    {
+      "day": 120,
+      "case": "retrospective correction",
+      "observed": [
+        "new-rule",
+        "r2"
+      ],
+      "expected": [
+        "new-rule",
+        "r2"
+      ],
+      "passed": true
+    },
+    {
+      "day": 120,
+      "case": "current live handoff",
+      "observed": [
+        "new-rule",
+        "r2"
+      ],
+      "expected": [
+        "new-rule",
+        "r2"
+      ],
+      "passed": true
+    },
+    {
+      "day": 120,
+      "case": "agent checkpoint refreshed",
+      "observed": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "day": 150,
+      "case": "discrepancy opens",
+      "observed": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "day": 150,
+      "case": "triage cannot resolve discrepancy",
+      "observed": 403,
+      "expected": 403,
+      "passed": true
+    },
+    {
+      "day": 180,
+      "case": "historical claim withheld after governing deletion",
+      "observed": [],
+      "expected": [],
+      "passed": true
+    },
+    {
+      "day": 180,
+      "case": "unaffected current instruction survives",
+      "observed": [
+        "new-rule",
+        "r2"
+      ],
+      "expected": [
+        "new-rule",
+        "r2"
+      ],
+      "passed": true
+    },
+    {
+      "day": 180,
+      "case": "deletion actor is attributable",
+      "observed": "reviewer",
+      "expected": "reviewer",
+      "passed": true
+    }
+  ]
+}

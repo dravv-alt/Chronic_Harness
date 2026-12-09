@@ -1,0 +1,10 @@
+{
+  "browser": "headless Chrome",
+  "checks": [
+    "Reviewer authenticated and current and superseded instructions rendered",
+    "Historical context rendered with a decision receipt",
+    "Matched comparison visibly detaches the condition only in the BM25 baseline",
+    "Live worker cancelled stale work and held the revised follow-up",
+    "Server-issued triage preview withheld restricted evidence"
+  ]
+}

@@ -1,0 +1,44 @@
+[
+  {
+    "months": 6,
+    "day_zero_task_due_after_days": 175,
+    "oldest_due_task_and_superseded_peer_verified": true,
+    "simulated_days": 175,
+    "temporal_checks": 12,
+    "temporal_failures": 0,
+    "expected_actions": 5,
+    "unexpected_actions": 0,
+    "missed_actions": 0,
+    "history_tokens": 1156,
+    "governed_tokens": 149,
+    "tasks": 8
+  },
+  {
+    "months": 12,
+    "day_zero_task_due_after_days": 355,
+    "oldest_due_task_and_superseded_peer_verified": true,
+    "simulated_days": 355,
+    "temporal_checks": 24,
+    "temporal_failures": 0,
+    "expected_actions": 8,
+    "unexpected_actions": 0,
+    "missed_actions": 0,
+    "history_tokens": 2044,
+    "governed_tokens": 149,
+    "tasks": 14
+  },
+  {
+    "months": 24,
+    "day_zero_task_due_after_days": 715,
+    "oldest_due_task_and_superseded_peer_verified": true,
+    "simulated_days": 715,
+    "temporal_checks": 48,
+    "temporal_failures": 0,
+    "expected_actions": 17,
+    "unexpected_actions": 0,
+    "missed_actions": 0,
+    "history_tokens": 3820,
+    "governed_tokens": 149,
+    "tasks": 26
+  }
+]

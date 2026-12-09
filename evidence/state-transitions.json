@@ -1,0 +1,17 @@
+{
+  "expired_unreclaimed_finish": {
+    "attempt": 1,
+    "result": "cancelled"
+  },
+  "repeat_resolution": {
+    "before": "waiting",
+    "before_reason": "governing evidence requires review",
+    "after": "pending"
+  },
+  "deletion_during_conflict": {
+    "review_response": 409,
+    "conflict": "open",
+    "task": "waiting",
+    "reason": "unresolved discrepancy"
+  }
+}

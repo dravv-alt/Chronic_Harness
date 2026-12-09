@@ -256,8 +256,129 @@ def make_fig2() -> None:
     plt.close(fig)
 
 
+def make_lead_fig() -> None:
+    """Single 2-panel lead figure for root README: LongMemEval-S public retrieval + INT-SYN-01 historical correctness."""
+    cl_pub = load_json("evidence/public-memory/analysis/comparative_summary.json")
+    cm_pub = load_json("carememory/results/original_bench_parity/public-memory/analysis/comparative_summary.json")
+    cl_sql = index_by_method_budget(load_json("evidence/temporal/results.json")["results"])
+    cl_vec = index_by_method_budget(load_json("evidence/vector/results.json")["results"])
+    cm_syn = index_by_method_budget(
+        load_json("carememory/results/original_bench_parity/results.json")["results"]
+    )
+
+    budgets = [256, 512, 1024, 2048]
+    fig, (ax_pub, ax_int) = plt.subplots(1, 2, figsize=(14.6, 5.3), gridspec_kw={"width_ratios": [1.0, 1.15]})
+    fig.subplots_adjust(wspace=0.23, top=0.80, bottom=0.22, left=0.055, right=0.98)
+
+    # Panel A: LongMemEval-S Answerable (PB-LME-02)
+    pub_series = [
+        ("CareMemory (eRST Hybrid RRF)", cm_pub, "carememory", "#0F766E", "D", "-", 2.4),
+        ("Care Ledger (governed BM25)", cl_pub, "governed", "#1B365D", "o", "-", 2.2),
+        ("BM25 (k=12)", cl_pub, "bm25", "#D97706", "s", "--", 1.8),
+        ("MiniLM Vector (k=12)", cl_pub, "vector", "#7C3AED", "^", "-.", 1.8),
+    ]
+    for label, src, mkey, col, mk, ls, lw in pub_series:
+        ys = [src["PB-LME-02"][f"{mkey}@{b}"]["answerable"]["rate"] * 100.0 for b in budgets]
+        ax_pub.plot(budgets, ys, label=label, color=col, marker=mk, linestyle=ls, linewidth=lw, markersize=6.2)
+
+    ax_pub.annotate(
+        "+14.3 pp @ 512\n(384 vs 317 / 470)",
+        xy=(512, 81.70),
+        xytext=(310, 94.0),
+        fontsize=8.0,
+        fontweight="bold",
+        color="#0F766E",
+        arrowprops=dict(arrowstyle="->", color="#0F766E", lw=1.1),
+    )
+    ax_pub.annotate(
+        "448/470 (95.3%) vs 388/470 (82.6%)\n+12.8 pp @ 2048",
+        xy=(2048, 95.32),
+        xytext=(1050, 99.5),
+        fontsize=8.0,
+        fontweight="bold",
+        color="#0F766E",
+        arrowprops=dict(arrowstyle="->", color="#0F766E", lw=1.1),
+    )
+    ax_pub.text(
+        330,
+        36.8,
+        "Unanswerable _abs (n=30):\n0/30 empty packets across all 4",
+        fontsize=7.8,
+        bbox=dict(boxstyle="round,pad=0.35", facecolor="#FEF2F2", edgecolor="#FCA5A5"),
+    )
+    ax_pub.set_title("A. Public Evidence Retrieval: LongMemEval-S (n = 470)\nUnit: All Gold Sessions Contained")
+    ax_pub.set_ylabel("Sessions retrieved cleanly (%)")
+    ax_pub.set_xlabel("Nominal token cap")
+    ax_pub.set_xticks(budgets)
+    ax_pub.set_xticklabels([str(b) for b in budgets])
+    ax_pub.set_ylim(34, 109)
+    ax_pub.grid(True, linestyle=":", alpha=0.55)
+    ax_pub.spines[["top", "right"]].set_visible(False)
+    ax_pub.legend(loc="lower right", frameon=True, fontsize=7.9)
+
+    # Panel B: Internal Historical Correctness @ 256 (INT-SYN-01)
+    systems = [
+        ("Care Ledger\n(governed)", cl_vec[("governed", 256)], "#1B365D", ""),
+        ("Temporal SQL\ncontrol", cl_sql[("temporal_join", 256)], "#4B5563", "//"),
+        ("CareMemory\n(eRST)", cm_syn[("eRST", 256)], "#0F766E", ""),
+        ("BM25\n(k=12)", cl_vec[("bm25", 256)], "#D97706", ""),
+        ("MiniLM\n(k=12)", cl_vec[("vector", 256)], "#7C3AED", ""),
+        ("eRST\nNo-Closure", cm_syn[("eRST_no_closure", 256)], "#DC2626", ".."),
+        ("Care Ledger\nNo-Closure", cl_vec[("ablation", 256)], "#991B1B", "xx"),
+    ]
+    x = np.arange(len(systems))
+    vals = [s[1]["correct"] * 100.0 for s in systems]
+    counts = [round(s[1]["correct"] * 64) for s in systems]
+    dets = [s[1]["detached"] * 100.0 for s in systems]
+    toks = [s[1]["tokens"] for s in systems]
+    bars = ax_int.bar(x, vals, width=0.64, color=[s[2] for s in systems], edgecolor="#1F2937", linewidth=0.65)
+    for b, (_, _, _, pat) in zip(bars, systems):
+        if pat:
+            b.set_hatch(pat)
+
+    for xi, v, cnt, det, tk in zip(x, vals, counts, dets, toks):
+        lbl = f"{cnt}/64\n({v:.1f}%)\n{tk:.0f}t"
+        if det > 0:
+            lbl += f"\n{det:.0f}% det"
+        ax_int.text(xi, v + 2.2, lbl, ha="center", va="bottom", fontsize=7.2, color="#111827")
+
+    ax_int.annotate(
+        "Why CareMemory hits 32/64:\n"
+        "• before + late packets: 0/32\n"
+        "• current + corrected: 32/32\n"
+        "• direct believed_at(): 100%\n"
+        "  (24m campaign: 84/84 vs 12/84)",
+        xy=(2, 50.0),
+        xytext=(3.2, 69.0),
+        fontsize=7.9,
+        color="#0F172A",
+        bbox=dict(boxstyle="round,pad=0.4", facecolor="#F0FDFA", edgecolor="#0F766E"),
+        arrowprops=dict(arrowstyle="->", color="#0F766E", lw=1.1),
+    )
+
+    ax_int.set_title("B. Internal Structured History: INT-SYN-01 @ 256 cap (n = 64)\nUnit: Exact Revision + Guard Attachment")
+    ax_int.set_ylabel("Packets passing all checks (%)")
+    ax_int.set_ylim(0, 128)
+    ax_int.set_xticks(x)
+    ax_int.set_xticklabels([s[0] for s in systems], rotation=24, ha="right", fontsize=8.2)
+    ax_int.grid(axis="y", linestyle=":", alpha=0.55)
+    ax_int.spines[["top", "right"]].set_visible(False)
+
+    fig.suptitle(
+        "CareMemory Wins Multi-Session Retrieval — While Care Ledger Preserves Pre-Revision History",
+        fontsize=12.4,
+        fontweight="bold",
+        y=0.95,
+        color="#0F172A",
+    )
+    out = ASSETS_DIR / "fig_lead_evidence.png"
+    fig.savefig(out, dpi=220)
+    plt.close(fig)
+
+
 if __name__ == "__main__":
     setup_style()
+    make_lead_fig()
     make_fig1()
     make_fig2()
     print("Generated README figures in", ASSETS_DIR)

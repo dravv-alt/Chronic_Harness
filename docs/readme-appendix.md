@@ -1,9 +1,9 @@
-# Chronic Harness — Complete Evaluation Appendix
+# Long Horizon Agentic Harness for Chronic Care — Evaluation Appendix
 
-This appendix supports [the main README](../README.md) with full multi-budget matrices, per-category breakdowns, noise-sweep ablations, configured-versus-actual resource measurements, diagnostic failure counts, and pinned dataset/model checksums across both repository architectures:
+This appendix supports [the main README](../README.md) with full multi-budget matrices, per-category breakdowns, noise-sweep ablations, configured-versus-actual resource measurements, diagnostic failure counts, and pinned dataset/model checksums across both local memory implementations evaluated in this repository:
 
-- **Approach A — Care Ledger** ([`harness/`](../harness/)): Structured bitemporal SQLite/PostgreSQL lineage + hard dependency closure + BM25 ranker + durable outbox worker (`RUN-CL-*`).
-- **Approach B — `carememory v1` (`eRST-GraphRAG`)** ([`carememory/`](../carememory/)): Encrypted SQLite (`AES-256-GCM` per-CSU with out-of-DB key destruction), SHA-256 hash-chained audit log, FTS5 + ONNX CUDA `all-MiniLM-L6-v2` RRF retrieval, and eRST dependency graph closure (`RUN-CM-PARITY-01`, `RUN-CM-NATIVE-01`).
+- **Care Ledger** ([`harness/`](../harness/)): Relational bitemporal SQLite/PostgreSQL store + hard dependency closure + BM25 ranker + simulated follow-up `outbox` worker (`RUN-CL-*`).
+- **CareMemory (`eRST`)** ([`carememory/`](../carememory/)): Locally encrypted SQLite (`AES-256-GCM` per-CSU with out-of-DB key destruction), SHA-256 hash-chained audit log, FTS5 + local ONNX CUDA `all-MiniLM-L6-v2` RRF retrieval, and eRST dependency graph closure (`RUN-CM-PARITY-01`, `RUN-CM-NATIVE-01`).
 
 All public-memory (`PB-*`) and healthcare-analogue (`HA-*`) runs execute with **zero generative LLM calls** (`generative_model_calls = 0`) and measure **gold evidence containment** or **empty-packet abstention**, never end-to-end free-text QA accuracy (`not measured`). Percentage-point differences are written as **`pp`**.
 
@@ -88,6 +88,8 @@ On identical trajectories, `carememory v1` passes **100%** on direct bitemporal 
 
 Note: `LongMed` `Inst+Obs` (`8/8` at 512 in `carememory v1` vs `0/8` in Care Ledger) fails in Care Ledger by architectural rule (`heads` excludes `observation` candidates for `reviewer`) rather than token exhaustion, whereas `carememory v1` fails `Inst+Obs @ 256` (`0/8`) and `ESL Explain @ 256` (`0/8`) from bundle packing + ~20-token metadata headers per bundle.
 
+![Synthetic closure detachment (INT-SYN-01 @ 256) and healthcare analogue task breakdown (HA-02 @ 512) across Care Ledger and CareMemory.](assets/fig1_governance_and_health_analogues.png)
+
 ---
 
 ## 4. `carememory` Native `S1–S7` Multi-Seed Noise Sweep & Extractor Ablation (`RUN-CM-NATIVE-01`)
@@ -122,6 +124,8 @@ Note: `LongMed` `Inst+Obs` (`8/8` at 512 in `carememory v1` vs `0/8` in Care Led
 ## 5. Public-Memory Multi-Budget Matrices (`PB-LME-02`, `PB-LCM-02/03`, `PB-MAB-02/03`)
 
 **Sources**: [Care Ledger comparative_summary.json](../evidence/public-memory/analysis/comparative_summary.json), [carememory comparative_summary.json](../carememory/results/original_bench_parity/public-memory/analysis/comparative_summary.json), [diagnostics.json](../evidence/public-memory/analysis/diagnostics.json).
+
+![Public-memory budget sweep across LongMemEval-S, LoCoMo Cat 1-4, and MemoryAgentBench ruler_qa2_421K from 256 to 2048 nominal tokens.](assets/fig2_public_budget_sweep.png)
 
 ### 5.1 Overall Multi-Budget Matrix
 

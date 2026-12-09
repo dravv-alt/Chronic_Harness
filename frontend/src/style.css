@@ -1,0 +1,177 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f4f4ec;
+  --foreground: #192e29;
+  --card: #fffef9;
+  --card-foreground: #192e29;
+  --popover: #fffef9;
+  --popover-foreground: #192e29;
+  --primary: #153e34;
+  --primary-foreground: #ffffff;
+  --secondary: #e8ece2;
+  --secondary-foreground: #192e29;
+  --muted: #e3ead6;
+  --muted-foreground: #486456;
+  --accent: #d8e3d5;
+  --accent-foreground: #153e34;
+  --destructive: #692e28;
+  --destructive-foreground: #ffffff;
+  --success: #235943;
+  --success-foreground: #ffffff;
+  --warning: #a79354;
+  --warning-foreground: #3d3213;
+  --border: #cdd5c9;
+  --input: #a6b3a6;
+  --ring: #ab6518;
+  --radius: 0.5rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-spruce: #153e34;
+  --color-spruce-soft: #235943;
+  --color-paper: #f4f4ec;
+  --color-paper-card: #fffef9;
+  --font-sans: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-serif: Georgia, Cambria, "Times New Roman", Times, serif;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  :root {
+    font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
+    color: var(--foreground);
+    background: var(--background);
+    font-size: 15px;
+  }
+
+  * {
+    box-sizing: border-box;
+    border-color: var(--border);
+  }
+
+  body {
+    margin: 0;
+    background: var(--background);
+    color: var(--foreground);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  summary:focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  summary {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .app-article-vis {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 180px;
+  }
+
+  .mark {
+    border: 1px solid #93b6a5;
+    padding: 6px 8px;
+    font-family: Georgia, serif;
+  }
+
+  .eyebrow,
+  .meta {
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--muted-foreground);
+  }
+
+  .day {
+    white-space: nowrap;
+    border-radius: 6px;
+    background: var(--muted);
+    padding: 5px 10px;
+    color: #35523b;
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+
+  .login {
+    max-width: 460px;
+    margin: 7vh auto;
+    background: var(--card);
+    border: 1px solid #d7dccf;
+    border-radius: 10px;
+    padding: 24px;
+    display: grid;
+    gap: 15px;
+  }
+
+  .identity {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .condition {
+    padding: 10px 14px;
+    border-left: 3px solid var(--warning);
+    background: #f6f4e9;
+    color: var(--warning-foreground);
+    border-radius: 0 6px 6px 0;
+  }
+
+  .pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+  }
+
+  .pair > div {
+    min-width: 0;
+  }
+
+  @media (max-width: 720px) {
+    .pair {
+      grid-template-columns: 1fr;
+    }
+
+    .identity {
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+  }
+}

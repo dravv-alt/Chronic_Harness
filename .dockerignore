@@ -1,0 +1,8 @@
+.runtime
+frontend
+evidence
+floorplan
+.venv
+.git
+__pycache__
+*.md

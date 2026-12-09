@@ -1,0 +1,61 @@
+{
+  "dev_seeds": [
+    100,
+    101,
+    102,
+    103,
+    104
+  ],
+  "file_count": 36,
+  "files": {
+    "config/generator.yaml": "d16d7916227f8631444bf182f06749f31c7275a0bf9287b0e28578c7d831ee9f",
+    "config/retention.yaml": "cad382ffaf6c5ef9451c3b294fb388408b3c9df2ae9a43ecd64bac03a8cac538",
+    "config/roles.yaml": "7c522b838166e6118c11f4a47234a838a694a9c17fce20076c3fb86cbeafe7d6",
+    "src/carememory/__init__.py": "f19e8cf3c7b5a65524587c82c7cde6ef0193ebc20def7b4e4de0f95a0672ff8c",
+    "src/carememory/assemble.py": "92c7b96d3523f1fbb53c7487fe8310a9ea4897c466229d034629d1dd0e9e9b2d",
+    "src/carememory/audit.py": "de8086130dcd864ebb02ffe557b4ab75cbc9edefa67391239ce3a641937c5d2a",
+    "src/carememory/closure.py": "678e839776abffb0e45a5ee618831a9450a78326c80aa71b483ccd2d0f41709b",
+    "src/carememory/conflicts.py": "7f332b0c87bf50d71444c7a197c7d1f05a5a4ed490b4a5e5d4b11ac4edd615ff",
+    "src/carememory/eval/__init__.py": "93e8e51bf42f7c7d61803db6c7ca5021710e4ea0583a9d93634682024f592598",
+    "src/carememory/eval/baselines.py": "fef11c33e8b9191bb4757dba71392fdd5705710499e7a7326a5d54991d630035",
+    "src/carememory/eval/freeze.py": "b36187b484a29dc3b0cf744759e2798523a6fadd28126e183c1bbb15eeb95695",
+    "src/carememory/eval/metrics.py": "6b9be10540bfc20963af8c6cb4b6495cdf486d82d074a3023805e05723ea0efb",
+    "src/carememory/eval/orig_benches.py": "97fce6ef0a6d50f2c0589fff81bbb399cfae674dda5f6689fe6db2c1d8ad6aca",
+    "src/carememory/eval/probes.py": "0110b3ac642aefb73ba59b8bb585c7d24ac422a2bdebab964748490237121edd",
+    "src/carememory/eval/run.py": "e9d77fc3f109c5429a6bedd3a519f05b380513f8c8628b9ac3d47203ca2437cf",
+    "src/carememory/gateway.py": "c224ca31cbd2db0f80c5b8727e46595e1d8aea01d0b8930a57be153c53be174e",
+    "src/carememory/gen/__init__.py": "91f6a7b8befd4f46ea6f01b4fdfbe56dd5c40a2dda98597bbad7f4075ea298ff",
+    "src/carememory/gen/build.py": "8d5b0d2bbea483f1da46a884f19b4663f2800ac435adc642e058ebc5aa29fd27",
+    "src/carememory/gen/noise.py": "62fdc9bc9a9431586a77f796a72f3e70fde4ce5b15627557571c30c45048f506",
+    "src/carememory/gen/ontology.py": "cdad9762184fc20aea0187b1d1553a05ad9f93917003b3bc0d2b075e499497c0",
+    "src/carememory/gen/scenarios.py": "8c202d2df12eb61efb0995d630a8aee53eeb832cc6e4d130640ad9ee0eae37ae",
+    "src/carememory/ingest/__init__.py": "aa5f3f2102c896cec6f162d0d13b021f52c534a4f9619355e7f148c976b27f46",
+    "src/carememory/ingest/rules.py": "893d704c797ba41b7fe3b0e00df9b13d5800aa1458ac3f4df45706f993dec2bf",
+    "src/carememory/ingest/slm.py": "822d01894d510f6ba0caecad8b636b001e16ee94d797ed8f2c8c0a4c28c52ddb",
+    "src/carememory/ingest/validate.py": "1a8582000d9b96f101a8bf61d641f8c553fd4d6464376233d3764258762ebb62",
+    "src/carememory/models.py": "ba014f382daff9420e2cc0427d4f139c47106ef6677a9639a62659a6e761acc7",
+    "src/carememory/policy.py": "dc768d876c5247d9926fad525285e8516685c1d4e82a8c48ec961e32fa4f26b0",
+    "src/carememory/retention.py": "ac8641146f1f30c64f69551972f2a34664dc0bc8b443733dde4e4422424221a9",
+    "src/carememory/revision.py": "a567db82c7cf55b17499fe112ac6ead2f4ce2ff2376ac9c5010870c37c9e01c2",
+    "src/carememory/schema.sql": "20a899e2c12b8927b7bdedd7aad61c5e3f32b7b97355707d5fee394fcab5b255",
+    "src/carememory/search/__init__.py": "4afe534c95b81ee88c0fd69d309eb340a7b09b604fb33bf95f9faddf433bb5c1",
+    "src/carememory/search/embed.py": "4ce4e3a85f43310b285115d8f18596a44dedffe0a057a2548ce4095540067d5e",
+    "src/carememory/search/fts.py": "ceefc57defe0bea79e1ed3794e36b8055c8a036677910dfee341b45b56863d86",
+    "src/carememory/store.py": "0d12f8c289ef91e7d7da1af373c3c8ef035f09e9cf69a123307a71c960a96e12",
+    "src/carememory/ui/__init__.py": "fe258149576aba2031cb22d74f055c90d1393f5e7556c61e1b33e3818d0623b8",
+    "src/carememory/ui/app.py": "c6498a03721a1b81c48d3f19bfddbac6b8a3c2dab2f34261755d7d237d1dc519"
+  },
+  "freeze_sha256": "5e8e6fe23318d1627756434c9bccb620cacf96d4d923d4732be91264c8b8f283",
+  "noise_scales": [
+    0,
+    10,
+    100
+  ],
+  "sealed_seeds": [
+    200,
+    201,
+    202,
+    203,
+    204
+  ]
+}

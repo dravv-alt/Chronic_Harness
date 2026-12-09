@@ -1,0 +1,8 @@
+data/
+results/tmp_*
+__pycache__/
+*.pyc
+.pytest_cache/
+*.db
+*.sqlite*
+*.keys.json

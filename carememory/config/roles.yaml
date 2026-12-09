@@ -1,0 +1,61 @@
+roles:
+  triage:
+    purposes: [intake, escalation]
+    kinds: [observation, claim, diagnosis, medication, contraindication, condition, note]
+    deny_sensitivity: [mental_health, reproductive, hiv]
+    withhold_governed_on_deny_sensitivity: [hiv]
+    detail:
+      note: summary
+      diagnosis: full
+      medication: full
+      contraindication: full
+      condition: full
+      claim: full
+      observation: full
+    can_delete: false
+    can_resolve_conflicts: false
+    can_read_audit: false
+    default_authority: 2
+
+  monitoring:
+    purposes: [anomaly_check]
+    kinds: [observation, device_reading, order, medication, contraindication, condition, exception]
+    deny_sensitivity: [mental_health, reproductive, hiv]
+    withhold_governed_on_deny_sensitivity: [hiv]
+    detail:
+      order: full
+      medication: full
+      contraindication: full
+      condition: full
+      exception: full
+      observation: full
+      device_reading: full
+      note: none
+    can_delete: false
+    can_resolve_conflicts: false
+    can_read_audit: false
+    default_authority: 2
+
+  decision_support:
+    purposes: [medication_review, care_planning]
+    kinds: all
+    deny_sensitivity: [hiv]
+    withhold_governed_on_deny_sensitivity: [hiv]
+    detail:
+      default: full
+    can_delete: false
+    can_resolve_conflicts: false
+    can_read_audit: false
+    default_authority: 2
+
+  clinician:
+    purposes: [medication_review, care_planning, resolution, audit, deletion, intake, escalation]
+    kinds: all
+    deny_sensitivity: []
+    withhold_governed_on_deny_sensitivity: []
+    detail:
+      default: full
+    can_delete: true
+    can_resolve_conflicts: true
+    can_read_audit: true
+    default_authority: 3

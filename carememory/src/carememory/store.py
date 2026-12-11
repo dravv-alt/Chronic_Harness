@@ -51,7 +51,11 @@ class KeyStore:
         key_id = f"key-{uuid.uuid4().hex[:16]}"
         key = os.urandom(32)
         self._keys[key_id] = key
-        self._flush()
+        try:
+            self._flush()
+        except BaseException:
+            del self._keys[key_id]
+            raise
         return key_id, key
 
     def has_key(self, key_id: str | None) -> bool:
@@ -131,6 +135,7 @@ class MemoryStore:
             resolved_key_path = Path(key_path) if key_path is not None else None
 
         self._lock = threading.RLock()
+        self._transaction_keys: list[str] = []
         self.keystore = KeyStore(resolved_key_path)
         self.conn = sqlite3.connect(self.db_path_str, check_same_thread=False)
         self.conn.row_factory = sqlite3.Row
@@ -246,9 +251,20 @@ class MemoryStore:
             try:
                 yield self.conn
                 self.conn.commit()
-            except Exception:
+            except BaseException:
                 self.conn.rollback()
+                for key_id in self._transaction_keys:
+                    self.keystore.destroy_key(key_id)
                 raise
+            finally:
+                self._transaction_keys.clear()
+
+    def create_transaction_key(self) -> tuple[str, bytes]:
+        if not self.conn.in_transaction:
+            raise RuntimeError("CSU keys require a write transaction")
+        key_id, key = self.keystore.create_key()
+        self._transaction_keys.append(key_id)
+        return key_id, key
 
     def vacuum(self) -> None:
         """Reclaim freed pages so PRAGMA secure_delete leaves no plaintext remnants."""

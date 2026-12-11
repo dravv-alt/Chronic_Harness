@@ -130,6 +130,10 @@ def _route_to_review_queue(
     return ValidationVerdict(accepted=False, reason=reason, queue_id=qid)
 
 
+class _StaleProposal(Exception):
+    pass
+
+
 def validate_and_commit(
     gateway: MemoryGateway,
     *,
@@ -188,181 +192,180 @@ def validate_and_commit(
                 tx_from=tx_from,
             )
 
-    # Resolve symbolic slot targets for supersession and @slot: edge refs before committing
-    resolved_supersedes: dict[str, str] = {}
-    for csu in parsed.csus:
-        if csu.supersedes_id:
-            resolved_supersedes[csu.local_id] = csu.supersedes_id
-        elif csu.supersedes_slot:
-            matches = gateway.store.conn.execute(
-                "SELECT csu_id FROM csu WHERE patient_id=? AND slot=? AND kind=? "
-                "AND tx_to IS NULL AND state != 'tombstoned'",
-                (patient_id, csu.supersedes_slot, csu.kind),
-            ).fetchall()
-            if len(matches) == 1:
-                resolved_supersedes[csu.local_id] = matches[0]["csu_id"]
-            elif len(matches) > 1:
-                return _route_to_review_queue(
-                    gateway,
-                    patient_id=patient_id,
-                    author_agent=agent,
-                    raw_text=raw_text,
-                    proposed_obj=parsed.model_dump(),
-                    reason=f"ambiguous_supersedes_slot ({csu.supersedes_slot} -> {len(matches)} active candidates)",
-                    confidence=csu.confidence,
-                    tx_from=tx_from,
+    try:
+        with gateway.store.transaction():
+            # Resolve symbolic slot targets for supersession and @slot: edge refs before committing
+            resolved_supersedes: dict[str, str] = {}
+            for csu in parsed.csus:
+                if csu.supersedes_id:
+                    resolved_supersedes[csu.local_id] = csu.supersedes_id
+                elif csu.supersedes_slot:
+                    matches = gateway.store.conn.execute(
+                        "SELECT csu_id FROM csu WHERE patient_id=? AND slot=? AND kind=? "
+                        "AND tx_to IS NULL AND state != 'tombstoned'",
+                        (patient_id, csu.supersedes_slot, csu.kind),
+                    ).fetchall()
+                    if len(matches) == 1:
+                        resolved_supersedes[csu.local_id] = matches[0]["csu_id"]
+                    elif len(matches) > 1:
+                        return _route_to_review_queue(
+                            gateway,
+                            patient_id=patient_id,
+                            author_agent=agent,
+                            raw_text=raw_text,
+                            proposed_obj=parsed.model_dump(),
+                            reason=f"ambiguous_supersedes_slot ({csu.supersedes_slot} -> {len(matches)} active candidates)",
+                            confidence=csu.confidence,
+                            tx_from=tx_from,
+                        )
+
+            resolved_edges: list[ProposedEdge] = []
+            local_map: dict[str, str] = {}
+            proposed_local_ids = {c.local_id for c in parsed.csus}
+
+            def _resolve_ref(ref: str) -> tuple[str | None, str | None]:
+                if ref in proposed_local_ids:
+                    return ref, None
+                if ref.startswith("@slot:"):
+                    slot_key = ref[len("@slot:") :]
+                    matches = gateway.store.conn.execute(
+                        "SELECT csu_id FROM csu WHERE patient_id=? AND slot=? AND tx_to IS NULL AND state != 'tombstoned'",
+                        (patient_id, slot_key),
+                    ).fetchall()
+                    if len(matches) == 1:
+                        return matches[0]["csu_id"], None
+                    if len(matches) > 1:
+                        return None, f"ambiguous_slot_ref: {ref} ({len(matches)} matches)"
+                    return None, f"unresolved_slot_ref: {ref}"
+                exists = gateway.store.conn.execute(
+                    "SELECT 1 FROM csu WHERE csu_id=? AND patient_id=?",
+                    (ref, patient_id),
+                ).fetchone()
+                if exists is None:
+                    return None, f"unknown_edge_reference: {ref}"
+                return ref, None
+
+            for edge in parsed.edges:
+                s_res, s_err = _resolve_ref(edge.src_ref)
+                if s_err:
+                    return _route_to_review_queue(
+                        gateway,
+                        patient_id=patient_id,
+                        author_agent=agent,
+                        raw_text=raw_text,
+                        proposed_obj=parsed.model_dump(),
+                        reason=s_err,
+                        confidence=parsed.overall_confidence,
+                        tx_from=tx_from,
+                    )
+                d_res, d_err = _resolve_ref(edge.dst_ref)
+                if d_err:
+                    return _route_to_review_queue(
+                        gateway,
+                        patient_id=patient_id,
+                        author_agent=agent,
+                        raw_text=raw_text,
+                        proposed_obj=parsed.model_dump(),
+                        reason=d_err,
+                        confidence=parsed.overall_confidence,
+                        tx_from=tx_from,
+                    )
+                resolved_edges.append(
+                    ProposedEdge(
+                        src_ref=s_res or edge.src_ref,
+                        dst_ref=d_res or edge.dst_ref,
+                        rel=edge.rel,
+                        confidence=edge.confidence,
+                    )
                 )
 
-    resolved_edges: list[ProposedEdge] = []
-    local_map: dict[str, str] = {}
-    proposed_local_ids = {c.local_id for c in parsed.csus}
+            written_ids: list[str] = []
+            conflicts_opened: list[str] = []
 
-    def _resolve_ref(ref: str) -> tuple[str | None, str | None]:
-        if ref in proposed_local_ids:
-            return ref, None
-        if ref.startswith("@slot:"):
-            slot_key = ref[len("@slot:") :]
-            matches = gateway.store.conn.execute(
-                "SELECT csu_id FROM csu WHERE patient_id=? AND slot=? AND tx_to IS NULL AND state != 'tombstoned'",
-                (patient_id, slot_key),
-            ).fetchall()
-            if len(matches) == 1:
-                return matches[0]["csu_id"], None
-            if len(matches) > 1:
-                return None, f"ambiguous_slot_ref: {ref} ({len(matches)} matches)"
-            return None, f"unresolved_slot_ref: {ref}"
-        exists = gateway.store.conn.execute(
-            "SELECT 1 FROM csu WHERE csu_id=? AND patient_id=?",
-            (ref, patient_id),
-        ).fetchone()
-        if exists is None:
-            return None, f"unknown_edge_reference: {ref}"
-        return ref, None
+            for csu in parsed.csus:
+                if csu.confidence < min_confidence:
+                    return _route_to_review_queue(
+                        gateway,
+                        patient_id=patient_id,
+                        author_agent=agent,
+                        raw_text=raw_text,
+                        proposed_obj=parsed.model_dump(),
+                        reason=f"low_csu_confidence ({csu.local_id}: {csu.confidence:.2f})",
+                        confidence=csu.confidence,
+                        tx_from=tx_from,
+                    )
 
-    for edge in parsed.edges:
-        s_res, s_err = _resolve_ref(edge.src_ref)
-        if s_err:
-            return _route_to_review_queue(
-                gateway,
-                patient_id=patient_id,
-                author_agent=agent,
-                raw_text=raw_text,
-                proposed_obj=parsed.model_dump(),
-                reason=s_err,
-                confidence=parsed.overall_confidence,
-                tx_from=tx_from,
-            )
-        d_res, d_err = _resolve_ref(edge.dst_ref)
-        if d_err:
-            return _route_to_review_queue(
-                gateway,
-                patient_id=patient_id,
-                author_agent=agent,
-                raw_text=raw_text,
-                proposed_obj=parsed.model_dump(),
-                reason=d_err,
-                confidence=parsed.overall_confidence,
-                tx_from=tx_from,
-            )
-        resolved_edges.append(
-            ProposedEdge(
-                src_ref=s_res or edge.src_ref,
-                dst_ref=d_res or edge.dst_ref,
-                rel=edge.rel,
-                confidence=edge.confidence,
-            )
-        )
+            for csu in parsed.csus:
+                desired_id = csu.local_id
+                # Map any edges referencing already-created local CSUs or DB CSUs
+                edges_out: list[tuple[str, str]] = []
+                edges_in: list[tuple[str, str]] = []
+                for edge in resolved_edges:
+                    if edge.src_ref == csu.local_id:
+                        target = local_map.get(edge.dst_ref)
+                        if target is None and edge.dst_ref not in proposed_local_ids:
+                            target = edge.dst_ref
+                        if target is not None:
+                            edges_out.append((target, edge.rel))
+                    elif edge.dst_ref == csu.local_id:
+                        source = local_map.get(edge.src_ref)
+                        if source is None and edge.src_ref not in proposed_local_ids:
+                            source = edge.src_ref
+                        if source is not None:
+                            edges_in.append((source, edge.rel))
 
-    written_ids: list[str] = []
-    conflicts_opened: list[str] = []
+                sup_target = resolved_supersedes.get(csu.local_id)
+                if sup_target:
+                    res = gateway.propose_revision(
+                        agent=agent,
+                        role_name=role_name,
+                        purpose=purpose,
+                        patient_id=patient_id,
+                        supersedes_id=sup_target,
+                        kind=csu.kind,
+                        body=csu.body,
+                        valid_from=csu.valid_from,
+                        tx_from=tx_from,
+                        valid_to=csu.valid_to,
+                        authority=authority,
+                        slot=csu.slot,
+                        sensitivity=csu.sensitivity,
+                        basis_ids=csu.basis_ids,
+                        payload_extra=csu.payload_extra,
+                        edges_out=edges_out,
+                        edges_in=edges_in,
+                        csu_id=desired_id,
+                    )
+                else:
+                    res = gateway.observe(
+                        agent=agent,
+                        role_name=role_name,
+                        purpose=purpose,
+                        patient_id=patient_id,
+                        kind=csu.kind,
+                        body=csu.body,
+                        valid_from=csu.valid_from,
+                        tx_from=tx_from,
+                        authority=authority,
+                        slot=csu.slot,
+                        sensitivity=csu.sensitivity,
+                        nuclearity=csu.nuclearity,
+                        valid_to=csu.valid_to,
+                        basis_ids=csu.basis_ids,
+                        payload_extra=csu.payload_extra,
+                        edges_out=edges_out,
+                        edges_in=edges_in,
+                        csu_id=desired_id,
+                    )
+                if res.get("status") == "STALE_BASIS":
+                    raise _StaleProposal(f"STALE_BASIS on {res.get('superseding_ids')}")
+                cid = res["csu_id"]
+                local_map[csu.local_id] = cid
+                written_ids.append(cid)
+                conflicts_opened.extend(res.get("conflicts_opened", []))
+    except _StaleProposal as exc:
+        return ValidationVerdict(accepted=False, reason=str(exc))
 
-    for csu in parsed.csus:
-        if csu.confidence < min_confidence:
-            return _route_to_review_queue(
-                gateway,
-                patient_id=patient_id,
-                author_agent=agent,
-                raw_text=raw_text,
-                proposed_obj=parsed.model_dump(),
-                reason=f"low_csu_confidence ({csu.local_id}: {csu.confidence:.2f})",
-                confidence=csu.confidence,
-                tx_from=tx_from,
-            )
-
-    for csu in parsed.csus:
-        desired_id = csu.local_id
-        # Map any edges referencing already-created local CSUs or DB CSUs
-        edges_out: list[tuple[str, str]] = []
-        edges_in: list[tuple[str, str]] = []
-        for edge in resolved_edges:
-            if edge.src_ref == csu.local_id:
-                target = local_map.get(edge.dst_ref)
-                if target is None and edge.dst_ref not in proposed_local_ids:
-                    target = edge.dst_ref
-                if target is not None:
-                    edges_out.append((target, edge.rel))
-            elif edge.dst_ref == csu.local_id:
-                source = local_map.get(edge.src_ref)
-                if source is None and edge.src_ref not in proposed_local_ids:
-                    source = edge.src_ref
-                if source is not None:
-                    edges_in.append((source, edge.rel))
-
-        sup_target = resolved_supersedes.get(csu.local_id)
-        if sup_target:
-            res = gateway.propose_revision(
-                agent=agent,
-                role_name=role_name,
-                purpose=purpose,
-                patient_id=patient_id,
-                supersedes_id=sup_target,
-                kind=csu.kind,
-                body=csu.body,
-                valid_from=csu.valid_from,
-                tx_from=tx_from,
-                valid_to=csu.valid_to,
-                authority=authority,
-                slot=csu.slot,
-                sensitivity=csu.sensitivity,
-                basis_ids=csu.basis_ids,
-                payload_extra=csu.payload_extra,
-                edges_out=edges_out,
-                edges_in=edges_in,
-                csu_id=desired_id,
-            )
-        else:
-            res = gateway.observe(
-                agent=agent,
-                role_name=role_name,
-                purpose=purpose,
-                patient_id=patient_id,
-                kind=csu.kind,
-                body=csu.body,
-                valid_from=csu.valid_from,
-                tx_from=tx_from,
-                authority=authority,
-                slot=csu.slot,
-                sensitivity=csu.sensitivity,
-                nuclearity=csu.nuclearity,
-                valid_to=csu.valid_to,
-                basis_ids=csu.basis_ids,
-                payload_extra=csu.payload_extra,
-                edges_out=edges_out,
-                edges_in=edges_in,
-                csu_id=desired_id,
-            )
-        if res.get("status") == "STALE_BASIS":
-            conflicts_opened.append(res["conflict_id"])
-            return ValidationVerdict(
-                accepted=False,
-                reason=f"STALE_BASIS on {res.get('superseding_ids')}",
-                written_ids=written_ids,
-                conflicts_opened=conflicts_opened,
-            )
-        cid = res["csu_id"]
-        local_map[csu.local_id] = cid
-        written_ids.append(cid)
-        conflicts_opened.extend(res.get("conflicts_opened", []))
 
     return ValidationVerdict(
         accepted=True,

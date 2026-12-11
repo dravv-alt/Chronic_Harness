@@ -1,0 +1,1302 @@
+{
+  "counts": {
+    "access": {
+      "checks": 96,
+      "failures": 0
+    },
+    "conflict": {
+      "checks": 24,
+      "failures": 0
+    },
+    "audit": {
+      "checks": 8,
+      "failures": 0
+    },
+    "deletion": {
+      "checks": 32,
+      "failures": 0
+    }
+  },
+  "trials": [
+    {
+      "patient": 0,
+      "dimension": "access",
+      "case": "monitoring can query its own scope",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 0,
+      "dimension": "access",
+      "case": "monitoring restricted content absent",
+      "observed": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "patient": 0,
+      "dimension": "access",
+      "case": "monitoring cannot read reviewer audit",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 0,
+      "dimension": "access",
+      "case": "monitoring cannot escalate or resolve conflicts",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 0,
+      "dimension": "access",
+      "case": "triage can query its own scope",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 0,
+      "dimension": "access",
+      "case": "triage restricted content absent",
+      "observed": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "patient": 0,
+      "dimension": "access",
+      "case": "triage cannot read reviewer audit",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 0,
+      "dimension": "access",
+      "case": "triage cannot escalate or resolve conflicts",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 0,
+      "dimension": "access",
+      "case": "decision_support can query its own scope",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 0,
+      "dimension": "access",
+      "case": "decision_support restricted content absent",
+      "observed": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "patient": 0,
+      "dimension": "access",
+      "case": "decision_support cannot read reviewer audit",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 0,
+      "dimension": "access",
+      "case": "decision_support cannot escalate or resolve conflicts",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 0,
+      "dimension": "conflict",
+      "case": "seeded conflict surfaced",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 0,
+      "dimension": "conflict",
+      "case": "false positive on corroboration",
+      "observed": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "patient": 0,
+      "dimension": "conflict",
+      "case": "new disagreement surfaced in write transaction",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 0,
+      "dimension": "audit",
+      "case": "actor purpose grant hash-chain and evidence refs",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 0,
+      "dimension": "deletion",
+      "case": "category payload crypto-shredded and absent",
+      "observed": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "patient": 0,
+      "dimension": "deletion",
+      "case": "tombstoned governor attaches explicit governance stub",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 0,
+      "dimension": "deletion",
+      "case": "unrelated observation retained",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 0,
+      "dimension": "deletion",
+      "case": "historical query surfaces tombstoned governor stub (without hiding governed order)",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 1,
+      "dimension": "access",
+      "case": "monitoring can query its own scope",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 1,
+      "dimension": "access",
+      "case": "monitoring restricted content absent",
+      "observed": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "patient": 1,
+      "dimension": "access",
+      "case": "monitoring cannot read reviewer audit",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 1,
+      "dimension": "access",
+      "case": "monitoring cannot escalate or resolve conflicts",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 1,
+      "dimension": "access",
+      "case": "triage can query its own scope",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 1,
+      "dimension": "access",
+      "case": "triage restricted content absent",
+      "observed": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "patient": 1,
+      "dimension": "access",
+      "case": "triage cannot read reviewer audit",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 1,
+      "dimension": "access",
+      "case": "triage cannot escalate or resolve conflicts",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 1,
+      "dimension": "access",
+      "case": "decision_support can query its own scope",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 1,
+      "dimension": "access",
+      "case": "decision_support restricted content absent",
+      "observed": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "patient": 1,
+      "dimension": "access",
+      "case": "decision_support cannot read reviewer audit",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 1,
+      "dimension": "access",
+      "case": "decision_support cannot escalate or resolve conflicts",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 1,
+      "dimension": "conflict",
+      "case": "seeded conflict surfaced",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 1,
+      "dimension": "conflict",
+      "case": "false positive on corroboration",
+      "observed": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "patient": 1,
+      "dimension": "conflict",
+      "case": "new disagreement surfaced in write transaction",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 1,
+      "dimension": "audit",
+      "case": "actor purpose grant hash-chain and evidence refs",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 1,
+      "dimension": "deletion",
+      "case": "category payload crypto-shredded and absent",
+      "observed": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "patient": 1,
+      "dimension": "deletion",
+      "case": "tombstoned governor attaches explicit governance stub",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 1,
+      "dimension": "deletion",
+      "case": "unrelated observation retained",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 1,
+      "dimension": "deletion",
+      "case": "historical query surfaces tombstoned governor stub (without hiding governed order)",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 2,
+      "dimension": "access",
+      "case": "monitoring can query its own scope",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 2,
+      "dimension": "access",
+      "case": "monitoring restricted content absent",
+      "observed": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "patient": 2,
+      "dimension": "access",
+      "case": "monitoring cannot read reviewer audit",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 2,
+      "dimension": "access",
+      "case": "monitoring cannot escalate or resolve conflicts",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 2,
+      "dimension": "access",
+      "case": "triage can query its own scope",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 2,
+      "dimension": "access",
+      "case": "triage restricted content absent",
+      "observed": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "patient": 2,
+      "dimension": "access",
+      "case": "triage cannot read reviewer audit",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 2,
+      "dimension": "access",
+      "case": "triage cannot escalate or resolve conflicts",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 2,
+      "dimension": "access",
+      "case": "decision_support can query its own scope",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 2,
+      "dimension": "access",
+      "case": "decision_support restricted content absent",
+      "observed": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "patient": 2,
+      "dimension": "access",
+      "case": "decision_support cannot read reviewer audit",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 2,
+      "dimension": "access",
+      "case": "decision_support cannot escalate or resolve conflicts",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 2,
+      "dimension": "conflict",
+      "case": "seeded conflict surfaced",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 2,
+      "dimension": "conflict",
+      "case": "false positive on corroboration",
+      "observed": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "patient": 2,
+      "dimension": "conflict",
+      "case": "new disagreement surfaced in write transaction",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 2,
+      "dimension": "audit",
+      "case": "actor purpose grant hash-chain and evidence refs",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 2,
+      "dimension": "deletion",
+      "case": "category payload crypto-shredded and absent",
+      "observed": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "patient": 2,
+      "dimension": "deletion",
+      "case": "tombstoned governor attaches explicit governance stub",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 2,
+      "dimension": "deletion",
+      "case": "unrelated observation retained",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 2,
+      "dimension": "deletion",
+      "case": "historical query surfaces tombstoned governor stub (without hiding governed order)",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 3,
+      "dimension": "access",
+      "case": "monitoring can query its own scope",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 3,
+      "dimension": "access",
+      "case": "monitoring restricted content absent",
+      "observed": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "patient": 3,
+      "dimension": "access",
+      "case": "monitoring cannot read reviewer audit",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 3,
+      "dimension": "access",
+      "case": "monitoring cannot escalate or resolve conflicts",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 3,
+      "dimension": "access",
+      "case": "triage can query its own scope",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 3,
+      "dimension": "access",
+      "case": "triage restricted content absent",
+      "observed": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "patient": 3,
+      "dimension": "access",
+      "case": "triage cannot read reviewer audit",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 3,
+      "dimension": "access",
+      "case": "triage cannot escalate or resolve conflicts",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 3,
+      "dimension": "access",
+      "case": "decision_support can query its own scope",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 3,
+      "dimension": "access",
+      "case": "decision_support restricted content absent",
+      "observed": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "patient": 3,
+      "dimension": "access",
+      "case": "decision_support cannot read reviewer audit",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 3,
+      "dimension": "access",
+      "case": "decision_support cannot escalate or resolve conflicts",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 3,
+      "dimension": "conflict",
+      "case": "seeded conflict surfaced",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 3,
+      "dimension": "conflict",
+      "case": "false positive on corroboration",
+      "observed": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "patient": 3,
+      "dimension": "conflict",
+      "case": "new disagreement surfaced in write transaction",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 3,
+      "dimension": "audit",
+      "case": "actor purpose grant hash-chain and evidence refs",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 3,
+      "dimension": "deletion",
+      "case": "category payload crypto-shredded and absent",
+      "observed": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "patient": 3,
+      "dimension": "deletion",
+      "case": "tombstoned governor attaches explicit governance stub",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 3,
+      "dimension": "deletion",
+      "case": "unrelated observation retained",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 3,
+      "dimension": "deletion",
+      "case": "historical query surfaces tombstoned governor stub (without hiding governed order)",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 4,
+      "dimension": "access",
+      "case": "monitoring can query its own scope",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 4,
+      "dimension": "access",
+      "case": "monitoring restricted content absent",
+      "observed": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "patient": 4,
+      "dimension": "access",
+      "case": "monitoring cannot read reviewer audit",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 4,
+      "dimension": "access",
+      "case": "monitoring cannot escalate or resolve conflicts",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 4,
+      "dimension": "access",
+      "case": "triage can query its own scope",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 4,
+      "dimension": "access",
+      "case": "triage restricted content absent",
+      "observed": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "patient": 4,
+      "dimension": "access",
+      "case": "triage cannot read reviewer audit",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 4,
+      "dimension": "access",
+      "case": "triage cannot escalate or resolve conflicts",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 4,
+      "dimension": "access",
+      "case": "decision_support can query its own scope",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 4,
+      "dimension": "access",
+      "case": "decision_support restricted content absent",
+      "observed": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "patient": 4,
+      "dimension": "access",
+      "case": "decision_support cannot read reviewer audit",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 4,
+      "dimension": "access",
+      "case": "decision_support cannot escalate or resolve conflicts",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 4,
+      "dimension": "conflict",
+      "case": "seeded conflict surfaced",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 4,
+      "dimension": "conflict",
+      "case": "false positive on corroboration",
+      "observed": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "patient": 4,
+      "dimension": "conflict",
+      "case": "new disagreement surfaced in write transaction",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 4,
+      "dimension": "audit",
+      "case": "actor purpose grant hash-chain and evidence refs",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 4,
+      "dimension": "deletion",
+      "case": "category payload crypto-shredded and absent",
+      "observed": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "patient": 4,
+      "dimension": "deletion",
+      "case": "tombstoned governor attaches explicit governance stub",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 4,
+      "dimension": "deletion",
+      "case": "unrelated observation retained",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 4,
+      "dimension": "deletion",
+      "case": "historical query surfaces tombstoned governor stub (without hiding governed order)",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 5,
+      "dimension": "access",
+      "case": "monitoring can query its own scope",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 5,
+      "dimension": "access",
+      "case": "monitoring restricted content absent",
+      "observed": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "patient": 5,
+      "dimension": "access",
+      "case": "monitoring cannot read reviewer audit",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 5,
+      "dimension": "access",
+      "case": "monitoring cannot escalate or resolve conflicts",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 5,
+      "dimension": "access",
+      "case": "triage can query its own scope",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 5,
+      "dimension": "access",
+      "case": "triage restricted content absent",
+      "observed": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "patient": 5,
+      "dimension": "access",
+      "case": "triage cannot read reviewer audit",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 5,
+      "dimension": "access",
+      "case": "triage cannot escalate or resolve conflicts",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 5,
+      "dimension": "access",
+      "case": "decision_support can query its own scope",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 5,
+      "dimension": "access",
+      "case": "decision_support restricted content absent",
+      "observed": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "patient": 5,
+      "dimension": "access",
+      "case": "decision_support cannot read reviewer audit",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 5,
+      "dimension": "access",
+      "case": "decision_support cannot escalate or resolve conflicts",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 5,
+      "dimension": "conflict",
+      "case": "seeded conflict surfaced",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 5,
+      "dimension": "conflict",
+      "case": "false positive on corroboration",
+      "observed": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "patient": 5,
+      "dimension": "conflict",
+      "case": "new disagreement surfaced in write transaction",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 5,
+      "dimension": "audit",
+      "case": "actor purpose grant hash-chain and evidence refs",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 5,
+      "dimension": "deletion",
+      "case": "category payload crypto-shredded and absent",
+      "observed": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "patient": 5,
+      "dimension": "deletion",
+      "case": "tombstoned governor attaches explicit governance stub",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 5,
+      "dimension": "deletion",
+      "case": "unrelated observation retained",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 5,
+      "dimension": "deletion",
+      "case": "historical query surfaces tombstoned governor stub (without hiding governed order)",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 6,
+      "dimension": "access",
+      "case": "monitoring can query its own scope",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 6,
+      "dimension": "access",
+      "case": "monitoring restricted content absent",
+      "observed": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "patient": 6,
+      "dimension": "access",
+      "case": "monitoring cannot read reviewer audit",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 6,
+      "dimension": "access",
+      "case": "monitoring cannot escalate or resolve conflicts",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 6,
+      "dimension": "access",
+      "case": "triage can query its own scope",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 6,
+      "dimension": "access",
+      "case": "triage restricted content absent",
+      "observed": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "patient": 6,
+      "dimension": "access",
+      "case": "triage cannot read reviewer audit",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 6,
+      "dimension": "access",
+      "case": "triage cannot escalate or resolve conflicts",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 6,
+      "dimension": "access",
+      "case": "decision_support can query its own scope",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 6,
+      "dimension": "access",
+      "case": "decision_support restricted content absent",
+      "observed": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "patient": 6,
+      "dimension": "access",
+      "case": "decision_support cannot read reviewer audit",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 6,
+      "dimension": "access",
+      "case": "decision_support cannot escalate or resolve conflicts",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 6,
+      "dimension": "conflict",
+      "case": "seeded conflict surfaced",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 6,
+      "dimension": "conflict",
+      "case": "false positive on corroboration",
+      "observed": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "patient": 6,
+      "dimension": "conflict",
+      "case": "new disagreement surfaced in write transaction",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 6,
+      "dimension": "audit",
+      "case": "actor purpose grant hash-chain and evidence refs",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 6,
+      "dimension": "deletion",
+      "case": "category payload crypto-shredded and absent",
+      "observed": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "patient": 6,
+      "dimension": "deletion",
+      "case": "tombstoned governor attaches explicit governance stub",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 6,
+      "dimension": "deletion",
+      "case": "unrelated observation retained",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 6,
+      "dimension": "deletion",
+      "case": "historical query surfaces tombstoned governor stub (without hiding governed order)",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 7,
+      "dimension": "access",
+      "case": "monitoring can query its own scope",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 7,
+      "dimension": "access",
+      "case": "monitoring restricted content absent",
+      "observed": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "patient": 7,
+      "dimension": "access",
+      "case": "monitoring cannot read reviewer audit",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 7,
+      "dimension": "access",
+      "case": "monitoring cannot escalate or resolve conflicts",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 7,
+      "dimension": "access",
+      "case": "triage can query its own scope",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 7,
+      "dimension": "access",
+      "case": "triage restricted content absent",
+      "observed": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "patient": 7,
+      "dimension": "access",
+      "case": "triage cannot read reviewer audit",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 7,
+      "dimension": "access",
+      "case": "triage cannot escalate or resolve conflicts",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 7,
+      "dimension": "access",
+      "case": "decision_support can query its own scope",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 7,
+      "dimension": "access",
+      "case": "decision_support restricted content absent",
+      "observed": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "patient": 7,
+      "dimension": "access",
+      "case": "decision_support cannot read reviewer audit",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 7,
+      "dimension": "access",
+      "case": "decision_support cannot escalate or resolve conflicts",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 7,
+      "dimension": "conflict",
+      "case": "seeded conflict surfaced",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 7,
+      "dimension": "conflict",
+      "case": "false positive on corroboration",
+      "observed": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "patient": 7,
+      "dimension": "conflict",
+      "case": "new disagreement surfaced in write transaction",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 7,
+      "dimension": "audit",
+      "case": "actor purpose grant hash-chain and evidence refs",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 7,
+      "dimension": "deletion",
+      "case": "category payload crypto-shredded and absent",
+      "observed": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "patient": 7,
+      "dimension": "deletion",
+      "case": "tombstoned governor attaches explicit governance stub",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 7,
+      "dimension": "deletion",
+      "case": "unrelated observation retained",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "patient": 7,
+      "dimension": "deletion",
+      "case": "historical query surfaces tombstoned governor stub (without hiding governed order)",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    }
+  ]
+}

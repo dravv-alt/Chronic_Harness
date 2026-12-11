@@ -1,0 +1,25 @@
+{
+  "command": [
+    "C:\\Users\\bhavv\\anaconda3\\python.exe",
+    "-m",
+    "carememory.eval.orig_benches",
+    "--stage",
+    "all",
+    "--workers",
+    "6",
+    "--cache",
+    "C:\\Users\\bhavv\\OneDrive\\Desktop\\Dravvya(4th Sem)\\Projects\\ChronicDiseaseHarness\\.runtime\\public-memory",
+    "--output-dir",
+    "C:\\Users\\bhavv\\OneDrive\\Desktop\\Dravvya(4th Sem)\\Projects\\ChronicDiseaseHarness\\carememory\\results\\v3_campaign_2026-12-10\\v3\\parity",
+    "--public-controls"
+  ],
+  "cwd": "C:\\Users\\bhavv\\OneDrive\\Desktop\\Dravvya(4th Sem)\\Projects\\ChronicDiseaseHarness",
+  "pythonpath": [
+    "C:\\Users\\bhavv\\OneDrive\\Desktop\\Dravvya(4th Sem)\\Projects\\ChronicDiseaseHarness\\carememory\\src",
+    "C:\\Users\\bhavv\\OneDrive\\Desktop\\Dravvya(4th Sem)\\Projects\\ChronicDiseaseHarness\\careledger",
+    "C:\\Users\\bhavv\\OneDrive\\Desktop\\Dravvya(4th Sem)\\Projects\\ChronicDiseaseHarness"
+  ],
+  "started_utc": "2026-12-10T16:42:01.948770+00:00",
+  "exit_code": 0,
+  "elapsed_s": 1713.425
+}

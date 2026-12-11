@@ -1,0 +1,1956 @@
+{
+  "care_ledger_archived": [
+    {
+      "experiment": "PB-LCM-02",
+      "dataset": "LoCoMo",
+      "method": "bm25",
+      "budget": "1024",
+      "metric": "all_gold_evidence",
+      "n": 1533,
+      "hits": 690
+    },
+    {
+      "experiment": "PB-LCM-02",
+      "dataset": "LoCoMo",
+      "method": "bm25",
+      "budget": "2048",
+      "metric": "all_gold_evidence",
+      "n": 1533,
+      "hits": 692
+    },
+    {
+      "experiment": "PB-LCM-02",
+      "dataset": "LoCoMo",
+      "method": "bm25",
+      "budget": "256",
+      "metric": "all_gold_evidence",
+      "n": 1533,
+      "hits": 491
+    },
+    {
+      "experiment": "PB-LCM-02",
+      "dataset": "LoCoMo",
+      "method": "bm25",
+      "budget": "512",
+      "metric": "all_gold_evidence",
+      "n": 1533,
+      "hits": 609
+    },
+    {
+      "experiment": "PB-LCM-02",
+      "dataset": "LoCoMo",
+      "method": "governed",
+      "budget": "1024",
+      "metric": "all_gold_evidence",
+      "n": 1533,
+      "hits": 697
+    },
+    {
+      "experiment": "PB-LCM-02",
+      "dataset": "LoCoMo",
+      "method": "governed",
+      "budget": "2048",
+      "metric": "all_gold_evidence",
+      "n": 1533,
+      "hits": 802
+    },
+    {
+      "experiment": "PB-LCM-02",
+      "dataset": "LoCoMo",
+      "method": "governed",
+      "budget": "256",
+      "metric": "all_gold_evidence",
+      "n": 1533,
+      "hits": 491
+    },
+    {
+      "experiment": "PB-LCM-02",
+      "dataset": "LoCoMo",
+      "method": "governed",
+      "budget": "512",
+      "metric": "all_gold_evidence",
+      "n": 1533,
+      "hits": 611
+    },
+    {
+      "experiment": "PB-LCM-02",
+      "dataset": "LoCoMo",
+      "method": "vector",
+      "budget": "1024",
+      "metric": "all_gold_evidence",
+      "n": 1533,
+      "hits": 572
+    },
+    {
+      "experiment": "PB-LCM-02",
+      "dataset": "LoCoMo",
+      "method": "vector",
+      "budget": "2048",
+      "metric": "all_gold_evidence",
+      "n": 1533,
+      "hits": 573
+    },
+    {
+      "experiment": "PB-LCM-02",
+      "dataset": "LoCoMo",
+      "method": "vector",
+      "budget": "256",
+      "metric": "all_gold_evidence",
+      "n": 1533,
+      "hits": 341
+    },
+    {
+      "experiment": "PB-LCM-02",
+      "dataset": "LoCoMo",
+      "method": "vector",
+      "budget": "512",
+      "metric": "all_gold_evidence",
+      "n": 1533,
+      "hits": 480
+    },
+    {
+      "experiment": "PB-LCM-03",
+      "dataset": "LoCoMo-Cat5",
+      "method": "bm25",
+      "budget": "1024",
+      "metric": "empty_packet_on_unanswerable",
+      "n": 446,
+      "hits": 0
+    },
+    {
+      "experiment": "PB-LCM-03",
+      "dataset": "LoCoMo-Cat5",
+      "method": "bm25",
+      "budget": "2048",
+      "metric": "empty_packet_on_unanswerable",
+      "n": 446,
+      "hits": 0
+    },
+    {
+      "experiment": "PB-LCM-03",
+      "dataset": "LoCoMo-Cat5",
+      "method": "bm25",
+      "budget": "256",
+      "metric": "empty_packet_on_unanswerable",
+      "n": 446,
+      "hits": 0
+    },
+    {
+      "experiment": "PB-LCM-03",
+      "dataset": "LoCoMo-Cat5",
+      "method": "bm25",
+      "budget": "512",
+      "metric": "empty_packet_on_unanswerable",
+      "n": 446,
+      "hits": 0
+    },
+    {
+      "experiment": "PB-LCM-03",
+      "dataset": "LoCoMo-Cat5",
+      "method": "governed",
+      "budget": "1024",
+      "metric": "empty_packet_on_unanswerable",
+      "n": 446,
+      "hits": 0
+    },
+    {
+      "experiment": "PB-LCM-03",
+      "dataset": "LoCoMo-Cat5",
+      "method": "governed",
+      "budget": "2048",
+      "metric": "empty_packet_on_unanswerable",
+      "n": 446,
+      "hits": 0
+    },
+    {
+      "experiment": "PB-LCM-03",
+      "dataset": "LoCoMo-Cat5",
+      "method": "governed",
+      "budget": "256",
+      "metric": "empty_packet_on_unanswerable",
+      "n": 446,
+      "hits": 0
+    },
+    {
+      "experiment": "PB-LCM-03",
+      "dataset": "LoCoMo-Cat5",
+      "method": "governed",
+      "budget": "512",
+      "metric": "empty_packet_on_unanswerable",
+      "n": 446,
+      "hits": 0
+    },
+    {
+      "experiment": "PB-LCM-03",
+      "dataset": "LoCoMo-Cat5",
+      "method": "vector",
+      "budget": "1024",
+      "metric": "empty_packet_on_unanswerable",
+      "n": 446,
+      "hits": 0
+    },
+    {
+      "experiment": "PB-LCM-03",
+      "dataset": "LoCoMo-Cat5",
+      "method": "vector",
+      "budget": "2048",
+      "metric": "empty_packet_on_unanswerable",
+      "n": 446,
+      "hits": 0
+    },
+    {
+      "experiment": "PB-LCM-03",
+      "dataset": "LoCoMo-Cat5",
+      "method": "vector",
+      "budget": "256",
+      "metric": "empty_packet_on_unanswerable",
+      "n": 446,
+      "hits": 0
+    },
+    {
+      "experiment": "PB-LCM-03",
+      "dataset": "LoCoMo-Cat5",
+      "method": "vector",
+      "budget": "512",
+      "metric": "empty_packet_on_unanswerable",
+      "n": 446,
+      "hits": 0
+    },
+    {
+      "experiment": "PB-LME-02",
+      "dataset": "LongMemEval-S",
+      "method": "bm25",
+      "budget": "1024",
+      "metric": "all_gold_evidence",
+      "n": 470,
+      "hits": 355
+    },
+    {
+      "experiment": "PB-LME-02",
+      "dataset": "LongMemEval-S",
+      "method": "bm25",
+      "budget": "1024",
+      "metric": "empty_packet_on_unanswerable",
+      "n": 30,
+      "hits": 0
+    },
+    {
+      "experiment": "PB-LME-02",
+      "dataset": "LongMemEval-S",
+      "method": "bm25",
+      "budget": "2048",
+      "metric": "all_gold_evidence",
+      "n": 470,
+      "hits": 383
+    },
+    {
+      "experiment": "PB-LME-02",
+      "dataset": "LongMemEval-S",
+      "method": "bm25",
+      "budget": "2048",
+      "metric": "empty_packet_on_unanswerable",
+      "n": 30,
+      "hits": 0
+    },
+    {
+      "experiment": "PB-LME-02",
+      "dataset": "LongMemEval-S",
+      "method": "bm25",
+      "budget": "256",
+      "metric": "all_gold_evidence",
+      "n": 470,
+      "hits": 256
+    },
+    {
+      "experiment": "PB-LME-02",
+      "dataset": "LongMemEval-S",
+      "method": "bm25",
+      "budget": "256",
+      "metric": "empty_packet_on_unanswerable",
+      "n": 30,
+      "hits": 0
+    },
+    {
+      "experiment": "PB-LME-02",
+      "dataset": "LongMemEval-S",
+      "method": "bm25",
+      "budget": "512",
+      "metric": "all_gold_evidence",
+      "n": 470,
+      "hits": 316
+    },
+    {
+      "experiment": "PB-LME-02",
+      "dataset": "LongMemEval-S",
+      "method": "bm25",
+      "budget": "512",
+      "metric": "empty_packet_on_unanswerable",
+      "n": 30,
+      "hits": 0
+    },
+    {
+      "experiment": "PB-LME-02",
+      "dataset": "LongMemEval-S",
+      "method": "governed",
+      "budget": "1024",
+      "metric": "all_gold_evidence",
+      "n": 470,
+      "hits": 356
+    },
+    {
+      "experiment": "PB-LME-02",
+      "dataset": "LongMemEval-S",
+      "method": "governed",
+      "budget": "1024",
+      "metric": "empty_packet_on_unanswerable",
+      "n": 30,
+      "hits": 0
+    },
+    {
+      "experiment": "PB-LME-02",
+      "dataset": "LongMemEval-S",
+      "method": "governed",
+      "budget": "2048",
+      "metric": "all_gold_evidence",
+      "n": 470,
+      "hits": 388
+    },
+    {
+      "experiment": "PB-LME-02",
+      "dataset": "LongMemEval-S",
+      "method": "governed",
+      "budget": "2048",
+      "metric": "empty_packet_on_unanswerable",
+      "n": 30,
+      "hits": 0
+    },
+    {
+      "experiment": "PB-LME-02",
+      "dataset": "LongMemEval-S",
+      "method": "governed",
+      "budget": "256",
+      "metric": "all_gold_evidence",
+      "n": 470,
+      "hits": 257
+    },
+    {
+      "experiment": "PB-LME-02",
+      "dataset": "LongMemEval-S",
+      "method": "governed",
+      "budget": "256",
+      "metric": "empty_packet_on_unanswerable",
+      "n": 30,
+      "hits": 0
+    },
+    {
+      "experiment": "PB-LME-02",
+      "dataset": "LongMemEval-S",
+      "method": "governed",
+      "budget": "512",
+      "metric": "all_gold_evidence",
+      "n": 470,
+      "hits": 317
+    },
+    {
+      "experiment": "PB-LME-02",
+      "dataset": "LongMemEval-S",
+      "method": "governed",
+      "budget": "512",
+      "metric": "empty_packet_on_unanswerable",
+      "n": 30,
+      "hits": 0
+    },
+    {
+      "experiment": "PB-LME-02",
+      "dataset": "LongMemEval-S",
+      "method": "vector",
+      "budget": "1024",
+      "metric": "all_gold_evidence",
+      "n": 470,
+      "hits": 335
+    },
+    {
+      "experiment": "PB-LME-02",
+      "dataset": "LongMemEval-S",
+      "method": "vector",
+      "budget": "1024",
+      "metric": "empty_packet_on_unanswerable",
+      "n": 30,
+      "hits": 0
+    },
+    {
+      "experiment": "PB-LME-02",
+      "dataset": "LongMemEval-S",
+      "method": "vector",
+      "budget": "2048",
+      "metric": "all_gold_evidence",
+      "n": 470,
+      "hits": 386
+    },
+    {
+      "experiment": "PB-LME-02",
+      "dataset": "LongMemEval-S",
+      "method": "vector",
+      "budget": "2048",
+      "metric": "empty_packet_on_unanswerable",
+      "n": 30,
+      "hits": 0
+    },
+    {
+      "experiment": "PB-LME-02",
+      "dataset": "LongMemEval-S",
+      "method": "vector",
+      "budget": "256",
+      "metric": "all_gold_evidence",
+      "n": 470,
+      "hits": 227
+    },
+    {
+      "experiment": "PB-LME-02",
+      "dataset": "LongMemEval-S",
+      "method": "vector",
+      "budget": "256",
+      "metric": "empty_packet_on_unanswerable",
+      "n": 30,
+      "hits": 0
+    },
+    {
+      "experiment": "PB-LME-02",
+      "dataset": "LongMemEval-S",
+      "method": "vector",
+      "budget": "512",
+      "metric": "all_gold_evidence",
+      "n": 470,
+      "hits": 298
+    },
+    {
+      "experiment": "PB-LME-02",
+      "dataset": "LongMemEval-S",
+      "method": "vector",
+      "budget": "512",
+      "metric": "empty_packet_on_unanswerable",
+      "n": 30,
+      "hits": 0
+    },
+    {
+      "experiment": "PB-MAB-02",
+      "dataset": "MemoryAgentBench",
+      "method": "bm25",
+      "budget": "1024",
+      "metric": "gold_string_in_evidence",
+      "n": 100,
+      "hits": 92
+    },
+    {
+      "experiment": "PB-MAB-02",
+      "dataset": "MemoryAgentBench",
+      "method": "bm25",
+      "budget": "2048",
+      "metric": "gold_string_in_evidence",
+      "n": 100,
+      "hits": 95
+    },
+    {
+      "experiment": "PB-MAB-02",
+      "dataset": "MemoryAgentBench",
+      "method": "bm25",
+      "budget": "256",
+      "metric": "gold_string_in_evidence",
+      "n": 100,
+      "hits": 68
+    },
+    {
+      "experiment": "PB-MAB-02",
+      "dataset": "MemoryAgentBench",
+      "method": "bm25",
+      "budget": "512",
+      "metric": "gold_string_in_evidence",
+      "n": 100,
+      "hits": 83
+    },
+    {
+      "experiment": "PB-MAB-02",
+      "dataset": "MemoryAgentBench",
+      "method": "governed",
+      "budget": "1024",
+      "metric": "gold_string_in_evidence",
+      "n": 100,
+      "hits": 93
+    },
+    {
+      "experiment": "PB-MAB-02",
+      "dataset": "MemoryAgentBench",
+      "method": "governed",
+      "budget": "2048",
+      "metric": "gold_string_in_evidence",
+      "n": 100,
+      "hits": 96
+    },
+    {
+      "experiment": "PB-MAB-02",
+      "dataset": "MemoryAgentBench",
+      "method": "governed",
+      "budget": "256",
+      "metric": "gold_string_in_evidence",
+      "n": 100,
+      "hits": 68
+    },
+    {
+      "experiment": "PB-MAB-02",
+      "dataset": "MemoryAgentBench",
+      "method": "governed",
+      "budget": "512",
+      "metric": "gold_string_in_evidence",
+      "n": 100,
+      "hits": 84
+    },
+    {
+      "experiment": "PB-MAB-02",
+      "dataset": "MemoryAgentBench",
+      "method": "vector",
+      "budget": "1024",
+      "metric": "gold_string_in_evidence",
+      "n": 100,
+      "hits": 87
+    },
+    {
+      "experiment": "PB-MAB-02",
+      "dataset": "MemoryAgentBench",
+      "method": "vector",
+      "budget": "2048",
+      "metric": "gold_string_in_evidence",
+      "n": 100,
+      "hits": 93
+    },
+    {
+      "experiment": "PB-MAB-02",
+      "dataset": "MemoryAgentBench",
+      "method": "vector",
+      "budget": "256",
+      "metric": "gold_string_in_evidence",
+      "n": 100,
+      "hits": 66
+    },
+    {
+      "experiment": "PB-MAB-02",
+      "dataset": "MemoryAgentBench",
+      "method": "vector",
+      "budget": "512",
+      "metric": "gold_string_in_evidence",
+      "n": 100,
+      "hits": 77
+    },
+    {
+      "experiment": "PB-MAB-03",
+      "dataset": "MemoryAgentBench",
+      "method": "bm25",
+      "budget": "1024",
+      "metric": "gold_string_in_evidence",
+      "n": 100,
+      "hits": 62
+    },
+    {
+      "experiment": "PB-MAB-03",
+      "dataset": "MemoryAgentBench",
+      "method": "bm25",
+      "budget": "2048",
+      "metric": "gold_string_in_evidence",
+      "n": 100,
+      "hits": 71
+    },
+    {
+      "experiment": "PB-MAB-03",
+      "dataset": "MemoryAgentBench",
+      "method": "bm25",
+      "budget": "256",
+      "metric": "gold_string_in_evidence",
+      "n": 100,
+      "hits": 41
+    },
+    {
+      "experiment": "PB-MAB-03",
+      "dataset": "MemoryAgentBench",
+      "method": "bm25",
+      "budget": "512",
+      "metric": "gold_string_in_evidence",
+      "n": 100,
+      "hits": 56
+    },
+    {
+      "experiment": "PB-MAB-03",
+      "dataset": "MemoryAgentBench",
+      "method": "governed",
+      "budget": "1024",
+      "metric": "gold_string_in_evidence",
+      "n": 100,
+      "hits": 62
+    },
+    {
+      "experiment": "PB-MAB-03",
+      "dataset": "MemoryAgentBench",
+      "method": "governed",
+      "budget": "2048",
+      "metric": "gold_string_in_evidence",
+      "n": 100,
+      "hits": 73
+    },
+    {
+      "experiment": "PB-MAB-03",
+      "dataset": "MemoryAgentBench",
+      "method": "governed",
+      "budget": "256",
+      "metric": "gold_string_in_evidence",
+      "n": 100,
+      "hits": 41
+    },
+    {
+      "experiment": "PB-MAB-03",
+      "dataset": "MemoryAgentBench",
+      "method": "governed",
+      "budget": "512",
+      "metric": "gold_string_in_evidence",
+      "n": 100,
+      "hits": 56
+    },
+    {
+      "experiment": "PB-MAB-03",
+      "dataset": "MemoryAgentBench",
+      "method": "vector",
+      "budget": "1024",
+      "metric": "gold_string_in_evidence",
+      "n": 100,
+      "hits": 63
+    },
+    {
+      "experiment": "PB-MAB-03",
+      "dataset": "MemoryAgentBench",
+      "method": "vector",
+      "budget": "2048",
+      "metric": "gold_string_in_evidence",
+      "n": 100,
+      "hits": 72
+    },
+    {
+      "experiment": "PB-MAB-03",
+      "dataset": "MemoryAgentBench",
+      "method": "vector",
+      "budget": "256",
+      "metric": "gold_string_in_evidence",
+      "n": 100,
+      "hits": 42
+    },
+    {
+      "experiment": "PB-MAB-03",
+      "dataset": "MemoryAgentBench",
+      "method": "vector",
+      "budget": "512",
+      "metric": "gold_string_in_evidence",
+      "n": 100,
+      "hits": 56
+    }
+  ],
+  "v1_archived": [
+    {
+      "experiment": "PB-LCM-02",
+      "dataset": "LoCoMo",
+      "method": "carememory",
+      "budget": "1024",
+      "metric": "all_gold_evidence",
+      "n": 1533,
+      "hits": 652
+    },
+    {
+      "experiment": "PB-LCM-02",
+      "dataset": "LoCoMo",
+      "method": "carememory",
+      "budget": "2048",
+      "metric": "all_gold_evidence",
+      "n": 1533,
+      "hits": 848
+    },
+    {
+      "experiment": "PB-LCM-02",
+      "dataset": "LoCoMo",
+      "method": "carememory",
+      "budget": "256",
+      "metric": "all_gold_evidence",
+      "n": 1533,
+      "hits": 367
+    },
+    {
+      "experiment": "PB-LCM-02",
+      "dataset": "LoCoMo",
+      "method": "carememory",
+      "budget": "512",
+      "metric": "all_gold_evidence",
+      "n": 1533,
+      "hits": 508
+    },
+    {
+      "experiment": "PB-LCM-03",
+      "dataset": "LoCoMo-Cat5",
+      "method": "carememory",
+      "budget": "1024",
+      "metric": "empty_packet_on_unanswerable",
+      "n": 446,
+      "hits": 0
+    },
+    {
+      "experiment": "PB-LCM-03",
+      "dataset": "LoCoMo-Cat5",
+      "method": "carememory",
+      "budget": "2048",
+      "metric": "empty_packet_on_unanswerable",
+      "n": 446,
+      "hits": 0
+    },
+    {
+      "experiment": "PB-LCM-03",
+      "dataset": "LoCoMo-Cat5",
+      "method": "carememory",
+      "budget": "256",
+      "metric": "empty_packet_on_unanswerable",
+      "n": 446,
+      "hits": 0
+    },
+    {
+      "experiment": "PB-LCM-03",
+      "dataset": "LoCoMo-Cat5",
+      "method": "carememory",
+      "budget": "512",
+      "metric": "empty_packet_on_unanswerable",
+      "n": 446,
+      "hits": 0
+    },
+    {
+      "experiment": "PB-LME-02",
+      "dataset": "LongMemEval-S",
+      "method": "carememory",
+      "budget": "1024",
+      "metric": "all_gold_evidence",
+      "n": 470,
+      "hits": 426
+    },
+    {
+      "experiment": "PB-LME-02",
+      "dataset": "LongMemEval-S",
+      "method": "carememory",
+      "budget": "1024",
+      "metric": "empty_packet_on_unanswerable",
+      "n": 30,
+      "hits": 0
+    },
+    {
+      "experiment": "PB-LME-02",
+      "dataset": "LongMemEval-S",
+      "method": "carememory",
+      "budget": "2048",
+      "metric": "all_gold_evidence",
+      "n": 470,
+      "hits": 448
+    },
+    {
+      "experiment": "PB-LME-02",
+      "dataset": "LongMemEval-S",
+      "method": "carememory",
+      "budget": "2048",
+      "metric": "empty_packet_on_unanswerable",
+      "n": 30,
+      "hits": 0
+    },
+    {
+      "experiment": "PB-LME-02",
+      "dataset": "LongMemEval-S",
+      "method": "carememory",
+      "budget": "256",
+      "metric": "all_gold_evidence",
+      "n": 470,
+      "hits": 291
+    },
+    {
+      "experiment": "PB-LME-02",
+      "dataset": "LongMemEval-S",
+      "method": "carememory",
+      "budget": "256",
+      "metric": "empty_packet_on_unanswerable",
+      "n": 30,
+      "hits": 0
+    },
+    {
+      "experiment": "PB-LME-02",
+      "dataset": "LongMemEval-S",
+      "method": "carememory",
+      "budget": "512",
+      "metric": "all_gold_evidence",
+      "n": 470,
+      "hits": 384
+    },
+    {
+      "experiment": "PB-LME-02",
+      "dataset": "LongMemEval-S",
+      "method": "carememory",
+      "budget": "512",
+      "metric": "empty_packet_on_unanswerable",
+      "n": 30,
+      "hits": 0
+    },
+    {
+      "experiment": "PB-MAB-02",
+      "dataset": "MemoryAgentBench",
+      "method": "carememory",
+      "budget": "1024",
+      "metric": "gold_string_in_evidence",
+      "n": 100,
+      "hits": 90
+    },
+    {
+      "experiment": "PB-MAB-02",
+      "dataset": "MemoryAgentBench",
+      "method": "carememory",
+      "budget": "2048",
+      "metric": "gold_string_in_evidence",
+      "n": 100,
+      "hits": 96
+    },
+    {
+      "experiment": "PB-MAB-02",
+      "dataset": "MemoryAgentBench",
+      "method": "carememory",
+      "budget": "256",
+      "metric": "gold_string_in_evidence",
+      "n": 100,
+      "hits": 71
+    },
+    {
+      "experiment": "PB-MAB-02",
+      "dataset": "MemoryAgentBench",
+      "method": "carememory",
+      "budget": "512",
+      "metric": "gold_string_in_evidence",
+      "n": 100,
+      "hits": 83
+    },
+    {
+      "experiment": "PB-MAB-03",
+      "dataset": "MemoryAgentBench",
+      "method": "carememory",
+      "budget": "1024",
+      "metric": "gold_string_in_evidence",
+      "n": 100,
+      "hits": 72
+    },
+    {
+      "experiment": "PB-MAB-03",
+      "dataset": "MemoryAgentBench",
+      "method": "carememory",
+      "budget": "2048",
+      "metric": "gold_string_in_evidence",
+      "n": 100,
+      "hits": 81
+    },
+    {
+      "experiment": "PB-MAB-03",
+      "dataset": "MemoryAgentBench",
+      "method": "carememory",
+      "budget": "256",
+      "metric": "gold_string_in_evidence",
+      "n": 100,
+      "hits": 49
+    },
+    {
+      "experiment": "PB-MAB-03",
+      "dataset": "MemoryAgentBench",
+      "method": "carememory",
+      "budget": "512",
+      "metric": "gold_string_in_evidence",
+      "n": 100,
+      "hits": 61
+    }
+  ],
+  "v2_archived": [
+    {
+      "experiment": "PB-LCM-02",
+      "dataset": "LoCoMo",
+      "method": "carememory",
+      "budget": "1024",
+      "metric": "all_gold_evidence",
+      "n": 1533,
+      "hits": 890
+    },
+    {
+      "experiment": "PB-LCM-02",
+      "dataset": "LoCoMo",
+      "method": "carememory",
+      "budget": "2048",
+      "metric": "all_gold_evidence",
+      "n": 1533,
+      "hits": 1085
+    },
+    {
+      "experiment": "PB-LCM-02",
+      "dataset": "LoCoMo",
+      "method": "carememory",
+      "budget": "256",
+      "metric": "all_gold_evidence",
+      "n": 1533,
+      "hits": 656
+    },
+    {
+      "experiment": "PB-LCM-02",
+      "dataset": "LoCoMo",
+      "method": "carememory",
+      "budget": "512",
+      "metric": "all_gold_evidence",
+      "n": 1533,
+      "hits": 764
+    },
+    {
+      "experiment": "PB-LCM-03",
+      "dataset": "LoCoMo-Cat5",
+      "method": "carememory",
+      "budget": "1024",
+      "metric": "empty_packet_on_unanswerable",
+      "n": 446,
+      "hits": 0
+    },
+    {
+      "experiment": "PB-LCM-03",
+      "dataset": "LoCoMo-Cat5",
+      "method": "carememory",
+      "budget": "2048",
+      "metric": "empty_packet_on_unanswerable",
+      "n": 446,
+      "hits": 0
+    },
+    {
+      "experiment": "PB-LCM-03",
+      "dataset": "LoCoMo-Cat5",
+      "method": "carememory",
+      "budget": "256",
+      "metric": "empty_packet_on_unanswerable",
+      "n": 446,
+      "hits": 0
+    },
+    {
+      "experiment": "PB-LCM-03",
+      "dataset": "LoCoMo-Cat5",
+      "method": "carememory",
+      "budget": "512",
+      "metric": "empty_packet_on_unanswerable",
+      "n": 446,
+      "hits": 0
+    },
+    {
+      "experiment": "PB-LME-02",
+      "dataset": "LongMemEval-S",
+      "method": "carememory",
+      "budget": "1024",
+      "metric": "all_gold_evidence",
+      "n": 470,
+      "hits": 386
+    },
+    {
+      "experiment": "PB-LME-02",
+      "dataset": "LongMemEval-S",
+      "method": "carememory",
+      "budget": "1024",
+      "metric": "empty_packet_on_unanswerable",
+      "n": 30,
+      "hits": 0
+    },
+    {
+      "experiment": "PB-LME-02",
+      "dataset": "LongMemEval-S",
+      "method": "carememory",
+      "budget": "2048",
+      "metric": "all_gold_evidence",
+      "n": 470,
+      "hits": 416
+    },
+    {
+      "experiment": "PB-LME-02",
+      "dataset": "LongMemEval-S",
+      "method": "carememory",
+      "budget": "2048",
+      "metric": "empty_packet_on_unanswerable",
+      "n": 30,
+      "hits": 0
+    },
+    {
+      "experiment": "PB-LME-02",
+      "dataset": "LongMemEval-S",
+      "method": "carememory",
+      "budget": "256",
+      "metric": "all_gold_evidence",
+      "n": 470,
+      "hits": 337
+    },
+    {
+      "experiment": "PB-LME-02",
+      "dataset": "LongMemEval-S",
+      "method": "carememory",
+      "budget": "256",
+      "metric": "empty_packet_on_unanswerable",
+      "n": 30,
+      "hits": 0
+    },
+    {
+      "experiment": "PB-LME-02",
+      "dataset": "LongMemEval-S",
+      "method": "carememory",
+      "budget": "512",
+      "metric": "all_gold_evidence",
+      "n": 470,
+      "hits": 356
+    },
+    {
+      "experiment": "PB-LME-02",
+      "dataset": "LongMemEval-S",
+      "method": "carememory",
+      "budget": "512",
+      "metric": "empty_packet_on_unanswerable",
+      "n": 30,
+      "hits": 0
+    },
+    {
+      "experiment": "PB-MAB-02",
+      "dataset": "MemoryAgentBench",
+      "method": "carememory",
+      "budget": "1024",
+      "metric": "gold_string_in_evidence",
+      "n": 100,
+      "hits": 98
+    },
+    {
+      "experiment": "PB-MAB-02",
+      "dataset": "MemoryAgentBench",
+      "method": "carememory",
+      "budget": "2048",
+      "metric": "gold_string_in_evidence",
+      "n": 100,
+      "hits": 99
+    },
+    {
+      "experiment": "PB-MAB-02",
+      "dataset": "MemoryAgentBench",
+      "method": "carememory",
+      "budget": "256",
+      "metric": "gold_string_in_evidence",
+      "n": 100,
+      "hits": 83
+    },
+    {
+      "experiment": "PB-MAB-02",
+      "dataset": "MemoryAgentBench",
+      "method": "carememory",
+      "budget": "512",
+      "metric": "gold_string_in_evidence",
+      "n": 100,
+      "hits": 93
+    },
+    {
+      "experiment": "PB-MAB-03",
+      "dataset": "MemoryAgentBench",
+      "method": "carememory",
+      "budget": "1024",
+      "metric": "gold_string_in_evidence",
+      "n": 100,
+      "hits": 74
+    },
+    {
+      "experiment": "PB-MAB-03",
+      "dataset": "MemoryAgentBench",
+      "method": "carememory",
+      "budget": "2048",
+      "metric": "gold_string_in_evidence",
+      "n": 100,
+      "hits": 84
+    },
+    {
+      "experiment": "PB-MAB-03",
+      "dataset": "MemoryAgentBench",
+      "method": "carememory",
+      "budget": "256",
+      "metric": "gold_string_in_evidence",
+      "n": 100,
+      "hits": 55
+    },
+    {
+      "experiment": "PB-MAB-03",
+      "dataset": "MemoryAgentBench",
+      "method": "carememory",
+      "budget": "512",
+      "metric": "gold_string_in_evidence",
+      "n": 100,
+      "hits": 64
+    }
+  ],
+  "v2_matched": [
+    {
+      "experiment": "PB-LCM-02",
+      "dataset": "LoCoMo",
+      "method": "carememory",
+      "budget": "1024",
+      "metric": "all_gold_evidence",
+      "n": 1533,
+      "hits": 890
+    },
+    {
+      "experiment": "PB-LCM-02",
+      "dataset": "LoCoMo",
+      "method": "carememory",
+      "budget": "2048",
+      "metric": "all_gold_evidence",
+      "n": 1533,
+      "hits": 1085
+    },
+    {
+      "experiment": "PB-LCM-02",
+      "dataset": "LoCoMo",
+      "method": "carememory",
+      "budget": "256",
+      "metric": "all_gold_evidence",
+      "n": 1533,
+      "hits": 656
+    },
+    {
+      "experiment": "PB-LCM-02",
+      "dataset": "LoCoMo",
+      "method": "carememory",
+      "budget": "512",
+      "metric": "all_gold_evidence",
+      "n": 1533,
+      "hits": 764
+    },
+    {
+      "experiment": "PB-LCM-03",
+      "dataset": "LoCoMo-Cat5",
+      "method": "carememory",
+      "budget": "1024",
+      "metric": "empty_packet_on_unanswerable",
+      "n": 446,
+      "hits": 0
+    },
+    {
+      "experiment": "PB-LCM-03",
+      "dataset": "LoCoMo-Cat5",
+      "method": "carememory",
+      "budget": "2048",
+      "metric": "empty_packet_on_unanswerable",
+      "n": 446,
+      "hits": 0
+    },
+    {
+      "experiment": "PB-LCM-03",
+      "dataset": "LoCoMo-Cat5",
+      "method": "carememory",
+      "budget": "256",
+      "metric": "empty_packet_on_unanswerable",
+      "n": 446,
+      "hits": 0
+    },
+    {
+      "experiment": "PB-LCM-03",
+      "dataset": "LoCoMo-Cat5",
+      "method": "carememory",
+      "budget": "512",
+      "metric": "empty_packet_on_unanswerable",
+      "n": 446,
+      "hits": 0
+    },
+    {
+      "experiment": "PB-LME-02",
+      "dataset": "LongMemEval-S",
+      "method": "carememory",
+      "budget": "1024",
+      "metric": "all_gold_evidence",
+      "n": 470,
+      "hits": 386
+    },
+    {
+      "experiment": "PB-LME-02",
+      "dataset": "LongMemEval-S",
+      "method": "carememory",
+      "budget": "1024",
+      "metric": "empty_packet_on_unanswerable",
+      "n": 30,
+      "hits": 0
+    },
+    {
+      "experiment": "PB-LME-02",
+      "dataset": "LongMemEval-S",
+      "method": "carememory",
+      "budget": "2048",
+      "metric": "all_gold_evidence",
+      "n": 470,
+      "hits": 416
+    },
+    {
+      "experiment": "PB-LME-02",
+      "dataset": "LongMemEval-S",
+      "method": "carememory",
+      "budget": "2048",
+      "metric": "empty_packet_on_unanswerable",
+      "n": 30,
+      "hits": 0
+    },
+    {
+      "experiment": "PB-LME-02",
+      "dataset": "LongMemEval-S",
+      "method": "carememory",
+      "budget": "256",
+      "metric": "all_gold_evidence",
+      "n": 470,
+      "hits": 337
+    },
+    {
+      "experiment": "PB-LME-02",
+      "dataset": "LongMemEval-S",
+      "method": "carememory",
+      "budget": "256",
+      "metric": "empty_packet_on_unanswerable",
+      "n": 30,
+      "hits": 0
+    },
+    {
+      "experiment": "PB-LME-02",
+      "dataset": "LongMemEval-S",
+      "method": "carememory",
+      "budget": "512",
+      "metric": "all_gold_evidence",
+      "n": 470,
+      "hits": 356
+    },
+    {
+      "experiment": "PB-LME-02",
+      "dataset": "LongMemEval-S",
+      "method": "carememory",
+      "budget": "512",
+      "metric": "empty_packet_on_unanswerable",
+      "n": 30,
+      "hits": 0
+    },
+    {
+      "experiment": "PB-MAB-02",
+      "dataset": "MemoryAgentBench",
+      "method": "carememory",
+      "budget": "1024",
+      "metric": "gold_string_in_evidence",
+      "n": 100,
+      "hits": 98
+    },
+    {
+      "experiment": "PB-MAB-02",
+      "dataset": "MemoryAgentBench",
+      "method": "carememory",
+      "budget": "2048",
+      "metric": "gold_string_in_evidence",
+      "n": 100,
+      "hits": 99
+    },
+    {
+      "experiment": "PB-MAB-02",
+      "dataset": "MemoryAgentBench",
+      "method": "carememory",
+      "budget": "256",
+      "metric": "gold_string_in_evidence",
+      "n": 100,
+      "hits": 83
+    },
+    {
+      "experiment": "PB-MAB-02",
+      "dataset": "MemoryAgentBench",
+      "method": "carememory",
+      "budget": "512",
+      "metric": "gold_string_in_evidence",
+      "n": 100,
+      "hits": 93
+    },
+    {
+      "experiment": "PB-MAB-03",
+      "dataset": "MemoryAgentBench",
+      "method": "carememory",
+      "budget": "1024",
+      "metric": "gold_string_in_evidence",
+      "n": 100,
+      "hits": 74
+    },
+    {
+      "experiment": "PB-MAB-03",
+      "dataset": "MemoryAgentBench",
+      "method": "carememory",
+      "budget": "2048",
+      "metric": "gold_string_in_evidence",
+      "n": 100,
+      "hits": 84
+    },
+    {
+      "experiment": "PB-MAB-03",
+      "dataset": "MemoryAgentBench",
+      "method": "carememory",
+      "budget": "256",
+      "metric": "gold_string_in_evidence",
+      "n": 100,
+      "hits": 55
+    },
+    {
+      "experiment": "PB-MAB-03",
+      "dataset": "MemoryAgentBench",
+      "method": "carememory",
+      "budget": "512",
+      "metric": "gold_string_in_evidence",
+      "n": 100,
+      "hits": 64
+    }
+  ],
+  "v3": [
+    {
+      "experiment": "PB-LCM-02",
+      "dataset": "LoCoMo",
+      "method": "B5_hybrid_matched",
+      "budget": "1024",
+      "metric": "all_gold_evidence",
+      "n": 1533,
+      "hits": 890
+    },
+    {
+      "experiment": "PB-LCM-02",
+      "dataset": "LoCoMo",
+      "method": "B5_hybrid_matched",
+      "budget": "2048",
+      "metric": "all_gold_evidence",
+      "n": 1533,
+      "hits": 1085
+    },
+    {
+      "experiment": "PB-LCM-02",
+      "dataset": "LoCoMo",
+      "method": "B5_hybrid_matched",
+      "budget": "256",
+      "metric": "all_gold_evidence",
+      "n": 1533,
+      "hits": 656
+    },
+    {
+      "experiment": "PB-LCM-02",
+      "dataset": "LoCoMo",
+      "method": "B5_hybrid_matched",
+      "budget": "512",
+      "metric": "all_gold_evidence",
+      "n": 1533,
+      "hits": 764
+    },
+    {
+      "experiment": "PB-LCM-02",
+      "dataset": "LoCoMo",
+      "method": "BM25_uncapped_matched",
+      "budget": "1024",
+      "metric": "all_gold_evidence",
+      "n": 1533,
+      "hits": 886
+    },
+    {
+      "experiment": "PB-LCM-02",
+      "dataset": "LoCoMo",
+      "method": "BM25_uncapped_matched",
+      "budget": "2048",
+      "metric": "all_gold_evidence",
+      "n": 1533,
+      "hits": 939
+    },
+    {
+      "experiment": "PB-LCM-02",
+      "dataset": "LoCoMo",
+      "method": "BM25_uncapped_matched",
+      "budget": "256",
+      "metric": "all_gold_evidence",
+      "n": 1533,
+      "hits": 719
+    },
+    {
+      "experiment": "PB-LCM-02",
+      "dataset": "LoCoMo",
+      "method": "BM25_uncapped_matched",
+      "budget": "512",
+      "metric": "all_gold_evidence",
+      "n": 1533,
+      "hits": 815
+    },
+    {
+      "experiment": "PB-LCM-02",
+      "dataset": "LoCoMo",
+      "method": "carememory",
+      "budget": "1024",
+      "metric": "all_gold_evidence",
+      "n": 1533,
+      "hits": 890
+    },
+    {
+      "experiment": "PB-LCM-02",
+      "dataset": "LoCoMo",
+      "method": "carememory",
+      "budget": "2048",
+      "metric": "all_gold_evidence",
+      "n": 1533,
+      "hits": 1085
+    },
+    {
+      "experiment": "PB-LCM-02",
+      "dataset": "LoCoMo",
+      "method": "carememory",
+      "budget": "256",
+      "metric": "all_gold_evidence",
+      "n": 1533,
+      "hits": 656
+    },
+    {
+      "experiment": "PB-LCM-02",
+      "dataset": "LoCoMo",
+      "method": "carememory",
+      "budget": "512",
+      "metric": "all_gold_evidence",
+      "n": 1533,
+      "hits": 764
+    },
+    {
+      "experiment": "PB-LCM-03",
+      "dataset": "LoCoMo-Cat5",
+      "method": "B5_hybrid_matched",
+      "budget": "1024",
+      "metric": "empty_packet_on_unanswerable",
+      "n": 446,
+      "hits": 0
+    },
+    {
+      "experiment": "PB-LCM-03",
+      "dataset": "LoCoMo-Cat5",
+      "method": "B5_hybrid_matched",
+      "budget": "2048",
+      "metric": "empty_packet_on_unanswerable",
+      "n": 446,
+      "hits": 0
+    },
+    {
+      "experiment": "PB-LCM-03",
+      "dataset": "LoCoMo-Cat5",
+      "method": "B5_hybrid_matched",
+      "budget": "256",
+      "metric": "empty_packet_on_unanswerable",
+      "n": 446,
+      "hits": 0
+    },
+    {
+      "experiment": "PB-LCM-03",
+      "dataset": "LoCoMo-Cat5",
+      "method": "B5_hybrid_matched",
+      "budget": "512",
+      "metric": "empty_packet_on_unanswerable",
+      "n": 446,
+      "hits": 0
+    },
+    {
+      "experiment": "PB-LCM-03",
+      "dataset": "LoCoMo-Cat5",
+      "method": "BM25_uncapped_matched",
+      "budget": "1024",
+      "metric": "empty_packet_on_unanswerable",
+      "n": 446,
+      "hits": 0
+    },
+    {
+      "experiment": "PB-LCM-03",
+      "dataset": "LoCoMo-Cat5",
+      "method": "BM25_uncapped_matched",
+      "budget": "2048",
+      "metric": "empty_packet_on_unanswerable",
+      "n": 446,
+      "hits": 0
+    },
+    {
+      "experiment": "PB-LCM-03",
+      "dataset": "LoCoMo-Cat5",
+      "method": "BM25_uncapped_matched",
+      "budget": "256",
+      "metric": "empty_packet_on_unanswerable",
+      "n": 446,
+      "hits": 0
+    },
+    {
+      "experiment": "PB-LCM-03",
+      "dataset": "LoCoMo-Cat5",
+      "method": "BM25_uncapped_matched",
+      "budget": "512",
+      "metric": "empty_packet_on_unanswerable",
+      "n": 446,
+      "hits": 0
+    },
+    {
+      "experiment": "PB-LCM-03",
+      "dataset": "LoCoMo-Cat5",
+      "method": "carememory",
+      "budget": "1024",
+      "metric": "empty_packet_on_unanswerable",
+      "n": 446,
+      "hits": 0
+    },
+    {
+      "experiment": "PB-LCM-03",
+      "dataset": "LoCoMo-Cat5",
+      "method": "carememory",
+      "budget": "2048",
+      "metric": "empty_packet_on_unanswerable",
+      "n": 446,
+      "hits": 0
+    },
+    {
+      "experiment": "PB-LCM-03",
+      "dataset": "LoCoMo-Cat5",
+      "method": "carememory",
+      "budget": "256",
+      "metric": "empty_packet_on_unanswerable",
+      "n": 446,
+      "hits": 0
+    },
+    {
+      "experiment": "PB-LCM-03",
+      "dataset": "LoCoMo-Cat5",
+      "method": "carememory",
+      "budget": "512",
+      "metric": "empty_packet_on_unanswerable",
+      "n": 446,
+      "hits": 0
+    },
+    {
+      "experiment": "PB-LME-02",
+      "dataset": "LongMemEval-S",
+      "method": "B5_hybrid_matched",
+      "budget": "1024",
+      "metric": "all_gold_evidence",
+      "n": 470,
+      "hits": 386
+    },
+    {
+      "experiment": "PB-LME-02",
+      "dataset": "LongMemEval-S",
+      "method": "B5_hybrid_matched",
+      "budget": "1024",
+      "metric": "empty_packet_on_unanswerable",
+      "n": 30,
+      "hits": 0
+    },
+    {
+      "experiment": "PB-LME-02",
+      "dataset": "LongMemEval-S",
+      "method": "B5_hybrid_matched",
+      "budget": "2048",
+      "metric": "all_gold_evidence",
+      "n": 470,
+      "hits": 416
+    },
+    {
+      "experiment": "PB-LME-02",
+      "dataset": "LongMemEval-S",
+      "method": "B5_hybrid_matched",
+      "budget": "2048",
+      "metric": "empty_packet_on_unanswerable",
+      "n": 30,
+      "hits": 0
+    },
+    {
+      "experiment": "PB-LME-02",
+      "dataset": "LongMemEval-S",
+      "method": "B5_hybrid_matched",
+      "budget": "256",
+      "metric": "all_gold_evidence",
+      "n": 470,
+      "hits": 337
+    },
+    {
+      "experiment": "PB-LME-02",
+      "dataset": "LongMemEval-S",
+      "method": "B5_hybrid_matched",
+      "budget": "256",
+      "metric": "empty_packet_on_unanswerable",
+      "n": 30,
+      "hits": 0
+    },
+    {
+      "experiment": "PB-LME-02",
+      "dataset": "LongMemEval-S",
+      "method": "B5_hybrid_matched",
+      "budget": "512",
+      "metric": "all_gold_evidence",
+      "n": 470,
+      "hits": 356
+    },
+    {
+      "experiment": "PB-LME-02",
+      "dataset": "LongMemEval-S",
+      "method": "B5_hybrid_matched",
+      "budget": "512",
+      "metric": "empty_packet_on_unanswerable",
+      "n": 30,
+      "hits": 0
+    },
+    {
+      "experiment": "PB-LME-02",
+      "dataset": "LongMemEval-S",
+      "method": "BM25_uncapped_matched",
+      "budget": "1024",
+      "metric": "all_gold_evidence",
+      "n": 470,
+      "hits": 373
+    },
+    {
+      "experiment": "PB-LME-02",
+      "dataset": "LongMemEval-S",
+      "method": "BM25_uncapped_matched",
+      "budget": "1024",
+      "metric": "empty_packet_on_unanswerable",
+      "n": 30,
+      "hits": 0
+    },
+    {
+      "experiment": "PB-LME-02",
+      "dataset": "LongMemEval-S",
+      "method": "BM25_uncapped_matched",
+      "budget": "2048",
+      "metric": "all_gold_evidence",
+      "n": 470,
+      "hits": 396
+    },
+    {
+      "experiment": "PB-LME-02",
+      "dataset": "LongMemEval-S",
+      "method": "BM25_uncapped_matched",
+      "budget": "2048",
+      "metric": "empty_packet_on_unanswerable",
+      "n": 30,
+      "hits": 0
+    },
+    {
+      "experiment": "PB-LME-02",
+      "dataset": "LongMemEval-S",
+      "method": "BM25_uncapped_matched",
+      "budget": "256",
+      "metric": "all_gold_evidence",
+      "n": 470,
+      "hits": 318
+    },
+    {
+      "experiment": "PB-LME-02",
+      "dataset": "LongMemEval-S",
+      "method": "BM25_uncapped_matched",
+      "budget": "256",
+      "metric": "empty_packet_on_unanswerable",
+      "n": 30,
+      "hits": 0
+    },
+    {
+      "experiment": "PB-LME-02",
+      "dataset": "LongMemEval-S",
+      "method": "BM25_uncapped_matched",
+      "budget": "512",
+      "metric": "all_gold_evidence",
+      "n": 470,
+      "hits": 350
+    },
+    {
+      "experiment": "PB-LME-02",
+      "dataset": "LongMemEval-S",
+      "method": "BM25_uncapped_matched",
+      "budget": "512",
+      "metric": "empty_packet_on_unanswerable",
+      "n": 30,
+      "hits": 0
+    },
+    {
+      "experiment": "PB-LME-02",
+      "dataset": "LongMemEval-S",
+      "method": "carememory",
+      "budget": "1024",
+      "metric": "all_gold_evidence",
+      "n": 470,
+      "hits": 386
+    },
+    {
+      "experiment": "PB-LME-02",
+      "dataset": "LongMemEval-S",
+      "method": "carememory",
+      "budget": "1024",
+      "metric": "empty_packet_on_unanswerable",
+      "n": 30,
+      "hits": 0
+    },
+    {
+      "experiment": "PB-LME-02",
+      "dataset": "LongMemEval-S",
+      "method": "carememory",
+      "budget": "2048",
+      "metric": "all_gold_evidence",
+      "n": 470,
+      "hits": 416
+    },
+    {
+      "experiment": "PB-LME-02",
+      "dataset": "LongMemEval-S",
+      "method": "carememory",
+      "budget": "2048",
+      "metric": "empty_packet_on_unanswerable",
+      "n": 30,
+      "hits": 0
+    },
+    {
+      "experiment": "PB-LME-02",
+      "dataset": "LongMemEval-S",
+      "method": "carememory",
+      "budget": "256",
+      "metric": "all_gold_evidence",
+      "n": 470,
+      "hits": 337
+    },
+    {
+      "experiment": "PB-LME-02",
+      "dataset": "LongMemEval-S",
+      "method": "carememory",
+      "budget": "256",
+      "metric": "empty_packet_on_unanswerable",
+      "n": 30,
+      "hits": 0
+    },
+    {
+      "experiment": "PB-LME-02",
+      "dataset": "LongMemEval-S",
+      "method": "carememory",
+      "budget": "512",
+      "metric": "all_gold_evidence",
+      "n": 470,
+      "hits": 356
+    },
+    {
+      "experiment": "PB-LME-02",
+      "dataset": "LongMemEval-S",
+      "method": "carememory",
+      "budget": "512",
+      "metric": "empty_packet_on_unanswerable",
+      "n": 30,
+      "hits": 0
+    },
+    {
+      "experiment": "PB-MAB-02",
+      "dataset": "MemoryAgentBench",
+      "method": "B5_hybrid_matched",
+      "budget": "1024",
+      "metric": "gold_string_in_evidence",
+      "n": 100,
+      "hits": 98
+    },
+    {
+      "experiment": "PB-MAB-02",
+      "dataset": "MemoryAgentBench",
+      "method": "B5_hybrid_matched",
+      "budget": "2048",
+      "metric": "gold_string_in_evidence",
+      "n": 100,
+      "hits": 99
+    },
+    {
+      "experiment": "PB-MAB-02",
+      "dataset": "MemoryAgentBench",
+      "method": "B5_hybrid_matched",
+      "budget": "256",
+      "metric": "gold_string_in_evidence",
+      "n": 100,
+      "hits": 83
+    },
+    {
+      "experiment": "PB-MAB-02",
+      "dataset": "MemoryAgentBench",
+      "method": "B5_hybrid_matched",
+      "budget": "512",
+      "metric": "gold_string_in_evidence",
+      "n": 100,
+      "hits": 93
+    },
+    {
+      "experiment": "PB-MAB-02",
+      "dataset": "MemoryAgentBench",
+      "method": "BM25_uncapped_matched",
+      "budget": "1024",
+      "metric": "gold_string_in_evidence",
+      "n": 100,
+      "hits": 95
+    },
+    {
+      "experiment": "PB-MAB-02",
+      "dataset": "MemoryAgentBench",
+      "method": "BM25_uncapped_matched",
+      "budget": "2048",
+      "metric": "gold_string_in_evidence",
+      "n": 100,
+      "hits": 97
+    },
+    {
+      "experiment": "PB-MAB-02",
+      "dataset": "MemoryAgentBench",
+      "method": "BM25_uncapped_matched",
+      "budget": "256",
+      "metric": "gold_string_in_evidence",
+      "n": 100,
+      "hits": 77
+    },
+    {
+      "experiment": "PB-MAB-02",
+      "dataset": "MemoryAgentBench",
+      "method": "BM25_uncapped_matched",
+      "budget": "512",
+      "metric": "gold_string_in_evidence",
+      "n": 100,
+      "hits": 88
+    },
+    {
+      "experiment": "PB-MAB-02",
+      "dataset": "MemoryAgentBench",
+      "method": "carememory",
+      "budget": "1024",
+      "metric": "gold_string_in_evidence",
+      "n": 100,
+      "hits": 98
+    },
+    {
+      "experiment": "PB-MAB-02",
+      "dataset": "MemoryAgentBench",
+      "method": "carememory",
+      "budget": "2048",
+      "metric": "gold_string_in_evidence",
+      "n": 100,
+      "hits": 99
+    },
+    {
+      "experiment": "PB-MAB-02",
+      "dataset": "MemoryAgentBench",
+      "method": "carememory",
+      "budget": "256",
+      "metric": "gold_string_in_evidence",
+      "n": 100,
+      "hits": 83
+    },
+    {
+      "experiment": "PB-MAB-02",
+      "dataset": "MemoryAgentBench",
+      "method": "carememory",
+      "budget": "512",
+      "metric": "gold_string_in_evidence",
+      "n": 100,
+      "hits": 93
+    },
+    {
+      "experiment": "PB-MAB-03",
+      "dataset": "MemoryAgentBench",
+      "method": "B5_hybrid_matched",
+      "budget": "1024",
+      "metric": "gold_string_in_evidence",
+      "n": 100,
+      "hits": 74
+    },
+    {
+      "experiment": "PB-MAB-03",
+      "dataset": "MemoryAgentBench",
+      "method": "B5_hybrid_matched",
+      "budget": "2048",
+      "metric": "gold_string_in_evidence",
+      "n": 100,
+      "hits": 84
+    },
+    {
+      "experiment": "PB-MAB-03",
+      "dataset": "MemoryAgentBench",
+      "method": "B5_hybrid_matched",
+      "budget": "256",
+      "metric": "gold_string_in_evidence",
+      "n": 100,
+      "hits": 55
+    },
+    {
+      "experiment": "PB-MAB-03",
+      "dataset": "MemoryAgentBench",
+      "method": "B5_hybrid_matched",
+      "budget": "512",
+      "metric": "gold_string_in_evidence",
+      "n": 100,
+      "hits": 64
+    },
+    {
+      "experiment": "PB-MAB-03",
+      "dataset": "MemoryAgentBench",
+      "method": "BM25_uncapped_matched",
+      "budget": "1024",
+      "metric": "gold_string_in_evidence",
+      "n": 100,
+      "hits": 66
+    },
+    {
+      "experiment": "PB-MAB-03",
+      "dataset": "MemoryAgentBench",
+      "method": "BM25_uncapped_matched",
+      "budget": "2048",
+      "metric": "gold_string_in_evidence",
+      "n": 100,
+      "hits": 78
+    },
+    {
+      "experiment": "PB-MAB-03",
+      "dataset": "MemoryAgentBench",
+      "method": "BM25_uncapped_matched",
+      "budget": "256",
+      "metric": "gold_string_in_evidence",
+      "n": 100,
+      "hits": 57
+    },
+    {
+      "experiment": "PB-MAB-03",
+      "dataset": "MemoryAgentBench",
+      "method": "BM25_uncapped_matched",
+      "budget": "512",
+      "metric": "gold_string_in_evidence",
+      "n": 100,
+      "hits": 59
+    },
+    {
+      "experiment": "PB-MAB-03",
+      "dataset": "MemoryAgentBench",
+      "method": "carememory",
+      "budget": "1024",
+      "metric": "gold_string_in_evidence",
+      "n": 100,
+      "hits": 74
+    },
+    {
+      "experiment": "PB-MAB-03",
+      "dataset": "MemoryAgentBench",
+      "method": "carememory",
+      "budget": "2048",
+      "metric": "gold_string_in_evidence",
+      "n": 100,
+      "hits": 84
+    },
+    {
+      "experiment": "PB-MAB-03",
+      "dataset": "MemoryAgentBench",
+      "method": "carememory",
+      "budget": "256",
+      "metric": "gold_string_in_evidence",
+      "n": 100,
+      "hits": 55
+    },
+    {
+      "experiment": "PB-MAB-03",
+      "dataset": "MemoryAgentBench",
+      "method": "carememory",
+      "budget": "512",
+      "metric": "gold_string_in_evidence",
+      "n": 100,
+      "hits": 64
+    }
+  ]
+}

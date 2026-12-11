@@ -1,0 +1,794 @@
+{
+  "embed_backend": "hashed",
+  "ranking": {
+    "trials": [
+      {
+        "case": "transport",
+        "budget": 64,
+        "policy": "linear",
+        "expected": [
+          "feb",
+          "jan"
+        ],
+        "returned": [
+          "feb",
+          "jan",
+          "mar"
+        ],
+        "complete": true,
+        "hits": 2
+      },
+      {
+        "case": "transport",
+        "budget": 64,
+        "policy": "none",
+        "expected": [
+          "feb",
+          "jan"
+        ],
+        "returned": [
+          "feb",
+          "jan",
+          "mar"
+        ],
+        "complete": true,
+        "hits": 2
+      },
+      {
+        "case": "transport",
+        "budget": 64,
+        "policy": "duplicates",
+        "expected": [
+          "feb",
+          "jan"
+        ],
+        "returned": [
+          "feb",
+          "jan",
+          "mar"
+        ],
+        "complete": true,
+        "hits": 2
+      },
+      {
+        "case": "transport",
+        "budget": 64,
+        "policy": "duplicates_with_coverage",
+        "expected": [
+          "feb",
+          "jan"
+        ],
+        "returned": [
+          "feb",
+          "jan",
+          "mar"
+        ],
+        "complete": true,
+        "hits": 2
+      },
+      {
+        "case": "transport",
+        "budget": 96,
+        "policy": "linear",
+        "expected": [
+          "feb",
+          "jan"
+        ],
+        "returned": [
+          "feb",
+          "jan",
+          "mar"
+        ],
+        "complete": true,
+        "hits": 2
+      },
+      {
+        "case": "transport",
+        "budget": 96,
+        "policy": "none",
+        "expected": [
+          "feb",
+          "jan"
+        ],
+        "returned": [
+          "feb",
+          "jan",
+          "mar"
+        ],
+        "complete": true,
+        "hits": 2
+      },
+      {
+        "case": "transport",
+        "budget": 96,
+        "policy": "duplicates",
+        "expected": [
+          "feb",
+          "jan"
+        ],
+        "returned": [
+          "feb",
+          "jan",
+          "mar"
+        ],
+        "complete": true,
+        "hits": 2
+      },
+      {
+        "case": "transport",
+        "budget": 96,
+        "policy": "duplicates_with_coverage",
+        "expected": [
+          "feb",
+          "jan"
+        ],
+        "returned": [
+          "feb",
+          "jan",
+          "mar"
+        ],
+        "complete": true,
+        "hits": 2
+      },
+      {
+        "case": "transport",
+        "budget": 128,
+        "policy": "linear",
+        "expected": [
+          "feb",
+          "jan"
+        ],
+        "returned": [
+          "feb",
+          "jan",
+          "mar"
+        ],
+        "complete": true,
+        "hits": 2
+      },
+      {
+        "case": "transport",
+        "budget": 128,
+        "policy": "none",
+        "expected": [
+          "feb",
+          "jan"
+        ],
+        "returned": [
+          "feb",
+          "jan",
+          "mar"
+        ],
+        "complete": true,
+        "hits": 2
+      },
+      {
+        "case": "transport",
+        "budget": 128,
+        "policy": "duplicates",
+        "expected": [
+          "feb",
+          "jan"
+        ],
+        "returned": [
+          "feb",
+          "jan",
+          "mar"
+        ],
+        "complete": true,
+        "hits": 2
+      },
+      {
+        "case": "transport",
+        "budget": 128,
+        "policy": "duplicates_with_coverage",
+        "expected": [
+          "feb",
+          "jan"
+        ],
+        "returned": [
+          "feb",
+          "jan",
+          "mar"
+        ],
+        "complete": true,
+        "hits": 2
+      },
+      {
+        "case": "handover",
+        "budget": 64,
+        "policy": "linear",
+        "expected": [
+          "a",
+          "b"
+        ],
+        "returned": [
+          "a",
+          "b",
+          "c"
+        ],
+        "complete": true,
+        "hits": 2
+      },
+      {
+        "case": "handover",
+        "budget": 64,
+        "policy": "none",
+        "expected": [
+          "a",
+          "b"
+        ],
+        "returned": [
+          "a",
+          "b",
+          "c"
+        ],
+        "complete": true,
+        "hits": 2
+      },
+      {
+        "case": "handover",
+        "budget": 64,
+        "policy": "duplicates",
+        "expected": [
+          "a",
+          "b"
+        ],
+        "returned": [
+          "a",
+          "b",
+          "c"
+        ],
+        "complete": true,
+        "hits": 2
+      },
+      {
+        "case": "handover",
+        "budget": 64,
+        "policy": "duplicates_with_coverage",
+        "expected": [
+          "a",
+          "b"
+        ],
+        "returned": [
+          "a",
+          "b",
+          "c"
+        ],
+        "complete": true,
+        "hits": 2
+      },
+      {
+        "case": "handover",
+        "budget": 96,
+        "policy": "linear",
+        "expected": [
+          "a",
+          "b"
+        ],
+        "returned": [
+          "a",
+          "b",
+          "c"
+        ],
+        "complete": true,
+        "hits": 2
+      },
+      {
+        "case": "handover",
+        "budget": 96,
+        "policy": "none",
+        "expected": [
+          "a",
+          "b"
+        ],
+        "returned": [
+          "a",
+          "b",
+          "c"
+        ],
+        "complete": true,
+        "hits": 2
+      },
+      {
+        "case": "handover",
+        "budget": 96,
+        "policy": "duplicates",
+        "expected": [
+          "a",
+          "b"
+        ],
+        "returned": [
+          "a",
+          "b",
+          "c"
+        ],
+        "complete": true,
+        "hits": 2
+      },
+      {
+        "case": "handover",
+        "budget": 96,
+        "policy": "duplicates_with_coverage",
+        "expected": [
+          "a",
+          "b"
+        ],
+        "returned": [
+          "a",
+          "b",
+          "c"
+        ],
+        "complete": true,
+        "hits": 2
+      },
+      {
+        "case": "handover",
+        "budget": 128,
+        "policy": "linear",
+        "expected": [
+          "a",
+          "b"
+        ],
+        "returned": [
+          "a",
+          "b",
+          "c"
+        ],
+        "complete": true,
+        "hits": 2
+      },
+      {
+        "case": "handover",
+        "budget": 128,
+        "policy": "none",
+        "expected": [
+          "a",
+          "b"
+        ],
+        "returned": [
+          "a",
+          "b",
+          "c"
+        ],
+        "complete": true,
+        "hits": 2
+      },
+      {
+        "case": "handover",
+        "budget": 128,
+        "policy": "duplicates",
+        "expected": [
+          "a",
+          "b"
+        ],
+        "returned": [
+          "a",
+          "b",
+          "c"
+        ],
+        "complete": true,
+        "hits": 2
+      },
+      {
+        "case": "handover",
+        "budget": 128,
+        "policy": "duplicates_with_coverage",
+        "expected": [
+          "a",
+          "b"
+        ],
+        "returned": [
+          "a",
+          "b",
+          "c"
+        ],
+        "complete": true,
+        "hits": 2
+      },
+      {
+        "case": "equipment",
+        "budget": 64,
+        "policy": "linear",
+        "expected": [
+          "a",
+          "b"
+        ],
+        "returned": [
+          "a",
+          "b",
+          "c"
+        ],
+        "complete": true,
+        "hits": 2
+      },
+      {
+        "case": "equipment",
+        "budget": 64,
+        "policy": "none",
+        "expected": [
+          "a",
+          "b"
+        ],
+        "returned": [
+          "a",
+          "b",
+          "c"
+        ],
+        "complete": true,
+        "hits": 2
+      },
+      {
+        "case": "equipment",
+        "budget": 64,
+        "policy": "duplicates",
+        "expected": [
+          "a",
+          "b"
+        ],
+        "returned": [
+          "a",
+          "b",
+          "c"
+        ],
+        "complete": true,
+        "hits": 2
+      },
+      {
+        "case": "equipment",
+        "budget": 64,
+        "policy": "duplicates_with_coverage",
+        "expected": [
+          "a",
+          "b"
+        ],
+        "returned": [
+          "a",
+          "b",
+          "c"
+        ],
+        "complete": true,
+        "hits": 2
+      },
+      {
+        "case": "equipment",
+        "budget": 96,
+        "policy": "linear",
+        "expected": [
+          "a",
+          "b"
+        ],
+        "returned": [
+          "a",
+          "b",
+          "c"
+        ],
+        "complete": true,
+        "hits": 2
+      },
+      {
+        "case": "equipment",
+        "budget": 96,
+        "policy": "none",
+        "expected": [
+          "a",
+          "b"
+        ],
+        "returned": [
+          "a",
+          "b",
+          "c"
+        ],
+        "complete": true,
+        "hits": 2
+      },
+      {
+        "case": "equipment",
+        "budget": 96,
+        "policy": "duplicates",
+        "expected": [
+          "a",
+          "b"
+        ],
+        "returned": [
+          "a",
+          "b",
+          "c"
+        ],
+        "complete": true,
+        "hits": 2
+      },
+      {
+        "case": "equipment",
+        "budget": 96,
+        "policy": "duplicates_with_coverage",
+        "expected": [
+          "a",
+          "b"
+        ],
+        "returned": [
+          "a",
+          "b",
+          "c"
+        ],
+        "complete": true,
+        "hits": 2
+      },
+      {
+        "case": "equipment",
+        "budget": 128,
+        "policy": "linear",
+        "expected": [
+          "a",
+          "b"
+        ],
+        "returned": [
+          "a",
+          "b",
+          "c"
+        ],
+        "complete": true,
+        "hits": 2
+      },
+      {
+        "case": "equipment",
+        "budget": 128,
+        "policy": "none",
+        "expected": [
+          "a",
+          "b"
+        ],
+        "returned": [
+          "a",
+          "b",
+          "c"
+        ],
+        "complete": true,
+        "hits": 2
+      },
+      {
+        "case": "equipment",
+        "budget": 128,
+        "policy": "duplicates",
+        "expected": [
+          "a",
+          "b"
+        ],
+        "returned": [
+          "a",
+          "b",
+          "c"
+        ],
+        "complete": true,
+        "hits": 2
+      },
+      {
+        "case": "equipment",
+        "budget": 128,
+        "policy": "duplicates_with_coverage",
+        "expected": [
+          "a",
+          "b"
+        ],
+        "returned": [
+          "a",
+          "b",
+          "c"
+        ],
+        "complete": true,
+        "hits": 2
+      },
+      {
+        "case": "contact",
+        "budget": 64,
+        "policy": "linear",
+        "expected": [
+          "a",
+          "b"
+        ],
+        "returned": [
+          "a",
+          "b",
+          "c"
+        ],
+        "complete": true,
+        "hits": 2
+      },
+      {
+        "case": "contact",
+        "budget": 64,
+        "policy": "none",
+        "expected": [
+          "a",
+          "b"
+        ],
+        "returned": [
+          "a",
+          "b",
+          "c"
+        ],
+        "complete": true,
+        "hits": 2
+      },
+      {
+        "case": "contact",
+        "budget": 64,
+        "policy": "duplicates",
+        "expected": [
+          "a",
+          "b"
+        ],
+        "returned": [
+          "a",
+          "b",
+          "c"
+        ],
+        "complete": true,
+        "hits": 2
+      },
+      {
+        "case": "contact",
+        "budget": 64,
+        "policy": "duplicates_with_coverage",
+        "expected": [
+          "a",
+          "b"
+        ],
+        "returned": [
+          "a",
+          "b",
+          "c"
+        ],
+        "complete": true,
+        "hits": 2
+      },
+      {
+        "case": "contact",
+        "budget": 96,
+        "policy": "linear",
+        "expected": [
+          "a",
+          "b"
+        ],
+        "returned": [
+          "a",
+          "b",
+          "c"
+        ],
+        "complete": true,
+        "hits": 2
+      },
+      {
+        "case": "contact",
+        "budget": 96,
+        "policy": "none",
+        "expected": [
+          "a",
+          "b"
+        ],
+        "returned": [
+          "a",
+          "b",
+          "c"
+        ],
+        "complete": true,
+        "hits": 2
+      },
+      {
+        "case": "contact",
+        "budget": 96,
+        "policy": "duplicates",
+        "expected": [
+          "a",
+          "b"
+        ],
+        "returned": [
+          "a",
+          "b",
+          "c"
+        ],
+        "complete": true,
+        "hits": 2
+      },
+      {
+        "case": "contact",
+        "budget": 96,
+        "policy": "duplicates_with_coverage",
+        "expected": [
+          "a",
+          "b"
+        ],
+        "returned": [
+          "a",
+          "b",
+          "c"
+        ],
+        "complete": true,
+        "hits": 2
+      },
+      {
+        "case": "contact",
+        "budget": 128,
+        "policy": "linear",
+        "expected": [
+          "a",
+          "b"
+        ],
+        "returned": [
+          "a",
+          "b",
+          "c"
+        ],
+        "complete": true,
+        "hits": 2
+      },
+      {
+        "case": "contact",
+        "budget": 128,
+        "policy": "none",
+        "expected": [
+          "a",
+          "b"
+        ],
+        "returned": [
+          "a",
+          "b",
+          "c"
+        ],
+        "complete": true,
+        "hits": 2
+      },
+      {
+        "case": "contact",
+        "budget": 128,
+        "policy": "duplicates",
+        "expected": [
+          "a",
+          "b"
+        ],
+        "returned": [
+          "a",
+          "b",
+          "c"
+        ],
+        "complete": true,
+        "hits": 2
+      },
+      {
+        "case": "contact",
+        "budget": 128,
+        "policy": "duplicates_with_coverage",
+        "expected": [
+          "a",
+          "b"
+        ],
+        "returned": [
+          "a",
+          "b",
+          "c"
+        ],
+        "complete": true,
+        "hits": 2
+      }
+    ],
+    "scores": {
+      "linear": [
+        12,
+        24
+      ],
+      "none": [
+        12,
+        24
+      ],
+      "duplicates": [
+        12,
+        24
+      ],
+      "duplicates_with_coverage": [
+        12,
+        24
+      ]
+    },
+    "winner": "linear"
+  }
+}

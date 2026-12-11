@@ -1,0 +1,16 @@
+retention:
+  ttl_days:
+    device_reading: 30
+    claim: 180
+    observation: 365
+    note: 365
+  rollup:
+    enabled: true
+    source_kind: device_reading
+    summary_kind: observation
+    summary_slot_prefix: summary:daily
+  closed_episode:
+    shrink_notes_after_days: 90
+    preserve_hard_skeleton: true
+  protected_kinds: [order, medication, diagnosis, contraindication, authorization]
+  vacuum_on_shred: true

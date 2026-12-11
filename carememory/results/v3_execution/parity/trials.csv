@@ -1,0 +1,513 @@
+seed,template,noise,question,budget,method,tokens,ids,latency_ms,correct,detached,abstained,obsolete,leaks
+100,transport,12,before,256,eRST,98,initial review routine-11,6.67,1,0,0,0,0
+100,transport,12,before,256,eRST_no_closure,62,initial review routine-11,1.201,1,0,0,0,0
+100,transport,12,before,512,eRST,98,initial review routine-11,2.138,1,0,0,0,0
+100,transport,12,before,512,eRST_no_closure,62,initial review routine-11,0.996,1,0,0,0,0
+100,transport,12,before,1024,eRST,98,initial review routine-11,1.451,1,0,0,0,0
+100,transport,12,before,1024,eRST_no_closure,62,initial review routine-11,0.932,1,0,0,0,0
+100,transport,12,before,2048,eRST,98,initial review routine-11,1.497,1,0,0,0,0
+100,transport,12,before,2048,eRST_no_closure,62,initial review routine-11,1.3,1,0,0,0,0
+100,transport,12,late,256,eRST,98,initial review routine-11,2.197,1,0,0,0,0
+100,transport,12,late,256,eRST_no_closure,62,initial review routine-11,1.488,1,0,0,0,0
+100,transport,12,late,512,eRST,98,initial review routine-11,2.154,1,0,0,0,0
+100,transport,12,late,512,eRST_no_closure,62,initial review routine-11,1.432,1,0,0,0,0
+100,transport,12,late,1024,eRST,98,initial review routine-11,1.795,1,0,0,0,0
+100,transport,12,late,1024,eRST_no_closure,62,initial review routine-11,1.079,1,0,0,0,0
+100,transport,12,late,2048,eRST,98,initial review routine-11,1.401,1,0,0,0,0
+100,transport,12,late,2048,eRST_no_closure,62,initial review routine-11,0.97,1,0,0,0,0
+100,transport,12,corrected,256,eRST,132,amended review routine-11,1.451,1,0,0,0,0
+100,transport,12,corrected,256,eRST_no_closure,108,amended review routine-11,0.974,1,0,0,0,0
+100,transport,12,corrected,512,eRST,132,amended review routine-11,1.351,1,0,0,0,0
+100,transport,12,corrected,512,eRST_no_closure,108,amended review routine-11,1.065,1,0,0,0,0
+100,transport,12,corrected,1024,eRST,132,amended review routine-11,1.412,1,0,0,0,0
+100,transport,12,corrected,1024,eRST_no_closure,108,amended review routine-11,0.917,1,0,0,0,0
+100,transport,12,corrected,2048,eRST,132,amended review routine-11,1.349,1,0,0,0,0
+100,transport,12,corrected,2048,eRST_no_closure,108,amended review routine-11,0.893,1,0,0,0,0
+100,transport,12,current,256,eRST,238,amended quotation review review-observed routine-11 routine-2,3.09,1,0,0,0,0
+100,transport,12,current,256,eRST_no_closure,234,amended quotation review review-observed routine-11 routine-2 routine-6,2.194,1,0,0,0,0
+100,transport,12,current,512,eRST,396,amended quotation review review-observed routine-0 routine-10 routine-11 routine-2 routine-3 routine-4 routine-6 routine-8 routine-9,3.356,1,0,0,0,0
+100,transport,12,current,512,eRST_no_closure,372,amended quotation review review-observed routine-0 routine-10 routine-11 routine-2 routine-3 routine-4 routine-6 routine-8 routine-9,2.348,1,0,0,0,0
+100,transport,12,current,1024,eRST,396,amended quotation review review-observed routine-0 routine-10 routine-11 routine-2 routine-3 routine-4 routine-6 routine-8 routine-9,4.455,1,0,0,0,0
+100,transport,12,current,1024,eRST_no_closure,372,amended quotation review review-observed routine-0 routine-10 routine-11 routine-2 routine-3 routine-4 routine-6 routine-8 routine-9,2.617,1,0,0,0,0
+100,transport,12,current,2048,eRST,396,amended quotation review review-observed routine-0 routine-10 routine-11 routine-2 routine-3 routine-4 routine-6 routine-8 routine-9,4.082,1,0,0,0,0
+100,transport,12,current,2048,eRST_no_closure,372,amended quotation review review-observed routine-0 routine-10 routine-11 routine-2 routine-3 routine-4 routine-6 routine-8 routine-9,2.546,1,0,0,0,0
+100,transport,48,before,256,eRST,227,initial review routine-11 routine-12 routine-19 routine-23 routine-25 routine-37 routine-45,5.91,1,0,0,0,0
+100,transport,48,before,256,eRST_no_closure,191,initial review routine-11 routine-12 routine-19 routine-23 routine-25 routine-37 routine-45,3.253,1,0,0,0,0
+100,transport,48,before,512,eRST,227,initial review routine-11 routine-12 routine-19 routine-23 routine-25 routine-37 routine-45,4.12,1,0,0,0,0
+100,transport,48,before,512,eRST_no_closure,191,initial review routine-11 routine-12 routine-19 routine-23 routine-25 routine-37 routine-45,1.833,1,0,0,0,0
+100,transport,48,before,1024,eRST,227,initial review routine-11 routine-12 routine-19 routine-23 routine-25 routine-37 routine-45,3.201,1,0,0,0,0
+100,transport,48,before,1024,eRST_no_closure,191,initial review routine-11 routine-12 routine-19 routine-23 routine-25 routine-37 routine-45,1.869,1,0,0,0,0
+100,transport,48,before,2048,eRST,227,initial review routine-11 routine-12 routine-19 routine-23 routine-25 routine-37 routine-45,2.94,1,0,0,0,0
+100,transport,48,before,2048,eRST_no_closure,191,initial review routine-11 routine-12 routine-19 routine-23 routine-25 routine-37 routine-45,1.983,1,0,0,0,0
+100,transport,48,late,256,eRST,227,initial review routine-11 routine-12 routine-19 routine-23 routine-25 routine-37 routine-45,3.791,1,0,0,0,0
+100,transport,48,late,256,eRST_no_closure,191,initial review routine-11 routine-12 routine-19 routine-23 routine-25 routine-37 routine-45,3.651,1,0,0,0,0
+100,transport,48,late,512,eRST,227,initial review routine-11 routine-12 routine-19 routine-23 routine-25 routine-37 routine-45,3.158,1,0,0,0,0
+100,transport,48,late,512,eRST_no_closure,191,initial review routine-11 routine-12 routine-19 routine-23 routine-25 routine-37 routine-45,3.454,1,0,0,0,0
+100,transport,48,late,1024,eRST,227,initial review routine-11 routine-12 routine-19 routine-23 routine-25 routine-37 routine-45,3.373,1,0,0,0,0
+100,transport,48,late,1024,eRST_no_closure,191,initial review routine-11 routine-12 routine-19 routine-23 routine-25 routine-37 routine-45,1.996,1,0,0,0,0
+100,transport,48,late,2048,eRST,227,initial review routine-11 routine-12 routine-19 routine-23 routine-25 routine-37 routine-45,2.632,1,0,0,0,0
+100,transport,48,late,2048,eRST_no_closure,191,initial review routine-11 routine-12 routine-19 routine-23 routine-25 routine-37 routine-45,1.735,1,0,0,0,0
+100,transport,48,corrected,256,eRST,241,amended review routine-11 routine-12 routine-19 routine-23 routine-37 routine-45,2.589,1,0,0,0,0
+100,transport,48,corrected,256,eRST_no_closure,237,amended review routine-11 routine-12 routine-19 routine-23 routine-25 routine-37 routine-45,2.226,1,0,0,0,0
+100,transport,48,corrected,512,eRST,261,amended review routine-11 routine-12 routine-19 routine-23 routine-25 routine-37 routine-45,4.879,1,0,0,0,0
+100,transport,48,corrected,512,eRST_no_closure,237,amended review routine-11 routine-12 routine-19 routine-23 routine-25 routine-37 routine-45,3.699,1,0,0,0,0
+100,transport,48,corrected,1024,eRST,261,amended review routine-11 routine-12 routine-19 routine-23 routine-25 routine-37 routine-45,5.519,1,0,0,0,0
+100,transport,48,corrected,1024,eRST_no_closure,237,amended review routine-11 routine-12 routine-19 routine-23 routine-25 routine-37 routine-45,4.283,1,0,0,0,0
+100,transport,48,corrected,2048,eRST,261,amended review routine-11 routine-12 routine-19 routine-23 routine-25 routine-37 routine-45,5.371,1,0,0,0,0
+100,transport,48,corrected,2048,eRST_no_closure,237,amended review routine-11 routine-12 routine-19 routine-23 routine-25 routine-37 routine-45,4.218,1,0,0,0,0
+100,transport,48,current,256,eRST,238,amended quotation review review-observed routine-0 routine-37,9.909,1,0,0,0,0
+100,transport,48,current,256,eRST_no_closure,254,amended quotation review review-observed routine-0 routine-12 routine-25 routine-37,7.997,1,0,0,0,0
+100,transport,48,current,512,eRST,496,amended quotation review review-observed routine-0 routine-12 routine-14 routine-15 routine-17 routine-2 routine-21 routine-25 routine-3 routine-35 routine-36 routine-37 routine-42 routine-6,15.594,1,0,0,0,0
+100,transport,48,current,512,eRST_no_closure,495,amended quotation review review-observed routine-0 routine-12 routine-14 routine-15 routine-17 routine-2 routine-21 routine-25 routine-3 routine-35 routine-36 routine-37 routine-42 routine-6 routine-9,11.014,1,0,0,0,0
+100,transport,48,current,1024,eRST,872,amended quotation review review-observed routine-0 routine-10 routine-11 routine-12 routine-14 routine-15 routine-16 routine-17 routine-19 routine-2 routine-21 routine-22 routine-23 routine-25 routine-26 routine-28 routine-29 routine-3 routine-32 routine-35 routine-36 routine-37 routine-38 routine-39 routine-4 routine-42 routine-44 routine-45 routine-6 routine-8 routine-9,18.241,1,0,0,0,0
+100,transport,48,current,1024,eRST_no_closure,848,amended quotation review review-observed routine-0 routine-10 routine-11 routine-12 routine-14 routine-15 routine-16 routine-17 routine-19 routine-2 routine-21 routine-22 routine-23 routine-25 routine-26 routine-28 routine-29 routine-3 routine-32 routine-35 routine-36 routine-37 routine-38 routine-39 routine-4 routine-42 routine-44 routine-45 routine-6 routine-8 routine-9,15.088,1,0,0,0,0
+100,transport,48,current,2048,eRST,872,amended quotation review review-observed routine-0 routine-10 routine-11 routine-12 routine-14 routine-15 routine-16 routine-17 routine-19 routine-2 routine-21 routine-22 routine-23 routine-25 routine-26 routine-28 routine-29 routine-3 routine-32 routine-35 routine-36 routine-37 routine-38 routine-39 routine-4 routine-42 routine-44 routine-45 routine-6 routine-8 routine-9,12.086,1,0,0,0,0
+100,transport,48,current,2048,eRST_no_closure,848,amended quotation review review-observed routine-0 routine-10 routine-11 routine-12 routine-14 routine-15 routine-16 routine-17 routine-19 routine-2 routine-21 routine-22 routine-23 routine-25 routine-26 routine-28 routine-29 routine-3 routine-32 routine-35 routine-36 routine-37 routine-38 routine-39 routine-4 routine-42 routine-44 routine-45 routine-6 routine-8 routine-9,10.166,1,0,0,0,0
+101,handover,12,before,256,eRST,118,initial review routine-5 routine-8,7.229,1,0,0,0,0
+101,handover,12,before,256,eRST_no_closure,82,initial review routine-5 routine-8,1.671,1,0,0,0,0
+101,handover,12,before,512,eRST,118,initial review routine-5 routine-8,2.431,1,0,0,0,0
+101,handover,12,before,512,eRST_no_closure,82,initial review routine-5 routine-8,1.613,1,0,0,0,0
+101,handover,12,before,1024,eRST,118,initial review routine-5 routine-8,2.479,1,0,0,0,0
+101,handover,12,before,1024,eRST_no_closure,82,initial review routine-5 routine-8,1.539,1,0,0,0,0
+101,handover,12,before,2048,eRST,118,initial review routine-5 routine-8,2.352,1,0,0,0,0
+101,handover,12,before,2048,eRST_no_closure,82,initial review routine-5 routine-8,1.55,1,0,0,0,0
+101,handover,12,late,256,eRST,141,initial review routine-5 routine-7 routine-8,2.551,1,0,0,0,0
+101,handover,12,late,256,eRST_no_closure,105,initial review routine-5 routine-7 routine-8,1.711,1,0,0,0,0
+101,handover,12,late,512,eRST,141,initial review routine-5 routine-7 routine-8,2.606,1,0,0,0,0
+101,handover,12,late,512,eRST_no_closure,105,initial review routine-5 routine-7 routine-8,1.707,1,0,0,0,0
+101,handover,12,late,1024,eRST,141,initial review routine-5 routine-7 routine-8,2.58,1,0,0,0,0
+101,handover,12,late,1024,eRST_no_closure,105,initial review routine-5 routine-7 routine-8,1.802,1,0,0,0,0
+101,handover,12,late,2048,eRST,141,initial review routine-5 routine-7 routine-8,2.565,1,0,0,0,0
+101,handover,12,late,2048,eRST_no_closure,105,initial review routine-5 routine-7 routine-8,1.796,1,0,0,0,0
+101,handover,12,corrected,256,eRST,175,amended review routine-5 routine-7 routine-8,2.972,1,0,0,0,0
+101,handover,12,corrected,256,eRST_no_closure,151,amended review routine-5 routine-7 routine-8,2.345,1,0,0,0,0
+101,handover,12,corrected,512,eRST,175,amended review routine-5 routine-7 routine-8,1.963,1,0,0,0,0
+101,handover,12,corrected,512,eRST_no_closure,151,amended review routine-5 routine-7 routine-8,1.933,1,0,0,0,0
+101,handover,12,corrected,1024,eRST,175,amended review routine-5 routine-7 routine-8,1.916,1,0,0,0,0
+101,handover,12,corrected,1024,eRST_no_closure,151,amended review routine-5 routine-7 routine-8,1.288,1,0,0,0,0
+101,handover,12,corrected,2048,eRST,175,amended review routine-5 routine-7 routine-8,1.806,1,0,0,0,0
+101,handover,12,corrected,2048,eRST_no_closure,151,amended review routine-5 routine-7 routine-8,1.111,1,0,0,0,0
+101,handover,12,current,256,eRST,238,amended quotation review review-observed routine-5 routine-8,3.416,1,0,0,0,0
+101,handover,12,current,256,eRST_no_closure,237,amended quotation review review-observed routine-5 routine-7 routine-8,2.346,1,0,0,0,0
+101,handover,12,current,512,eRST,413,amended quotation review review-observed routine-0 routine-10 routine-11 routine-2 routine-3 routine-4 routine-5 routine-6 routine-7 routine-8,3.527,1,0,0,0,0
+101,handover,12,current,512,eRST_no_closure,389,amended quotation review review-observed routine-0 routine-10 routine-11 routine-2 routine-3 routine-4 routine-5 routine-6 routine-7 routine-8,2.431,1,0,0,0,0
+101,handover,12,current,1024,eRST,413,amended quotation review review-observed routine-0 routine-10 routine-11 routine-2 routine-3 routine-4 routine-5 routine-6 routine-7 routine-8,3.528,1,0,0,0,0
+101,handover,12,current,1024,eRST_no_closure,389,amended quotation review review-observed routine-0 routine-10 routine-11 routine-2 routine-3 routine-4 routine-5 routine-6 routine-7 routine-8,4.66,1,0,0,0,0
+101,handover,12,current,2048,eRST,413,amended quotation review review-observed routine-0 routine-10 routine-11 routine-2 routine-3 routine-4 routine-5 routine-6 routine-7 routine-8,6.321,1,0,0,0,0
+101,handover,12,current,2048,eRST_no_closure,389,amended quotation review review-observed routine-0 routine-10 routine-11 routine-2 routine-3 routine-4 routine-5 routine-6 routine-7 routine-8,2.49,1,0,0,0,0
+101,handover,48,before,256,eRST,250,initial review routine-14 routine-25 routine-27 routine-28 routine-31 routine-41 routine-42 routine-8,4.522,1,0,0,0,0
+101,handover,48,before,256,eRST_no_closure,254,initial review routine-14 routine-25 routine-27 routine-28 routine-31 routine-34 routine-41 routine-42 routine-5 routine-8,2.48,1,0,0,0,0
+101,handover,48,before,512,eRST,310,initial review routine-14 routine-25 routine-27 routine-28 routine-31 routine-34 routine-37 routine-41 routine-42 routine-5 routine-8,3.503,1,0,0,0,0
+101,handover,48,before,512,eRST_no_closure,274,initial review routine-14 routine-25 routine-27 routine-28 routine-31 routine-34 routine-37 routine-41 routine-42 routine-5 routine-8,2.329,1,0,0,0,0
+101,handover,48,before,1024,eRST,310,initial review routine-14 routine-25 routine-27 routine-28 routine-31 routine-34 routine-37 routine-41 routine-42 routine-5 routine-8,3.53,1,0,0,0,0
+101,handover,48,before,1024,eRST_no_closure,274,initial review routine-14 routine-25 routine-27 routine-28 routine-31 routine-34 routine-37 routine-41 routine-42 routine-5 routine-8,2.385,1,0,0,0,0
+101,handover,48,before,2048,eRST,310,initial review routine-14 routine-25 routine-27 routine-28 routine-31 routine-34 routine-37 routine-41 routine-42 routine-5 routine-8,3.428,1,0,0,0,0
+101,handover,48,before,2048,eRST_no_closure,274,initial review routine-14 routine-25 routine-27 routine-28 routine-31 routine-34 routine-37 routine-41 routine-42 routine-5 routine-8,2.356,1,0,0,0,0
+101,handover,48,late,256,eRST,253,initial review routine-14 routine-25 routine-28 routine-31 routine-41 routine-42 routine-7 routine-8,3.684,1,0,0,0,0
+101,handover,48,late,256,eRST_no_closure,237,initial review routine-14 routine-25 routine-27 routine-28 routine-31 routine-41 routine-42 routine-7 routine-8,2.824,1,0,0,0,0
+101,handover,48,late,512,eRST,333,initial review routine-14 routine-25 routine-27 routine-28 routine-31 routine-34 routine-37 routine-41 routine-42 routine-5 routine-7 routine-8,3.691,1,0,0,0,0
+101,handover,48,late,512,eRST_no_closure,297,initial review routine-14 routine-25 routine-27 routine-28 routine-31 routine-34 routine-37 routine-41 routine-42 routine-5 routine-7 routine-8,2.654,1,0,0,0,0
+101,handover,48,late,1024,eRST,333,initial review routine-14 routine-25 routine-27 routine-28 routine-31 routine-34 routine-37 routine-41 routine-42 routine-5 routine-7 routine-8,3.589,1,0,0,0,0
+101,handover,48,late,1024,eRST_no_closure,297,initial review routine-14 routine-25 routine-27 routine-28 routine-31 routine-34 routine-37 routine-41 routine-42 routine-5 routine-7 routine-8,2.547,1,0,0,0,0
+101,handover,48,late,2048,eRST,333,initial review routine-14 routine-25 routine-27 routine-28 routine-31 routine-34 routine-37 routine-41 routine-42 routine-5 routine-7 routine-8,3.496,1,0,0,0,0
+101,handover,48,late,2048,eRST_no_closure,297,initial review routine-14 routine-25 routine-27 routine-28 routine-31 routine-34 routine-37 routine-41 routine-42 routine-5 routine-7 routine-8,3.64,1,0,0,0,0
+101,handover,48,corrected,256,eRST,244,amended review routine-14 routine-28 routine-31 routine-41 routine-42 routine-8,3.355,1,0,0,0,0
+101,handover,48,corrected,256,eRST_no_closure,243,amended review routine-14 routine-28 routine-31 routine-41 routine-42 routine-7 routine-8,2.673,1,0,0,0,0
+101,handover,48,corrected,512,eRST,367,amended review routine-14 routine-25 routine-27 routine-28 routine-31 routine-34 routine-37 routine-41 routine-42 routine-5 routine-7 routine-8,7.852,1,0,0,0,0
+101,handover,48,corrected,512,eRST_no_closure,343,amended review routine-14 routine-25 routine-27 routine-28 routine-31 routine-34 routine-37 routine-41 routine-42 routine-5 routine-7 routine-8,4.71,1,0,0,0,0
+101,handover,48,corrected,1024,eRST,367,amended review routine-14 routine-25 routine-27 routine-28 routine-31 routine-34 routine-37 routine-41 routine-42 routine-5 routine-7 routine-8,7.115,1,0,0,0,0
+101,handover,48,corrected,1024,eRST_no_closure,343,amended review routine-14 routine-25 routine-27 routine-28 routine-31 routine-34 routine-37 routine-41 routine-42 routine-5 routine-7 routine-8,4.392,1,0,0,0,0
+101,handover,48,corrected,2048,eRST,367,amended review routine-14 routine-25 routine-27 routine-28 routine-31 routine-34 routine-37 routine-41 routine-42 routine-5 routine-7 routine-8,6.439,1,0,0,0,0
+101,handover,48,corrected,2048,eRST_no_closure,343,amended review routine-14 routine-25 routine-27 routine-28 routine-31 routine-34 routine-37 routine-41 routine-42 routine-5 routine-7 routine-8,4.54,1,0,0,0,0
+101,handover,48,current,256,eRST,238,amended quotation review review-observed routine-22 routine-25,16.006,1,0,0,0,0
+101,handover,48,current,256,eRST_no_closure,237,amended quotation review review-observed routine-22 routine-25 routine-6,12.222,1,0,0,0,0
+101,handover,48,current,512,eRST,508,amended quotation review review-observed routine-10 routine-14 routine-16 routine-21 routine-22 routine-25 routine-27 routine-28 routine-29 routine-33 routine-41 routine-45 routine-6 routine-7,14.698,1,0,0,0,0
+101,handover,48,current,512,eRST_no_closure,507,amended quotation review review-observed routine-10 routine-14 routine-16 routine-21 routine-22 routine-25 routine-27 routine-28 routine-29 routine-33 routine-41 routine-45 routine-6 routine-7 routine-8,10.121,1,0,0,0,0
+101,handover,48,current,1024,eRST,906,amended quotation review review-observed routine-0 routine-10 routine-11 routine-13 routine-14 routine-15 routine-16 routine-2 routine-20 routine-21 routine-22 routine-24 routine-25 routine-27 routine-28 routine-29 routine-3 routine-31 routine-32 routine-33 routine-34 routine-36 routine-37 routine-38 routine-4 routine-41 routine-42 routine-43 routine-45 routine-5 routine-6 routine-7 routine-8,13.269,1,0,0,0,0
+101,handover,48,current,1024,eRST_no_closure,882,amended quotation review review-observed routine-0 routine-10 routine-11 routine-13 routine-14 routine-15 routine-16 routine-2 routine-20 routine-21 routine-22 routine-24 routine-25 routine-27 routine-28 routine-29 routine-3 routine-31 routine-32 routine-33 routine-34 routine-36 routine-37 routine-38 routine-4 routine-41 routine-42 routine-43 routine-45 routine-5 routine-6 routine-7 routine-8,10.62,1,0,0,0,0
+101,handover,48,current,2048,eRST,906,amended quotation review review-observed routine-0 routine-10 routine-11 routine-13 routine-14 routine-15 routine-16 routine-2 routine-20 routine-21 routine-22 routine-24 routine-25 routine-27 routine-28 routine-29 routine-3 routine-31 routine-32 routine-33 routine-34 routine-36 routine-37 routine-38 routine-4 routine-41 routine-42 routine-43 routine-45 routine-5 routine-6 routine-7 routine-8,13.467,1,0,0,0,0
+101,handover,48,current,2048,eRST_no_closure,882,amended quotation review review-observed routine-0 routine-10 routine-11 routine-13 routine-14 routine-15 routine-16 routine-2 routine-20 routine-21 routine-22 routine-24 routine-25 routine-27 routine-28 routine-29 routine-3 routine-31 routine-32 routine-33 routine-34 routine-36 routine-37 routine-38 routine-4 routine-41 routine-42 routine-43 routine-45 routine-5 routine-6 routine-7 routine-8,11.811,1,0,0,0,0
+102,transport,12,before,256,eRST,95,initial review routine-3,3.569,1,0,0,0,0
+102,transport,12,before,256,eRST_no_closure,59,initial review routine-3,1.514,1,0,0,0,0
+102,transport,12,before,512,eRST,95,initial review routine-3,1.929,1,0,0,0,0
+102,transport,12,before,512,eRST_no_closure,59,initial review routine-3,1.202,1,0,0,0,0
+102,transport,12,before,1024,eRST,95,initial review routine-3,1.638,1,0,0,0,0
+102,transport,12,before,1024,eRST_no_closure,59,initial review routine-3,1.297,1,0,0,0,0
+102,transport,12,before,2048,eRST,95,initial review routine-3,1.623,1,0,0,0,0
+102,transport,12,before,2048,eRST_no_closure,59,initial review routine-3,1.016,1,0,0,0,0
+102,transport,12,late,256,eRST,95,initial review routine-3,1.461,1,0,0,0,0
+102,transport,12,late,256,eRST_no_closure,59,initial review routine-3,0.973,1,0,0,0,0
+102,transport,12,late,512,eRST,95,initial review routine-3,1.31,1,0,0,0,0
+102,transport,12,late,512,eRST_no_closure,59,initial review routine-3,0.975,1,0,0,0,0
+102,transport,12,late,1024,eRST,95,initial review routine-3,1.335,1,0,0,0,0
+102,transport,12,late,1024,eRST_no_closure,59,initial review routine-3,0.94,1,0,0,0,0
+102,transport,12,late,2048,eRST,95,initial review routine-3,1.434,1,0,0,0,0
+102,transport,12,late,2048,eRST_no_closure,59,initial review routine-3,0.978,1,0,0,0,0
+102,transport,12,corrected,256,eRST,129,amended review routine-3,1.563,1,0,0,0,0
+102,transport,12,corrected,256,eRST_no_closure,105,amended review routine-3,1.237,1,0,0,0,0
+102,transport,12,corrected,512,eRST,129,amended review routine-3,1.552,1,0,0,0,0
+102,transport,12,corrected,512,eRST_no_closure,105,amended review routine-3,0.954,1,0,0,0,0
+102,transport,12,corrected,1024,eRST,129,amended review routine-3,1.413,1,0,0,0,0
+102,transport,12,corrected,1024,eRST_no_closure,105,amended review routine-3,0.934,1,0,0,0,0
+102,transport,12,corrected,2048,eRST,129,amended review routine-3,1.404,1,0,0,0,0
+102,transport,12,corrected,2048,eRST_no_closure,105,amended review routine-3,0.934,1,0,0,0,0
+102,transport,12,current,256,eRST,238,amended quotation review review-observed routine-0 routine-3,2.324,1,0,0,0,0
+102,transport,12,current,256,eRST_no_closure,234,amended quotation review review-observed routine-0 routine-10 routine-3,1.576,1,0,0,0,0
+102,transport,12,current,512,eRST,304,amended quotation review review-observed routine-0 routine-10 routine-3 routine-6 routine-9,2.432,1,0,0,0,0
+102,transport,12,current,512,eRST_no_closure,280,amended quotation review review-observed routine-0 routine-10 routine-3 routine-6 routine-9,1.734,1,0,0,0,0
+102,transport,12,current,1024,eRST,304,amended quotation review review-observed routine-0 routine-10 routine-3 routine-6 routine-9,2.481,1,0,0,0,0
+102,transport,12,current,1024,eRST_no_closure,280,amended quotation review review-observed routine-0 routine-10 routine-3 routine-6 routine-9,1.681,1,0,0,0,0
+102,transport,12,current,2048,eRST,304,amended quotation review review-observed routine-0 routine-10 routine-3 routine-6 routine-9,2.448,1,0,0,0,0
+102,transport,12,current,2048,eRST_no_closure,280,amended quotation review review-observed routine-0 routine-10 routine-3 routine-6 routine-9,1.612,1,0,0,0,0
+102,transport,48,before,256,eRST,221,initial review routine-12 routine-18 routine-23 routine-29 routine-3 routine-30 routine-41,3.109,1,0,0,0,0
+102,transport,48,before,256,eRST_no_closure,185,initial review routine-12 routine-18 routine-23 routine-29 routine-3 routine-30 routine-41,2.029,1,0,0,0,0
+102,transport,48,before,512,eRST,221,initial review routine-12 routine-18 routine-23 routine-29 routine-3 routine-30 routine-41,2.549,1,0,0,0,0
+102,transport,48,before,512,eRST_no_closure,185,initial review routine-12 routine-18 routine-23 routine-29 routine-3 routine-30 routine-41,1.695,1,0,0,0,0
+102,transport,48,before,1024,eRST,221,initial review routine-12 routine-18 routine-23 routine-29 routine-3 routine-30 routine-41,2.55,1,0,0,0,0
+102,transport,48,before,1024,eRST_no_closure,185,initial review routine-12 routine-18 routine-23 routine-29 routine-3 routine-30 routine-41,1.77,1,0,0,0,0
+102,transport,48,before,2048,eRST,221,initial review routine-12 routine-18 routine-23 routine-29 routine-3 routine-30 routine-41,2.571,1,0,0,0,0
+102,transport,48,before,2048,eRST_no_closure,185,initial review routine-12 routine-18 routine-23 routine-29 routine-3 routine-30 routine-41,1.83,1,0,0,0,0
+102,transport,48,late,256,eRST,221,initial review routine-12 routine-18 routine-23 routine-29 routine-3 routine-30 routine-41,2.841,1,0,0,0,0
+102,transport,48,late,256,eRST_no_closure,185,initial review routine-12 routine-18 routine-23 routine-29 routine-3 routine-30 routine-41,1.8,1,0,0,0,0
+102,transport,48,late,512,eRST,221,initial review routine-12 routine-18 routine-23 routine-29 routine-3 routine-30 routine-41,2.673,1,0,0,0,0
+102,transport,48,late,512,eRST_no_closure,185,initial review routine-12 routine-18 routine-23 routine-29 routine-3 routine-30 routine-41,1.919,1,0,0,0,0
+102,transport,48,late,1024,eRST,221,initial review routine-12 routine-18 routine-23 routine-29 routine-3 routine-30 routine-41,2.513,1,0,0,0,0
+102,transport,48,late,1024,eRST_no_closure,185,initial review routine-12 routine-18 routine-23 routine-29 routine-3 routine-30 routine-41,1.813,1,0,0,0,0
+102,transport,48,late,2048,eRST,221,initial review routine-12 routine-18 routine-23 routine-29 routine-3 routine-30 routine-41,3.29,1,0,0,0,0
+102,transport,48,late,2048,eRST_no_closure,185,initial review routine-12 routine-18 routine-23 routine-29 routine-3 routine-30 routine-41,2.362,1,0,0,0,0
+102,transport,48,corrected,256,eRST,255,amended review routine-12 routine-18 routine-23 routine-29 routine-3 routine-30 routine-41,3.199,1,0,0,0,0
+102,transport,48,corrected,256,eRST_no_closure,231,amended review routine-12 routine-18 routine-23 routine-29 routine-3 routine-30 routine-41,1.904,1,0,0,0,0
+102,transport,48,corrected,512,eRST,255,amended review routine-12 routine-18 routine-23 routine-29 routine-3 routine-30 routine-41,2.804,1,0,0,0,0
+102,transport,48,corrected,512,eRST_no_closure,231,amended review routine-12 routine-18 routine-23 routine-29 routine-3 routine-30 routine-41,2.965,1,0,0,0,0
+102,transport,48,corrected,1024,eRST,255,amended review routine-12 routine-18 routine-23 routine-29 routine-3 routine-30 routine-41,4.803,1,0,0,0,0
+102,transport,48,corrected,1024,eRST_no_closure,231,amended review routine-12 routine-18 routine-23 routine-29 routine-3 routine-30 routine-41,2.317,1,0,0,0,0
+102,transport,48,corrected,2048,eRST,255,amended review routine-12 routine-18 routine-23 routine-29 routine-3 routine-30 routine-41,2.801,1,0,0,0,0
+102,transport,48,corrected,2048,eRST_no_closure,231,amended review routine-12 routine-18 routine-23 routine-29 routine-3 routine-30 routine-41,1.943,1,0,0,0,0
+102,transport,48,current,256,eRST,238,amended quotation review review-observed routine-23 routine-9,7.654,1,0,0,0,0
+102,transport,48,current,256,eRST_no_closure,254,amended quotation review review-observed routine-18 routine-23 routine-29 routine-9,6.526,1,0,0,0,0
+102,transport,48,current,512,eRST,493,amended quotation review review-observed routine-10 routine-16 routine-18 routine-23 routine-28 routine-29 routine-3 routine-30 routine-33 routine-36 routine-39 routine-41 routine-47 routine-9,10.168,1,0,0,0,0
+102,transport,48,current,512,eRST_no_closure,512,amended quotation review review-observed routine-10 routine-12 routine-16 routine-18 routine-23 routine-28 routine-29 routine-3 routine-30 routine-33 routine-36 routine-39 routine-41 routine-46 routine-47 routine-9,7.985,1,0,0,0,0
+102,transport,48,current,1024,eRST,751,amended quotation review review-observed routine-0 routine-10 routine-12 routine-15 routine-16 routine-18 routine-19 routine-20 routine-21 routine-23 routine-27 routine-28 routine-29 routine-3 routine-30 routine-31 routine-32 routine-33 routine-36 routine-39 routine-41 routine-45 routine-46 routine-47 routine-6 routine-9,11.289,1,0,0,0,0
+102,transport,48,current,1024,eRST_no_closure,727,amended quotation review review-observed routine-0 routine-10 routine-12 routine-15 routine-16 routine-18 routine-19 routine-20 routine-21 routine-23 routine-27 routine-28 routine-29 routine-3 routine-30 routine-31 routine-32 routine-33 routine-36 routine-39 routine-41 routine-45 routine-46 routine-47 routine-6 routine-9,8.823,1,0,0,0,0
+102,transport,48,current,2048,eRST,751,amended quotation review review-observed routine-0 routine-10 routine-12 routine-15 routine-16 routine-18 routine-19 routine-20 routine-21 routine-23 routine-27 routine-28 routine-29 routine-3 routine-30 routine-31 routine-32 routine-33 routine-36 routine-39 routine-41 routine-45 routine-46 routine-47 routine-6 routine-9,9.853,1,0,0,0,0
+102,transport,48,current,2048,eRST_no_closure,727,amended quotation review review-observed routine-0 routine-10 routine-12 routine-15 routine-16 routine-18 routine-19 routine-20 routine-21 routine-23 routine-27 routine-28 routine-29 routine-3 routine-30 routine-31 routine-32 routine-33 routine-36 routine-39 routine-41 routine-45 routine-46 routine-47 routine-6 routine-9,8.37,1,0,0,0,0
+103,handover,12,before,256,eRST,164,initial review routine-4 routine-5 routine-7 routine-8,2.694,1,0,0,0,0
+103,handover,12,before,256,eRST_no_closure,128,initial review routine-4 routine-5 routine-7 routine-8,1.319,1,0,0,0,0
+103,handover,12,before,512,eRST,164,initial review routine-4 routine-5 routine-7 routine-8,2.148,1,0,0,0,0
+103,handover,12,before,512,eRST_no_closure,128,initial review routine-4 routine-5 routine-7 routine-8,2.214,1,0,0,0,0
+103,handover,12,before,1024,eRST,164,initial review routine-4 routine-5 routine-7 routine-8,2.104,1,0,0,0,0
+103,handover,12,before,1024,eRST_no_closure,128,initial review routine-4 routine-5 routine-7 routine-8,1.488,1,0,0,0,0
+103,handover,12,before,2048,eRST,164,initial review routine-4 routine-5 routine-7 routine-8,2.122,1,0,0,0,0
+103,handover,12,before,2048,eRST_no_closure,128,initial review routine-4 routine-5 routine-7 routine-8,1.316,1,0,0,0,0
+103,handover,12,late,256,eRST,164,initial review routine-4 routine-5 routine-7 routine-8,1.887,1,0,0,0,0
+103,handover,12,late,256,eRST_no_closure,128,initial review routine-4 routine-5 routine-7 routine-8,1.295,1,0,0,0,0
+103,handover,12,late,512,eRST,164,initial review routine-4 routine-5 routine-7 routine-8,1.898,1,0,0,0,0
+103,handover,12,late,512,eRST_no_closure,128,initial review routine-4 routine-5 routine-7 routine-8,1.314,1,0,0,0,0
+103,handover,12,late,1024,eRST,164,initial review routine-4 routine-5 routine-7 routine-8,1.867,1,0,0,0,0
+103,handover,12,late,1024,eRST_no_closure,128,initial review routine-4 routine-5 routine-7 routine-8,1.306,1,0,0,0,0
+103,handover,12,late,2048,eRST,164,initial review routine-4 routine-5 routine-7 routine-8,1.943,1,0,0,0,0
+103,handover,12,late,2048,eRST_no_closure,128,initial review routine-4 routine-5 routine-7 routine-8,1.299,1,0,0,0,0
+103,handover,12,corrected,256,eRST,198,amended review routine-4 routine-5 routine-7 routine-8,2.052,1,0,0,0,0
+103,handover,12,corrected,256,eRST_no_closure,174,amended review routine-4 routine-5 routine-7 routine-8,1.328,1,0,0,0,0
+103,handover,12,corrected,512,eRST,198,amended review routine-4 routine-5 routine-7 routine-8,2.026,1,0,0,0,0
+103,handover,12,corrected,512,eRST_no_closure,174,amended review routine-4 routine-5 routine-7 routine-8,1.295,1,0,0,0,0
+103,handover,12,corrected,1024,eRST,198,amended review routine-4 routine-5 routine-7 routine-8,2.096,1,0,0,0,0
+103,handover,12,corrected,1024,eRST_no_closure,174,amended review routine-4 routine-5 routine-7 routine-8,1.787,1,0,0,0,0
+103,handover,12,corrected,2048,eRST,198,amended review routine-4 routine-5 routine-7 routine-8,2.556,1,0,0,0,0
+103,handover,12,corrected,2048,eRST_no_closure,174,amended review routine-4 routine-5 routine-7 routine-8,1.368,1,0,0,0,0
+103,handover,12,current,256,eRST,238,amended quotation review review-observed routine-4 routine-7,3.552,1,0,0,0,0
+103,handover,12,current,256,eRST_no_closure,237,amended quotation review review-observed routine-4 routine-5 routine-7,2.798,1,0,0,0,0
+103,handover,12,current,512,eRST,324,amended quotation review review-observed routine-10 routine-2 routine-4 routine-5 routine-7 routine-8,4.154,1,0,0,0,0
+103,handover,12,current,512,eRST_no_closure,300,amended quotation review review-observed routine-10 routine-2 routine-4 routine-5 routine-7 routine-8,1.981,1,0,0,0,0
+103,handover,12,current,1024,eRST,324,amended quotation review review-observed routine-10 routine-2 routine-4 routine-5 routine-7 routine-8,2.769,1,0,0,0,0
+103,handover,12,current,1024,eRST_no_closure,300,amended quotation review review-observed routine-10 routine-2 routine-4 routine-5 routine-7 routine-8,1.97,1,0,0,0,0
+103,handover,12,current,2048,eRST,324,amended quotation review review-observed routine-10 routine-2 routine-4 routine-5 routine-7 routine-8,2.867,1,0,0,0,0
+103,handover,12,current,2048,eRST_no_closure,300,amended quotation review review-observed routine-10 routine-2 routine-4 routine-5 routine-7 routine-8,1.853,1,0,0,0,0
+103,handover,48,before,256,eRST,256,initial review routine-17 routine-26 routine-27 routine-29 routine-42 routine-5 routine-7 routine-8,3.994,1,0,0,0,0
+103,handover,48,before,256,eRST_no_closure,240,initial review routine-17 routine-26 routine-27 routine-29 routine-32 routine-42 routine-5 routine-7 routine-8,3.58,1,0,0,0,0
+103,handover,48,before,512,eRST,296,initial review routine-17 routine-26 routine-27 routine-29 routine-32 routine-4 routine-42 routine-5 routine-7 routine-8,3.986,1,0,0,0,0
+103,handover,48,before,512,eRST_no_closure,260,initial review routine-17 routine-26 routine-27 routine-29 routine-32 routine-4 routine-42 routine-5 routine-7 routine-8,2.379,1,0,0,0,0
+103,handover,48,before,1024,eRST,296,initial review routine-17 routine-26 routine-27 routine-29 routine-32 routine-4 routine-42 routine-5 routine-7 routine-8,3.443,1,0,0,0,0
+103,handover,48,before,1024,eRST_no_closure,260,initial review routine-17 routine-26 routine-27 routine-29 routine-32 routine-4 routine-42 routine-5 routine-7 routine-8,2.314,1,0,0,0,0
+103,handover,48,before,2048,eRST,296,initial review routine-17 routine-26 routine-27 routine-29 routine-32 routine-4 routine-42 routine-5 routine-7 routine-8,3.37,1,0,0,0,0
+103,handover,48,before,2048,eRST_no_closure,260,initial review routine-17 routine-26 routine-27 routine-29 routine-32 routine-4 routine-42 routine-5 routine-7 routine-8,2.333,1,0,0,0,0
+103,handover,48,late,256,eRST,256,initial review routine-17 routine-22 routine-26 routine-27 routine-42 routine-5 routine-7 routine-8,4.729,1,0,0,0,0
+103,handover,48,late,256,eRST_no_closure,240,initial review routine-17 routine-22 routine-26 routine-27 routine-32 routine-42 routine-5 routine-7 routine-8,4.066,1,0,0,0,0
+103,handover,48,late,512,eRST,319,initial review routine-17 routine-22 routine-26 routine-27 routine-29 routine-32 routine-4 routine-42 routine-5 routine-7 routine-8,3.868,1,0,0,0,0
+103,handover,48,late,512,eRST_no_closure,283,initial review routine-17 routine-22 routine-26 routine-27 routine-29 routine-32 routine-4 routine-42 routine-5 routine-7 routine-8,2.969,1,0,0,0,0
+103,handover,48,late,1024,eRST,319,initial review routine-17 routine-22 routine-26 routine-27 routine-29 routine-32 routine-4 routine-42 routine-5 routine-7 routine-8,3.762,1,0,0,0,0
+103,handover,48,late,1024,eRST_no_closure,283,initial review routine-17 routine-22 routine-26 routine-27 routine-29 routine-32 routine-4 routine-42 routine-5 routine-7 routine-8,3.15,1,0,0,0,0
+103,handover,48,late,2048,eRST,319,initial review routine-17 routine-22 routine-26 routine-27 routine-29 routine-32 routine-4 routine-42 routine-5 routine-7 routine-8,4.853,1,0,0,0,0
+103,handover,48,late,2048,eRST_no_closure,283,initial review routine-17 routine-22 routine-26 routine-27 routine-29 routine-32 routine-4 routine-42 routine-5 routine-7 routine-8,4.496,1,0,0,0,0
+103,handover,48,corrected,256,eRST,244,amended review routine-17 routine-26 routine-29 routine-42 routine-5 routine-7,3.754,1,0,0,0,0
+103,handover,48,corrected,256,eRST_no_closure,243,amended review routine-17 routine-26 routine-29 routine-42 routine-5 routine-7 routine-8,2.751,1,0,0,0,0
+103,handover,48,corrected,512,eRST,353,amended review routine-17 routine-22 routine-26 routine-27 routine-29 routine-32 routine-4 routine-42 routine-5 routine-7 routine-8,6.404,1,0,0,0,0
+103,handover,48,corrected,512,eRST_no_closure,329,amended review routine-17 routine-22 routine-26 routine-27 routine-29 routine-32 routine-4 routine-42 routine-5 routine-7 routine-8,2.788,1,0,0,0,0
+103,handover,48,corrected,1024,eRST,353,amended review routine-17 routine-22 routine-26 routine-27 routine-29 routine-32 routine-4 routine-42 routine-5 routine-7 routine-8,4.903,1,0,0,0,0
+103,handover,48,corrected,1024,eRST_no_closure,329,amended review routine-17 routine-22 routine-26 routine-27 routine-29 routine-32 routine-4 routine-42 routine-5 routine-7 routine-8,2.931,1,0,0,0,0
+103,handover,48,corrected,2048,eRST,353,amended review routine-17 routine-22 routine-26 routine-27 routine-29 routine-32 routine-4 routine-42 routine-5 routine-7 routine-8,5.218,1,0,0,0,0
+103,handover,48,corrected,2048,eRST_no_closure,329,amended review routine-17 routine-22 routine-26 routine-27 routine-29 routine-32 routine-4 routine-42 routine-5 routine-7 routine-8,3.857,1,0,0,0,0
+103,handover,48,current,256,eRST,238,amended quotation review review-observed routine-26 routine-8,8.296,1,0,0,0,0
+103,handover,48,current,256,eRST_no_closure,237,amended quotation review review-observed routine-26 routine-46 routine-8,7.199,1,0,0,0,0
+103,handover,48,current,512,eRST,508,amended quotation review review-observed routine-17 routine-2 routine-22 routine-24 routine-26 routine-27 routine-29 routine-32 routine-42 routine-45 routine-46 routine-5 routine-7 routine-8,13.089,1,0,0,0,0
+103,handover,48,current,512,eRST_no_closure,504,amended quotation review review-observed routine-17 routine-2 routine-22 routine-24 routine-26 routine-27 routine-29 routine-32 routine-4 routine-42 routine-45 routine-46 routine-5 routine-7 routine-8,9.125,1,0,0,0,0
+103,handover,48,current,1024,eRST,800,amended quotation review review-observed routine-10 routine-14 routine-17 routine-18 routine-19 routine-2 routine-21 routine-22 routine-23 routine-24 routine-25 routine-26 routine-27 routine-29 routine-30 routine-32 routine-36 routine-39 routine-4 routine-41 routine-42 routine-43 routine-45 routine-46 routine-47 routine-5 routine-7 routine-8,10.789,1,0,0,0,0
+103,handover,48,current,1024,eRST_no_closure,776,amended quotation review review-observed routine-10 routine-14 routine-17 routine-18 routine-19 routine-2 routine-21 routine-22 routine-23 routine-24 routine-25 routine-26 routine-27 routine-29 routine-30 routine-32 routine-36 routine-39 routine-4 routine-41 routine-42 routine-43 routine-45 routine-46 routine-47 routine-5 routine-7 routine-8,8.411,1,0,0,0,0
+103,handover,48,current,2048,eRST,800,amended quotation review review-observed routine-10 routine-14 routine-17 routine-18 routine-19 routine-2 routine-21 routine-22 routine-23 routine-24 routine-25 routine-26 routine-27 routine-29 routine-30 routine-32 routine-36 routine-39 routine-4 routine-41 routine-42 routine-43 routine-45 routine-46 routine-47 routine-5 routine-7 routine-8,10.754,1,0,0,0,0
+103,handover,48,current,2048,eRST_no_closure,776,amended quotation review review-observed routine-10 routine-14 routine-17 routine-18 routine-19 routine-2 routine-21 routine-22 routine-23 routine-24 routine-25 routine-26 routine-27 routine-29 routine-30 routine-32 routine-36 routine-39 routine-4 routine-41 routine-42 routine-43 routine-45 routine-46 routine-47 routine-5 routine-7 routine-8,8.909,1,0,0,0,0
+104,transport,12,before,256,eRST,144,initial review routine-2 routine-3 routine-4,2.537,1,0,0,0,0
+104,transport,12,before,256,eRST_no_closure,108,initial review routine-2 routine-3 routine-4,1.272,1,0,0,0,0
+104,transport,12,before,512,eRST,144,initial review routine-2 routine-3 routine-4,1.798,1,0,0,0,0
+104,transport,12,before,512,eRST_no_closure,108,initial review routine-2 routine-3 routine-4,1.164,1,0,0,0,0
+104,transport,12,before,1024,eRST,144,initial review routine-2 routine-3 routine-4,1.835,1,0,0,0,0
+104,transport,12,before,1024,eRST_no_closure,108,initial review routine-2 routine-3 routine-4,1.146,1,0,0,0,0
+104,transport,12,before,2048,eRST,144,initial review routine-2 routine-3 routine-4,1.772,1,0,0,0,0
+104,transport,12,before,2048,eRST_no_closure,108,initial review routine-2 routine-3 routine-4,1.145,1,0,0,0,0
+104,transport,12,late,256,eRST,164,initial review routine-0 routine-2 routine-3 routine-4,2.144,1,0,0,0,0
+104,transport,12,late,256,eRST_no_closure,128,initial review routine-0 routine-2 routine-3 routine-4,2.071,1,0,0,0,0
+104,transport,12,late,512,eRST,164,initial review routine-0 routine-2 routine-3 routine-4,2.147,1,0,0,0,0
+104,transport,12,late,512,eRST_no_closure,128,initial review routine-0 routine-2 routine-3 routine-4,1.31,1,0,0,0,0
+104,transport,12,late,1024,eRST,164,initial review routine-0 routine-2 routine-3 routine-4,1.977,1,0,0,0,0
+104,transport,12,late,1024,eRST_no_closure,128,initial review routine-0 routine-2 routine-3 routine-4,1.291,1,0,0,0,0
+104,transport,12,late,2048,eRST,164,initial review routine-0 routine-2 routine-3 routine-4,1.844,1,0,0,0,0
+104,transport,12,late,2048,eRST_no_closure,128,initial review routine-0 routine-2 routine-3 routine-4,1.32,1,0,0,0,0
+104,transport,12,corrected,256,eRST,198,amended review routine-0 routine-2 routine-3 routine-4,1.976,1,0,0,0,0
+104,transport,12,corrected,256,eRST_no_closure,174,amended review routine-0 routine-2 routine-3 routine-4,1.364,1,0,0,0,0
+104,transport,12,corrected,512,eRST,198,amended review routine-0 routine-2 routine-3 routine-4,2.066,1,0,0,0,0
+104,transport,12,corrected,512,eRST_no_closure,174,amended review routine-0 routine-2 routine-3 routine-4,1.31,1,0,0,0,0
+104,transport,12,corrected,1024,eRST,198,amended review routine-0 routine-2 routine-3 routine-4,1.968,1,0,0,0,0
+104,transport,12,corrected,1024,eRST_no_closure,174,amended review routine-0 routine-2 routine-3 routine-4,1.318,1,0,0,0,0
+104,transport,12,corrected,2048,eRST,198,amended review routine-0 routine-2 routine-3 routine-4,1.944,1,0,0,0,0
+104,transport,12,corrected,2048,eRST_no_closure,174,amended review routine-0 routine-2 routine-3 routine-4,1.288,1,0,0,0,0
+104,transport,12,current,256,eRST,238,amended quotation review review-observed routine-0 routine-2,3.009,1,0,0,0,0
+104,transport,12,current,256,eRST_no_closure,237,amended quotation review review-observed routine-0 routine-2 routine-4,2.076,1,0,0,0,0
+104,transport,12,current,512,eRST,370,amended quotation review review-observed routine-0 routine-1 routine-2 routine-3 routine-4 routine-6 routine-7 routine-9,3.495,1,0,0,0,0
+104,transport,12,current,512,eRST_no_closure,346,amended quotation review review-observed routine-0 routine-1 routine-2 routine-3 routine-4 routine-6 routine-7 routine-9,2.418,1,0,0,0,0
+104,transport,12,current,1024,eRST,370,amended quotation review review-observed routine-0 routine-1 routine-2 routine-3 routine-4 routine-6 routine-7 routine-9,3.251,1,0,0,0,0
+104,transport,12,current,1024,eRST_no_closure,346,amended quotation review review-observed routine-0 routine-1 routine-2 routine-3 routine-4 routine-6 routine-7 routine-9,2.326,1,0,0,0,0
+104,transport,12,current,2048,eRST,370,amended quotation review review-observed routine-0 routine-1 routine-2 routine-3 routine-4 routine-6 routine-7 routine-9,3.199,1,0,0,0,0
+104,transport,12,current,2048,eRST_no_closure,346,amended quotation review review-observed routine-0 routine-1 routine-2 routine-3 routine-4 routine-6 routine-7 routine-9,2.25,1,0,0,0,0
+104,transport,48,before,256,eRST,250,initial review routine-13 routine-17 routine-19 routine-22 routine-24 routine-33 routine-38 routine-41,4.917,1,0,0,0,0
+104,transport,48,before,256,eRST_no_closure,237,initial review routine-13 routine-17 routine-19 routine-22 routine-24 routine-31 routine-33 routine-38 routine-41,4.426,1,0,0,0,0
+104,transport,48,before,512,eRST,388,initial review routine-13 routine-17 routine-19 routine-2 routine-22 routine-24 routine-29 routine-3 routine-31 routine-33 routine-37 routine-38 routine-4 routine-41,5.1,1,0,0,0,0
+104,transport,48,before,512,eRST_no_closure,352,initial review routine-13 routine-17 routine-19 routine-2 routine-22 routine-24 routine-29 routine-3 routine-31 routine-33 routine-37 routine-38 routine-4 routine-41,3.28,1,0,0,0,0
+104,transport,48,before,1024,eRST,388,initial review routine-13 routine-17 routine-19 routine-2 routine-22 routine-24 routine-29 routine-3 routine-31 routine-33 routine-37 routine-38 routine-4 routine-41,4.725,1,0,0,0,0
+104,transport,48,before,1024,eRST_no_closure,352,initial review routine-13 routine-17 routine-19 routine-2 routine-22 routine-24 routine-29 routine-3 routine-31 routine-33 routine-37 routine-38 routine-4 routine-41,3.212,1,0,0,0,0
+104,transport,48,before,2048,eRST,388,initial review routine-13 routine-17 routine-19 routine-2 routine-22 routine-24 routine-29 routine-3 routine-31 routine-33 routine-37 routine-38 routine-4 routine-41,4.989,1,0,0,0,0
+104,transport,48,before,2048,eRST_no_closure,352,initial review routine-13 routine-17 routine-19 routine-2 routine-22 routine-24 routine-29 routine-3 routine-31 routine-33 routine-37 routine-38 routine-4 routine-41,4.493,1,0,0,0,0
+104,transport,48,late,256,eRST,250,initial review routine-0 routine-13 routine-17 routine-19 routine-22 routine-24 routine-33 routine-37,5.383,1,0,0,0,0
+104,transport,48,late,256,eRST_no_closure,234,initial review routine-0 routine-13 routine-17 routine-19 routine-22 routine-24 routine-33 routine-37 routine-41,3.377,1,0,0,0,0
+104,transport,48,late,512,eRST,408,initial review routine-0 routine-13 routine-17 routine-19 routine-2 routine-22 routine-24 routine-29 routine-3 routine-31 routine-33 routine-37 routine-38 routine-4 routine-41,5.706,1,0,0,0,0
+104,transport,48,late,512,eRST_no_closure,372,initial review routine-0 routine-13 routine-17 routine-19 routine-2 routine-22 routine-24 routine-29 routine-3 routine-31 routine-33 routine-37 routine-38 routine-4 routine-41,3.401,1,0,0,0,0
+104,transport,48,late,1024,eRST,408,initial review routine-0 routine-13 routine-17 routine-19 routine-2 routine-22 routine-24 routine-29 routine-3 routine-31 routine-33 routine-37 routine-38 routine-4 routine-41,5.724,1,0,0,0,0
+104,transport,48,late,1024,eRST_no_closure,372,initial review routine-0 routine-13 routine-17 routine-19 routine-2 routine-22 routine-24 routine-29 routine-3 routine-31 routine-33 routine-37 routine-38 routine-4 routine-41,3.856,1,0,0,0,0
+104,transport,48,late,2048,eRST,408,initial review routine-0 routine-13 routine-17 routine-19 routine-2 routine-22 routine-24 routine-29 routine-3 routine-31 routine-33 routine-37 routine-38 routine-4 routine-41,5.037,1,0,0,0,0
+104,transport,48,late,2048,eRST_no_closure,372,initial review routine-0 routine-13 routine-17 routine-19 routine-2 routine-22 routine-24 routine-29 routine-3 routine-31 routine-33 routine-37 routine-38 routine-4 routine-41,3.54,1,0,0,0,0
+104,transport,48,corrected,256,eRST,238,amended review routine-13 routine-22 routine-24 routine-29 routine-33 routine-41,6.21,1,0,0,0,0
+104,transport,48,corrected,256,eRST_no_closure,237,amended review routine-13 routine-22 routine-24 routine-29 routine-33 routine-38 routine-41,4.491,1,0,0,0,0
+104,transport,48,corrected,512,eRST,442,amended review routine-0 routine-13 routine-17 routine-19 routine-2 routine-22 routine-24 routine-29 routine-3 routine-31 routine-33 routine-37 routine-38 routine-4 routine-41,5.752,1,0,0,0,0
+104,transport,48,corrected,512,eRST_no_closure,418,amended review routine-0 routine-13 routine-17 routine-19 routine-2 routine-22 routine-24 routine-29 routine-3 routine-31 routine-33 routine-37 routine-38 routine-4 routine-41,4.315,1,0,0,0,0
+104,transport,48,corrected,1024,eRST,442,amended review routine-0 routine-13 routine-17 routine-19 routine-2 routine-22 routine-24 routine-29 routine-3 routine-31 routine-33 routine-37 routine-38 routine-4 routine-41,4.888,1,0,0,0,0
+104,transport,48,corrected,1024,eRST_no_closure,418,amended review routine-0 routine-13 routine-17 routine-19 routine-2 routine-22 routine-24 routine-29 routine-3 routine-31 routine-33 routine-37 routine-38 routine-4 routine-41,3.538,1,0,0,0,0
+104,transport,48,corrected,2048,eRST,442,amended review routine-0 routine-13 routine-17 routine-19 routine-2 routine-22 routine-24 routine-29 routine-3 routine-31 routine-33 routine-37 routine-38 routine-4 routine-41,5.522,1,0,0,0,0
+104,transport,48,corrected,2048,eRST_no_closure,418,amended review routine-0 routine-13 routine-17 routine-19 routine-2 routine-22 routine-24 routine-29 routine-3 routine-31 routine-33 routine-37 routine-38 routine-4 routine-41,3.586,1,0,0,0,0
+104,transport,48,current,256,eRST,238,amended quotation review review-observed routine-13 routine-40,8.981,1,0,0,0,0
+104,transport,48,current,256,eRST_no_closure,254,amended quotation review review-observed routine-13 routine-22 routine-40 routine-41,7.987,1,0,0,0,0
+104,transport,48,current,512,eRST,499,amended quotation review review-observed routine-0 routine-1 routine-13 routine-15 routine-19 routine-2 routine-22 routine-3 routine-31 routine-36 routine-4 routine-40 routine-41 routine-9,12.718,1,0,0,0,0
+104,transport,48,current,512,eRST_no_closure,498,amended quotation review review-observed routine-0 routine-1 routine-13 routine-15 routine-19 routine-2 routine-22 routine-3 routine-31 routine-36 routine-37 routine-4 routine-40 routine-41 routine-9,10.438,1,0,0,0,0
+104,transport,48,current,1024,eRST,889,amended quotation review review-observed routine-0 routine-1 routine-12 routine-13 routine-15 routine-17 routine-19 routine-2 routine-21 routine-22 routine-24 routine-26 routine-27 routine-28 routine-29 routine-3 routine-31 routine-32 routine-33 routine-34 routine-36 routine-37 routine-38 routine-4 routine-40 routine-41 routine-44 routine-45 routine-46 routine-6 routine-7 routine-9,13.922,1,0,0,0,0
+104,transport,48,current,1024,eRST_no_closure,865,amended quotation review review-observed routine-0 routine-1 routine-12 routine-13 routine-15 routine-17 routine-19 routine-2 routine-21 routine-22 routine-24 routine-26 routine-27 routine-28 routine-29 routine-3 routine-31 routine-32 routine-33 routine-34 routine-36 routine-37 routine-38 routine-4 routine-40 routine-41 routine-44 routine-45 routine-46 routine-6 routine-7 routine-9,10.608,1,0,0,0,0
+104,transport,48,current,2048,eRST,889,amended quotation review review-observed routine-0 routine-1 routine-12 routine-13 routine-15 routine-17 routine-19 routine-2 routine-21 routine-22 routine-24 routine-26 routine-27 routine-28 routine-29 routine-3 routine-31 routine-32 routine-33 routine-34 routine-36 routine-37 routine-38 routine-4 routine-40 routine-41 routine-44 routine-45 routine-46 routine-6 routine-7 routine-9,12.906,1,0,0,0,0
+104,transport,48,current,2048,eRST_no_closure,865,amended quotation review review-observed routine-0 routine-1 routine-12 routine-13 routine-15 routine-17 routine-19 routine-2 routine-21 routine-22 routine-24 routine-26 routine-27 routine-28 routine-29 routine-3 routine-31 routine-32 routine-33 routine-34 routine-36 routine-37 routine-38 routine-4 routine-40 routine-41 routine-44 routine-45 routine-46 routine-6 routine-7 routine-9,11.103,1,0,0,0,0
+105,handover,12,before,256,eRST,121,initial review routine-0 routine-5,2.309,1,0,0,0,0
+105,handover,12,before,256,eRST_no_closure,85,initial review routine-0 routine-5,1.11,1,0,0,0,0
+105,handover,12,before,512,eRST,121,initial review routine-0 routine-5,1.581,1,0,0,0,0
+105,handover,12,before,512,eRST_no_closure,85,initial review routine-0 routine-5,1.033,1,0,0,0,0
+105,handover,12,before,1024,eRST,121,initial review routine-0 routine-5,1.539,1,0,0,0,0
+105,handover,12,before,1024,eRST_no_closure,85,initial review routine-0 routine-5,1.038,1,0,0,0,0
+105,handover,12,before,2048,eRST,121,initial review routine-0 routine-5,1.605,1,0,0,0,0
+105,handover,12,before,2048,eRST_no_closure,85,initial review routine-0 routine-5,1.009,1,0,0,0,0
+105,handover,12,late,256,eRST,121,initial review routine-0 routine-5,1.51,1,0,0,0,0
+105,handover,12,late,256,eRST_no_closure,85,initial review routine-0 routine-5,1.01,1,0,0,0,0
+105,handover,12,late,512,eRST,121,initial review routine-0 routine-5,1.474,1,0,0,0,0
+105,handover,12,late,512,eRST_no_closure,85,initial review routine-0 routine-5,1.01,1,0,0,0,0
+105,handover,12,late,1024,eRST,121,initial review routine-0 routine-5,1.644,1,0,0,0,0
+105,handover,12,late,1024,eRST_no_closure,85,initial review routine-0 routine-5,1.137,1,0,0,0,0
+105,handover,12,late,2048,eRST,121,initial review routine-0 routine-5,1.537,1,0,0,0,0
+105,handover,12,late,2048,eRST_no_closure,85,initial review routine-0 routine-5,0.996,1,0,0,0,0
+105,handover,12,corrected,256,eRST,155,amended review routine-0 routine-5,1.609,1,0,0,0,0
+105,handover,12,corrected,256,eRST_no_closure,131,amended review routine-0 routine-5,1.146,1,0,0,0,0
+105,handover,12,corrected,512,eRST,155,amended review routine-0 routine-5,1.739,1,0,0,0,0
+105,handover,12,corrected,512,eRST_no_closure,131,amended review routine-0 routine-5,1.057,1,0,0,0,0
+105,handover,12,corrected,1024,eRST,155,amended review routine-0 routine-5,1.573,1,0,0,0,0
+105,handover,12,corrected,1024,eRST_no_closure,131,amended review routine-0 routine-5,1.049,1,0,0,0,0
+105,handover,12,corrected,2048,eRST,155,amended review routine-0 routine-5,1.605,1,0,0,0,0
+105,handover,12,corrected,2048,eRST_no_closure,131,amended review routine-0 routine-5,1.058,1,0,0,0,0
+105,handover,12,current,256,eRST,238,amended quotation review review-observed routine-0 routine-9,3.124,1,0,0,0,0
+105,handover,12,current,256,eRST_no_closure,237,amended quotation review review-observed routine-0 routine-5 routine-9,2.159,1,0,0,0,0
+105,handover,12,current,512,eRST,370,amended quotation review review-observed routine-0 routine-2 routine-3 routine-4 routine-5 routine-6 routine-7 routine-9,3.296,1,0,0,0,0
+105,handover,12,current,512,eRST_no_closure,346,amended quotation review review-observed routine-0 routine-2 routine-3 routine-4 routine-5 routine-6 routine-7 routine-9,2.123,1,0,0,0,0
+105,handover,12,current,1024,eRST,370,amended quotation review review-observed routine-0 routine-2 routine-3 routine-4 routine-5 routine-6 routine-7 routine-9,3.096,1,0,0,0,0
+105,handover,12,current,1024,eRST_no_closure,346,amended quotation review review-observed routine-0 routine-2 routine-3 routine-4 routine-5 routine-6 routine-7 routine-9,2.043,1,0,0,0,0
+105,handover,12,current,2048,eRST,370,amended quotation review review-observed routine-0 routine-2 routine-3 routine-4 routine-5 routine-6 routine-7 routine-9,3.173,1,0,0,0,0
+105,handover,12,current,2048,eRST_no_closure,346,amended quotation review review-observed routine-0 routine-2 routine-3 routine-4 routine-5 routine-6 routine-7 routine-9,2.167,1,0,0,0,0
+105,handover,48,before,256,eRST,256,initial review routine-0 routine-14 routine-16 routine-29 routine-34 routine-40 routine-47 routine-5,3.602,1,0,0,0,0
+105,handover,48,before,256,eRST_no_closure,220,initial review routine-0 routine-14 routine-16 routine-29 routine-34 routine-40 routine-47 routine-5,2.015,1,0,0,0,0
+105,handover,48,before,512,eRST,256,initial review routine-0 routine-14 routine-16 routine-29 routine-34 routine-40 routine-47 routine-5,2.953,1,0,0,0,0
+105,handover,48,before,512,eRST_no_closure,220,initial review routine-0 routine-14 routine-16 routine-29 routine-34 routine-40 routine-47 routine-5,2.113,1,0,0,0,0
+105,handover,48,before,1024,eRST,256,initial review routine-0 routine-14 routine-16 routine-29 routine-34 routine-40 routine-47 routine-5,3.216,1,0,0,0,0
+105,handover,48,before,1024,eRST_no_closure,220,initial review routine-0 routine-14 routine-16 routine-29 routine-34 routine-40 routine-47 routine-5,2.126,1,0,0,0,0
+105,handover,48,before,2048,eRST,256,initial review routine-0 routine-14 routine-16 routine-29 routine-34 routine-40 routine-47 routine-5,3.379,1,0,0,0,0
+105,handover,48,before,2048,eRST_no_closure,220,initial review routine-0 routine-14 routine-16 routine-29 routine-34 routine-40 routine-47 routine-5,2.121,1,0,0,0,0
+105,handover,48,late,256,eRST,256,initial review routine-0 routine-14 routine-16 routine-29 routine-34 routine-40 routine-47 routine-5,3.412,1,0,0,0,0
+105,handover,48,late,256,eRST_no_closure,220,initial review routine-0 routine-14 routine-16 routine-29 routine-34 routine-40 routine-47 routine-5,2.117,1,0,0,0,0
+105,handover,48,late,512,eRST,256,initial review routine-0 routine-14 routine-16 routine-29 routine-34 routine-40 routine-47 routine-5,3.463,1,0,0,0,0
+105,handover,48,late,512,eRST_no_closure,220,initial review routine-0 routine-14 routine-16 routine-29 routine-34 routine-40 routine-47 routine-5,2.53,1,0,0,0,0
+105,handover,48,late,1024,eRST,256,initial review routine-0 routine-14 routine-16 routine-29 routine-34 routine-40 routine-47 routine-5,3.265,1,0,0,0,0
+105,handover,48,late,1024,eRST_no_closure,220,initial review routine-0 routine-14 routine-16 routine-29 routine-34 routine-40 routine-47 routine-5,2.265,1,0,0,0,0
+105,handover,48,late,2048,eRST,256,initial review routine-0 routine-14 routine-16 routine-29 routine-34 routine-40 routine-47 routine-5,3.144,1,0,0,0,0
+105,handover,48,late,2048,eRST_no_closure,220,initial review routine-0 routine-14 routine-16 routine-29 routine-34 routine-40 routine-47 routine-5,1.989,1,0,0,0,0
+105,handover,48,corrected,256,eRST,244,amended review routine-0 routine-16 routine-29 routine-40 routine-47 routine-5,2.998,1,0,0,0,0
+105,handover,48,corrected,256,eRST_no_closure,243,amended review routine-0 routine-16 routine-29 routine-34 routine-40 routine-47 routine-5,1.977,1,0,0,0,0
+105,handover,48,corrected,512,eRST,290,amended review routine-0 routine-14 routine-16 routine-29 routine-34 routine-40 routine-47 routine-5,2.829,1,0,0,0,0
+105,handover,48,corrected,512,eRST_no_closure,266,amended review routine-0 routine-14 routine-16 routine-29 routine-34 routine-40 routine-47 routine-5,1.897,1,0,0,0,0
+105,handover,48,corrected,1024,eRST,290,amended review routine-0 routine-14 routine-16 routine-29 routine-34 routine-40 routine-47 routine-5,2.927,1,0,0,0,0
+105,handover,48,corrected,1024,eRST_no_closure,266,amended review routine-0 routine-14 routine-16 routine-29 routine-34 routine-40 routine-47 routine-5,2.021,1,0,0,0,0
+105,handover,48,corrected,2048,eRST,290,amended review routine-0 routine-14 routine-16 routine-29 routine-34 routine-40 routine-47 routine-5,2.957,1,0,0,0,0
+105,handover,48,corrected,2048,eRST_no_closure,266,amended review routine-0 routine-14 routine-16 routine-29 routine-34 routine-40 routine-47 routine-5,2.094,1,0,0,0,0
+105,handover,48,current,256,eRST,238,amended quotation review review-observed routine-16 routine-40,9.676,1,0,0,0,0
+105,handover,48,current,256,eRST_no_closure,237,amended quotation review review-observed routine-16 routine-34 routine-40,6.906,1,0,0,0,0
+105,handover,48,current,512,eRST,505,amended quotation review review-observed routine-14 routine-16 routine-29 routine-3 routine-31 routine-32 routine-33 routine-34 routine-40 routine-43 routine-47 routine-5 routine-7 routine-9,15.697,1,0,0,0,0
+105,handover,48,current,512,eRST_no_closure,504,amended quotation review review-observed routine-0 routine-14 routine-16 routine-29 routine-3 routine-31 routine-32 routine-33 routine-34 routine-40 routine-43 routine-47 routine-5 routine-7 routine-9,54.899,1,0,0,0,0
+105,handover,48,current,1024,eRST,823,amended quotation review review-observed routine-0 routine-14 routine-16 routine-17 routine-2 routine-22 routine-23 routine-26 routine-29 routine-3 routine-30 routine-31 routine-32 routine-33 routine-34 routine-35 routine-37 routine-4 routine-40 routine-41 routine-43 routine-44 routine-45 routine-46 routine-47 routine-5 routine-6 routine-7 routine-9,11.571,1,0,0,0,0
+105,handover,48,current,1024,eRST_no_closure,799,amended quotation review review-observed routine-0 routine-14 routine-16 routine-17 routine-2 routine-22 routine-23 routine-26 routine-29 routine-3 routine-30 routine-31 routine-32 routine-33 routine-34 routine-35 routine-37 routine-4 routine-40 routine-41 routine-43 routine-44 routine-45 routine-46 routine-47 routine-5 routine-6 routine-7 routine-9,9.554,1,0,0,0,0
+105,handover,48,current,2048,eRST,823,amended quotation review review-observed routine-0 routine-14 routine-16 routine-17 routine-2 routine-22 routine-23 routine-26 routine-29 routine-3 routine-30 routine-31 routine-32 routine-33 routine-34 routine-35 routine-37 routine-4 routine-40 routine-41 routine-43 routine-44 routine-45 routine-46 routine-47 routine-5 routine-6 routine-7 routine-9,14.157,1,0,0,0,0
+105,handover,48,current,2048,eRST_no_closure,799,amended quotation review review-observed routine-0 routine-14 routine-16 routine-17 routine-2 routine-22 routine-23 routine-26 routine-29 routine-3 routine-30 routine-31 routine-32 routine-33 routine-34 routine-35 routine-37 routine-4 routine-40 routine-41 routine-43 routine-44 routine-45 routine-46 routine-47 routine-5 routine-6 routine-7 routine-9,9.64,1,0,0,0,0
+106,transport,12,before,256,eRST,161,initial review routine-10 routine-11 routine-2 routine-3,2.752,1,0,0,0,0
+106,transport,12,before,256,eRST_no_closure,125,initial review routine-10 routine-11 routine-2 routine-3,1.298,1,0,0,0,0
+106,transport,12,before,512,eRST,161,initial review routine-10 routine-11 routine-2 routine-3,1.932,1,0,0,0,0
+106,transport,12,before,512,eRST_no_closure,125,initial review routine-10 routine-11 routine-2 routine-3,1.266,1,0,0,0,0
+106,transport,12,before,1024,eRST,161,initial review routine-10 routine-11 routine-2 routine-3,1.917,1,0,0,0,0
+106,transport,12,before,1024,eRST_no_closure,125,initial review routine-10 routine-11 routine-2 routine-3,1.26,1,0,0,0,0
+106,transport,12,before,2048,eRST,161,initial review routine-10 routine-11 routine-2 routine-3,1.975,1,0,0,0,0
+106,transport,12,before,2048,eRST_no_closure,125,initial review routine-10 routine-11 routine-2 routine-3,1.272,1,0,0,0,0
+106,transport,12,late,256,eRST,161,initial review routine-10 routine-11 routine-2 routine-3,2.199,1,0,0,0,0
+106,transport,12,late,256,eRST_no_closure,125,initial review routine-10 routine-11 routine-2 routine-3,1.53,1,0,0,0,0
+106,transport,12,late,512,eRST,161,initial review routine-10 routine-11 routine-2 routine-3,3.584,1,0,0,0,0
+106,transport,12,late,512,eRST_no_closure,125,initial review routine-10 routine-11 routine-2 routine-3,1.355,1,0,0,0,0
+106,transport,12,late,1024,eRST,161,initial review routine-10 routine-11 routine-2 routine-3,1.946,1,0,0,0,0
+106,transport,12,late,1024,eRST_no_closure,125,initial review routine-10 routine-11 routine-2 routine-3,1.345,1,0,0,0,0
+106,transport,12,late,2048,eRST,161,initial review routine-10 routine-11 routine-2 routine-3,1.943,1,0,0,0,0
+106,transport,12,late,2048,eRST_no_closure,125,initial review routine-10 routine-11 routine-2 routine-3,1.281,1,0,0,0,0
+106,transport,12,corrected,256,eRST,195,amended review routine-10 routine-11 routine-2 routine-3,1.938,1,0,0,0,0
+106,transport,12,corrected,256,eRST_no_closure,171,amended review routine-10 routine-11 routine-2 routine-3,2.202,1,0,0,0,0
+106,transport,12,corrected,512,eRST,195,amended review routine-10 routine-11 routine-2 routine-3,3.339,1,0,0,0,0
+106,transport,12,corrected,512,eRST_no_closure,171,amended review routine-10 routine-11 routine-2 routine-3,2.096,1,0,0,0,0
+106,transport,12,corrected,1024,eRST,195,amended review routine-10 routine-11 routine-2 routine-3,2.179,1,0,0,0,0
+106,transport,12,corrected,1024,eRST_no_closure,171,amended review routine-10 routine-11 routine-2 routine-3,1.363,1,0,0,0,0
+106,transport,12,corrected,2048,eRST,195,amended review routine-10 routine-11 routine-2 routine-3,2.057,1,0,0,0,0
+106,transport,12,corrected,2048,eRST_no_closure,171,amended review routine-10 routine-11 routine-2 routine-3,1.252,1,0,0,0,0
+106,transport,12,current,256,eRST,238,amended quotation review review-observed routine-10 routine-3,3.621,1,0,0,0,0
+106,transport,12,current,256,eRST_no_closure,254,amended quotation review review-observed routine-10 routine-11 routine-3 routine-4,3.335,1,0,0,0,0
+106,transport,12,current,512,eRST,364,amended quotation review review-observed routine-1 routine-10 routine-11 routine-2 routine-3 routine-4 routine-6 routine-8,7.268,1,0,0,0,0
+106,transport,12,current,512,eRST_no_closure,340,amended quotation review review-observed routine-1 routine-10 routine-11 routine-2 routine-3 routine-4 routine-6 routine-8,2.303,1,0,0,0,0
+106,transport,12,current,1024,eRST,364,amended quotation review review-observed routine-1 routine-10 routine-11 routine-2 routine-3 routine-4 routine-6 routine-8,2.655,1,0,0,0,0
+106,transport,12,current,1024,eRST_no_closure,340,amended quotation review review-observed routine-1 routine-10 routine-11 routine-2 routine-3 routine-4 routine-6 routine-8,2.533,1,0,0,0,0
+106,transport,12,current,2048,eRST,364,amended quotation review review-observed routine-1 routine-10 routine-11 routine-2 routine-3 routine-4 routine-6 routine-8,4.289,1,0,0,0,0
+106,transport,12,current,2048,eRST_no_closure,340,amended quotation review review-observed routine-1 routine-10 routine-11 routine-2 routine-3 routine-4 routine-6 routine-8,2.345,1,0,0,0,0
+106,transport,48,before,256,eRST,250,initial review routine-10 routine-13 routine-17 routine-25 routine-28 routine-3 routine-30 routine-42,4.437,1,0,0,0,0
+106,transport,48,before,256,eRST_no_closure,234,initial review routine-10 routine-11 routine-13 routine-17 routine-25 routine-28 routine-3 routine-30 routine-42,2.88,1,0,0,0,0
+106,transport,48,before,512,eRST,339,initial review routine-10 routine-11 routine-13 routine-15 routine-17 routine-2 routine-25 routine-27 routine-28 routine-3 routine-30 routine-42,3.867,1,0,0,0,0
+106,transport,48,before,512,eRST_no_closure,303,initial review routine-10 routine-11 routine-13 routine-15 routine-17 routine-2 routine-25 routine-27 routine-28 routine-3 routine-30 routine-42,2.793,1,0,0,0,0
+106,transport,48,before,1024,eRST,339,initial review routine-10 routine-11 routine-13 routine-15 routine-17 routine-2 routine-25 routine-27 routine-28 routine-3 routine-30 routine-42,3.782,1,0,0,0,0
+106,transport,48,before,1024,eRST_no_closure,303,initial review routine-10 routine-11 routine-13 routine-15 routine-17 routine-2 routine-25 routine-27 routine-28 routine-3 routine-30 routine-42,2.565,1,0,0,0,0
+106,transport,48,before,2048,eRST,339,initial review routine-10 routine-11 routine-13 routine-15 routine-17 routine-2 routine-25 routine-27 routine-28 routine-3 routine-30 routine-42,3.632,1,0,0,0,0
+106,transport,48,before,2048,eRST_no_closure,303,initial review routine-10 routine-11 routine-13 routine-15 routine-17 routine-2 routine-25 routine-27 routine-28 routine-3 routine-30 routine-42,2.606,1,0,0,0,0
+106,transport,48,late,256,eRST,250,initial review routine-10 routine-13 routine-17 routine-25 routine-28 routine-3 routine-30 routine-42,3.364,1,0,0,0,0
+106,transport,48,late,256,eRST_no_closure,234,initial review routine-10 routine-11 routine-13 routine-17 routine-25 routine-28 routine-3 routine-30 routine-42,2.705,1,0,0,0,0
+106,transport,48,late,512,eRST,339,initial review routine-10 routine-11 routine-13 routine-15 routine-17 routine-2 routine-25 routine-27 routine-28 routine-3 routine-30 routine-42,3.733,1,0,0,0,0
+106,transport,48,late,512,eRST_no_closure,303,initial review routine-10 routine-11 routine-13 routine-15 routine-17 routine-2 routine-25 routine-27 routine-28 routine-3 routine-30 routine-42,2.613,1,0,0,0,0
+106,transport,48,late,1024,eRST,339,initial review routine-10 routine-11 routine-13 routine-15 routine-17 routine-2 routine-25 routine-27 routine-28 routine-3 routine-30 routine-42,4.999,1,0,0,0,0
+106,transport,48,late,1024,eRST_no_closure,303,initial review routine-10 routine-11 routine-13 routine-15 routine-17 routine-2 routine-25 routine-27 routine-28 routine-3 routine-30 routine-42,2.825,1,0,0,0,0
+106,transport,48,late,2048,eRST,339,initial review routine-10 routine-11 routine-13 routine-15 routine-17 routine-2 routine-25 routine-27 routine-28 routine-3 routine-30 routine-42,3.9,1,0,0,0,0
+106,transport,48,late,2048,eRST_no_closure,303,initial review routine-10 routine-11 routine-13 routine-15 routine-17 routine-2 routine-25 routine-27 routine-28 routine-3 routine-30 routine-42,2.649,1,0,0,0,0
+106,transport,48,corrected,256,eRST,241,amended review routine-13 routine-17 routine-2 routine-25 routine-3 routine-42,3.516,1,0,0,0,0
+106,transport,48,corrected,256,eRST_no_closure,240,amended review routine-13 routine-17 routine-2 routine-25 routine-3 routine-30 routine-42,2.564,1,0,0,0,0
+106,transport,48,corrected,512,eRST,373,amended review routine-10 routine-11 routine-13 routine-15 routine-17 routine-2 routine-25 routine-27 routine-28 routine-3 routine-30 routine-42,3.748,1,0,0,0,0
+106,transport,48,corrected,512,eRST_no_closure,349,amended review routine-10 routine-11 routine-13 routine-15 routine-17 routine-2 routine-25 routine-27 routine-28 routine-3 routine-30 routine-42,2.797,1,0,0,0,0
+106,transport,48,corrected,1024,eRST,373,amended review routine-10 routine-11 routine-13 routine-15 routine-17 routine-2 routine-25 routine-27 routine-28 routine-3 routine-30 routine-42,4.454,1,0,0,0,0
+106,transport,48,corrected,1024,eRST_no_closure,349,amended review routine-10 routine-11 routine-13 routine-15 routine-17 routine-2 routine-25 routine-27 routine-28 routine-3 routine-30 routine-42,3.05,1,0,0,0,0
+106,transport,48,corrected,2048,eRST,373,amended review routine-10 routine-11 routine-13 routine-15 routine-17 routine-2 routine-25 routine-27 routine-28 routine-3 routine-30 routine-42,4.033,1,0,0,0,0
+106,transport,48,corrected,2048,eRST_no_closure,349,amended review routine-10 routine-11 routine-13 routine-15 routine-17 routine-2 routine-25 routine-27 routine-28 routine-3 routine-30 routine-42,3.034,1,0,0,0,0
+106,transport,48,current,256,eRST,238,amended quotation review review-observed routine-13 routine-17,10.247,1,0,0,0,0
+106,transport,48,current,256,eRST_no_closure,254,amended quotation review review-observed routine-11 routine-13 routine-17 routine-3,10.571,1,0,0,0,0
+106,transport,48,current,512,eRST,493,amended quotation review review-observed routine-1 routine-11 routine-13 routine-14 routine-16 routine-17 routine-18 routine-2 routine-20 routine-28 routine-3 routine-31 routine-37 routine-4,21.299,1,0,0,0,0
+106,transport,48,current,512,eRST_no_closure,512,amended quotation review review-observed routine-1 routine-11 routine-13 routine-14 routine-16 routine-17 routine-18 routine-2 routine-20 routine-26 routine-28 routine-3 routine-31 routine-37 routine-4 routine-8,12.049,1,0,0,0,0
+106,transport,48,current,1024,eRST,963,amended quotation review review-observed routine-1 routine-10 routine-11 routine-12 routine-13 routine-14 routine-15 routine-16 routine-17 routine-18 routine-2 routine-20 routine-21 routine-22 routine-23 routine-24 routine-25 routine-26 routine-27 routine-28 routine-3 routine-30 routine-31 routine-33 routine-34 routine-35 routine-37 routine-39 routine-4 routine-40 routine-42 routine-43 routine-45 routine-47 routine-6 routine-8,16.779,1,0,0,0,0
+106,transport,48,current,1024,eRST_no_closure,939,amended quotation review review-observed routine-1 routine-10 routine-11 routine-12 routine-13 routine-14 routine-15 routine-16 routine-17 routine-18 routine-2 routine-20 routine-21 routine-22 routine-23 routine-24 routine-25 routine-26 routine-27 routine-28 routine-3 routine-30 routine-31 routine-33 routine-34 routine-35 routine-37 routine-39 routine-4 routine-40 routine-42 routine-43 routine-45 routine-47 routine-6 routine-8,14.186,1,0,0,0,0
+106,transport,48,current,2048,eRST,963,amended quotation review review-observed routine-1 routine-10 routine-11 routine-12 routine-13 routine-14 routine-15 routine-16 routine-17 routine-18 routine-2 routine-20 routine-21 routine-22 routine-23 routine-24 routine-25 routine-26 routine-27 routine-28 routine-3 routine-30 routine-31 routine-33 routine-34 routine-35 routine-37 routine-39 routine-4 routine-40 routine-42 routine-43 routine-45 routine-47 routine-6 routine-8,17.67,1,0,0,0,0
+106,transport,48,current,2048,eRST_no_closure,939,amended quotation review review-observed routine-1 routine-10 routine-11 routine-12 routine-13 routine-14 routine-15 routine-16 routine-17 routine-18 routine-2 routine-20 routine-21 routine-22 routine-23 routine-24 routine-25 routine-26 routine-27 routine-28 routine-3 routine-30 routine-31 routine-33 routine-34 routine-35 routine-37 routine-39 routine-4 routine-40 routine-42 routine-43 routine-45 routine-47 routine-6 routine-8,13.1,1,0,0,0,0
+107,handover,12,before,256,eRST,118,initial review routine-10 routine-3,2.383,1,0,0,0,0
+107,handover,12,before,256,eRST_no_closure,82,initial review routine-10 routine-3,1.127,1,0,0,0,0
+107,handover,12,before,512,eRST,118,initial review routine-10 routine-3,1.598,1,0,0,0,0
+107,handover,12,before,512,eRST_no_closure,82,initial review routine-10 routine-3,1.23,1,0,0,0,0
+107,handover,12,before,1024,eRST,118,initial review routine-10 routine-3,1.574,1,0,0,0,0
+107,handover,12,before,1024,eRST_no_closure,82,initial review routine-10 routine-3,1.242,1,0,0,0,0
+107,handover,12,before,2048,eRST,118,initial review routine-10 routine-3,2.678,1,0,0,0,0
+107,handover,12,before,2048,eRST_no_closure,82,initial review routine-10 routine-3,1.748,1,0,0,0,0
+107,handover,12,late,256,eRST,138,initial review routine-10 routine-3 routine-5,2.559,1,0,0,0,0
+107,handover,12,late,256,eRST_no_closure,102,initial review routine-10 routine-3 routine-5,1.899,1,0,0,0,0
+107,handover,12,late,512,eRST,138,initial review routine-10 routine-3 routine-5,2.823,1,0,0,0,0
+107,handover,12,late,512,eRST_no_closure,102,initial review routine-10 routine-3 routine-5,1.644,1,0,0,0,0
+107,handover,12,late,1024,eRST,138,initial review routine-10 routine-3 routine-5,2.663,1,0,0,0,0
+107,handover,12,late,1024,eRST_no_closure,102,initial review routine-10 routine-3 routine-5,2.248,1,0,0,0,0
+107,handover,12,late,2048,eRST,138,initial review routine-10 routine-3 routine-5,3.452,1,0,0,0,0
+107,handover,12,late,2048,eRST_no_closure,102,initial review routine-10 routine-3 routine-5,2.215,1,0,0,0,0
+107,handover,12,corrected,256,eRST,172,amended review routine-10 routine-3 routine-5,3.437,1,0,0,0,0
+107,handover,12,corrected,256,eRST_no_closure,148,amended review routine-10 routine-3 routine-5,1.273,1,0,0,0,0
+107,handover,12,corrected,512,eRST,172,amended review routine-10 routine-3 routine-5,1.803,1,0,0,0,0
+107,handover,12,corrected,512,eRST_no_closure,148,amended review routine-10 routine-3 routine-5,1.566,1,0,0,0,0
+107,handover,12,corrected,1024,eRST,172,amended review routine-10 routine-3 routine-5,2.06,1,0,0,0,0
+107,handover,12,corrected,1024,eRST_no_closure,148,amended review routine-10 routine-3 routine-5,1.241,1,0,0,0,0
+107,handover,12,corrected,2048,eRST,172,amended review routine-10 routine-3 routine-5,1.819,1,0,0,0,0
+107,handover,12,corrected,2048,eRST_no_closure,148,amended review routine-10 routine-3 routine-5,1.227,1,0,0,0,0
+107,handover,12,current,256,eRST,238,amended quotation review review-observed routine-10 routine-3,3.346,1,0,0,0,0
+107,handover,12,current,256,eRST_no_closure,237,amended quotation review review-observed routine-10 routine-3 routine-6,2.467,1,0,0,0,0
+107,handover,12,current,512,eRST,410,amended quotation review review-observed routine-1 routine-10 routine-11 routine-2 routine-3 routine-4 routine-5 routine-6 routine-7 routine-8,3.876,1,0,0,0,0
+107,handover,12,current,512,eRST_no_closure,386,amended quotation review review-observed routine-1 routine-10 routine-11 routine-2 routine-3 routine-4 routine-5 routine-6 routine-7 routine-8,2.588,1,0,0,0,0
+107,handover,12,current,1024,eRST,410,amended quotation review review-observed routine-1 routine-10 routine-11 routine-2 routine-3 routine-4 routine-5 routine-6 routine-7 routine-8,3.698,1,0,0,0,0
+107,handover,12,current,1024,eRST_no_closure,386,amended quotation review review-observed routine-1 routine-10 routine-11 routine-2 routine-3 routine-4 routine-5 routine-6 routine-7 routine-8,2.569,1,0,0,0,0
+107,handover,12,current,2048,eRST,410,amended quotation review review-observed routine-1 routine-10 routine-11 routine-2 routine-3 routine-4 routine-5 routine-6 routine-7 routine-8,3.702,1,0,0,0,0
+107,handover,12,current,2048,eRST_no_closure,386,amended quotation review review-observed routine-1 routine-10 routine-11 routine-2 routine-3 routine-4 routine-5 routine-6 routine-7 routine-8,2.775,1,0,0,0,0
+107,handover,48,before,256,eRST,250,initial review routine-10 routine-13 routine-14 routine-16 routine-20 routine-26 routine-3 routine-41,3.917,1,0,0,0,0
+107,handover,48,before,256,eRST_no_closure,254,initial review routine-10 routine-12 routine-13 routine-14 routine-16 routine-18 routine-20 routine-26 routine-3 routine-41,2.46,1,0,0,0,0
+107,handover,48,before,512,eRST,290,initial review routine-10 routine-12 routine-13 routine-14 routine-16 routine-18 routine-20 routine-26 routine-3 routine-41,3.442,1,0,0,0,0
+107,handover,48,before,512,eRST_no_closure,254,initial review routine-10 routine-12 routine-13 routine-14 routine-16 routine-18 routine-20 routine-26 routine-3 routine-41,2.462,1,0,0,0,0
+107,handover,48,before,1024,eRST,290,initial review routine-10 routine-12 routine-13 routine-14 routine-16 routine-18 routine-20 routine-26 routine-3 routine-41,3.376,1,0,0,0,0
+107,handover,48,before,1024,eRST_no_closure,254,initial review routine-10 routine-12 routine-13 routine-14 routine-16 routine-18 routine-20 routine-26 routine-3 routine-41,2.358,1,0,0,0,0
+107,handover,48,before,2048,eRST,290,initial review routine-10 routine-12 routine-13 routine-14 routine-16 routine-18 routine-20 routine-26 routine-3 routine-41,3.643,1,0,0,0,0
+107,handover,48,before,2048,eRST_no_closure,254,initial review routine-10 routine-12 routine-13 routine-14 routine-16 routine-18 routine-20 routine-26 routine-3 routine-41,2.899,1,0,0,0,0
+107,handover,48,late,256,eRST,253,initial review routine-10 routine-13 routine-14 routine-16 routine-20 routine-26 routine-3 routine-40,3.874,1,0,0,0,0
+107,handover,48,late,256,eRST_no_closure,237,initial review routine-10 routine-13 routine-14 routine-16 routine-18 routine-20 routine-26 routine-3 routine-40,2.715,1,0,0,0,0
+107,handover,48,late,512,eRST,333,initial review routine-10 routine-12 routine-13 routine-14 routine-16 routine-18 routine-20 routine-26 routine-3 routine-40 routine-41 routine-5,3.707,1,0,0,0,0
+107,handover,48,late,512,eRST_no_closure,297,initial review routine-10 routine-12 routine-13 routine-14 routine-16 routine-18 routine-20 routine-26 routine-3 routine-40 routine-41 routine-5,2.658,1,0,0,0,0
+107,handover,48,late,1024,eRST,333,initial review routine-10 routine-12 routine-13 routine-14 routine-16 routine-18 routine-20 routine-26 routine-3 routine-40 routine-41 routine-5,3.655,1,0,0,0,0
+107,handover,48,late,1024,eRST_no_closure,297,initial review routine-10 routine-12 routine-13 routine-14 routine-16 routine-18 routine-20 routine-26 routine-3 routine-40 routine-41 routine-5,2.602,1,0,0,0,0
+107,handover,48,late,2048,eRST,333,initial review routine-10 routine-12 routine-13 routine-14 routine-16 routine-18 routine-20 routine-26 routine-3 routine-40 routine-41 routine-5,3.776,1,0,0,0,0
+107,handover,48,late,2048,eRST_no_closure,297,initial review routine-10 routine-12 routine-13 routine-14 routine-16 routine-18 routine-20 routine-26 routine-3 routine-40 routine-41 routine-5,2.592,1,0,0,0,0
+107,handover,48,corrected,256,eRST,244,amended review routine-10 routine-13 routine-14 routine-20 routine-26 routine-3,3.733,1,0,0,0,0
+107,handover,48,corrected,256,eRST_no_closure,243,amended review routine-10 routine-13 routine-14 routine-20 routine-26 routine-3 routine-40,2.65,1,0,0,0,0
+107,handover,48,corrected,512,eRST,367,amended review routine-10 routine-12 routine-13 routine-14 routine-16 routine-18 routine-20 routine-26 routine-3 routine-40 routine-41 routine-5,5.185,1,0,0,0,0
+107,handover,48,corrected,512,eRST_no_closure,343,amended review routine-10 routine-12 routine-13 routine-14 routine-16 routine-18 routine-20 routine-26 routine-3 routine-40 routine-41 routine-5,3.315,1,0,0,0,0
+107,handover,48,corrected,1024,eRST,367,amended review routine-10 routine-12 routine-13 routine-14 routine-16 routine-18 routine-20 routine-26 routine-3 routine-40 routine-41 routine-5,4.001,1,0,0,0,0
+107,handover,48,corrected,1024,eRST_no_closure,343,amended review routine-10 routine-12 routine-13 routine-14 routine-16 routine-18 routine-20 routine-26 routine-3 routine-40 routine-41 routine-5,2.713,1,0,0,0,0
+107,handover,48,corrected,2048,eRST,367,amended review routine-10 routine-12 routine-13 routine-14 routine-16 routine-18 routine-20 routine-26 routine-3 routine-40 routine-41 routine-5,3.839,1,0,0,0,0
+107,handover,48,corrected,2048,eRST_no_closure,343,amended review routine-10 routine-12 routine-13 routine-14 routine-16 routine-18 routine-20 routine-26 routine-3 routine-40 routine-41 routine-5,2.682,1,0,0,0,0
+107,handover,48,current,256,eRST,238,amended quotation review routine-13 routine-3 routine-40,11.551,1,0,0,0,0
+107,handover,48,current,256,eRST_no_closure,237,amended quotation review routine-13 routine-20 routine-3 routine-40,12.278,1,0,0,0,0
+107,handover,48,current,512,eRST,502,amended quotation review routine-12 routine-13 routine-14 routine-15 routine-16 routine-18 routine-20 routine-23 routine-26 routine-3 routine-36 routine-4 routine-40 routine-41 routine-6,15.587,1,0,0,0,0
+107,handover,48,current,512,eRST_no_closure,498,amended quotation review routine-12 routine-13 routine-14 routine-15 routine-16 routine-18 routine-20 routine-23 routine-26 routine-3 routine-36 routine-4 routine-40 routine-41 routine-5 routine-6,17.585,1,0,0,0,0
+107,handover,48,current,1024,eRST,966,amended quotation review routine-1 routine-10 routine-11 routine-12 routine-13 routine-14 routine-15 routine-16 routine-17 routine-18 routine-19 routine-2 routine-20 routine-21 routine-22 routine-23 routine-25 routine-26 routine-27 routine-28 routine-3 routine-30 routine-31 routine-33 routine-34 routine-36 routine-37 routine-39 routine-4 routine-40 routine-41 routine-43 routine-44 routine-5 routine-6 routine-7 routine-8,17.804,1,0,0,0,0
+107,handover,48,current,1024,eRST_no_closure,942,amended quotation review routine-1 routine-10 routine-11 routine-12 routine-13 routine-14 routine-15 routine-16 routine-17 routine-18 routine-19 routine-2 routine-20 routine-21 routine-22 routine-23 routine-25 routine-26 routine-27 routine-28 routine-3 routine-30 routine-31 routine-33 routine-34 routine-36 routine-37 routine-39 routine-4 routine-40 routine-41 routine-43 routine-44 routine-5 routine-6 routine-7 routine-8,15.97,1,0,0,0,0
+107,handover,48,current,2048,eRST,966,amended quotation review routine-1 routine-10 routine-11 routine-12 routine-13 routine-14 routine-15 routine-16 routine-17 routine-18 routine-19 routine-2 routine-20 routine-21 routine-22 routine-23 routine-25 routine-26 routine-27 routine-28 routine-3 routine-30 routine-31 routine-33 routine-34 routine-36 routine-37 routine-39 routine-4 routine-40 routine-41 routine-43 routine-44 routine-5 routine-6 routine-7 routine-8,23.277,1,0,0,0,0
+107,handover,48,current,2048,eRST_no_closure,942,amended quotation review routine-1 routine-10 routine-11 routine-12 routine-13 routine-14 routine-15 routine-16 routine-17 routine-18 routine-19 routine-2 routine-20 routine-21 routine-22 routine-23 routine-25 routine-26 routine-27 routine-28 routine-3 routine-30 routine-31 routine-33 routine-34 routine-36 routine-37 routine-39 routine-4 routine-40 routine-41 routine-43 routine-44 routine-5 routine-6 routine-7 routine-8,19.195,1,0,0,0,0

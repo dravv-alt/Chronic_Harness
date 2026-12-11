@@ -1,0 +1,18 @@
+Initialized carememory Embedder: onnx:CUDAExecutionProvider
+Internal + HA-01/02 parity artifacts written to C:\Users\bhavv\OneDrive\Desktop\Dravvya(4th Sem)\Projects\ChronicDiseaseHarness\carememory\results\v3_campaign_2026-12-10\v3\parity in 4.3s
+    [MAB] GPU batch 74/74 (4813 vectors)
+  [MAB] encoded 4715 unique texts on onnx:CUDAExecutionProvider in 4.7s
+  [MAB] evaluated 2400 queries in 42.0s
+    [LongMemEval-S] GPU batch 500/3003 (32000 vectors)
+    [LongMemEval-S] GPU batch 1000/3003 (64000 vectors)
+    [LongMemEval-S] GPU batch 1500/3003 (96000 vectors)
+    [LongMemEval-S] GPU batch 2000/3003 (128000 vectors)
+    [LongMemEval-S] GPU batch 2500/3003 (160000 vectors)
+    [LongMemEval-S] GPU batch 3000/3003 (192000 vectors)
+    [LongMemEval-S] GPU batch 3003/3003 (192169 vectors)
+  [LongMemEval-S] encoded 192169 unique texts on onnx:CUDAExecutionProvider in 213.9s
+  [LongMemEval-S] evaluated 6000 queries in 322.8s
+    [LoCoMo] GPU batch 123/123 (7847 vectors)
+  [LoCoMo] encoded 7847 unique texts on onnx:CUDAExecutionProvider in 5.9s
+  [LoCoMo] evaluated 23748 queries in 1097.5s
+Public parity artifacts written to C:\Users\bhavv\OneDrive\Desktop\Dravvya(4th Sem)\Projects\ChronicDiseaseHarness\carememory\results\v3_campaign_2026-12-10\v3\parity\public-memory\analysis in 1702.8s

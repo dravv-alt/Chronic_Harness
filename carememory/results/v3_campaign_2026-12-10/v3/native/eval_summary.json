@@ -1,0 +1,1191 @@
+{
+  "budget": 700,
+  "dev_seeds": [
+    100,
+    101,
+    102,
+    103,
+    104
+  ],
+  "dev_summary": {
+    "access": {
+      "leakage_rate": 0.0,
+      "over_restriction_rate": 0.0,
+      "stub_presence_rate": 1.0
+    },
+    "auditability": {
+      "chain_verified_rate": 1.0,
+      "who_what_why_rate": 1.0
+    },
+    "compression_curve": [
+      {
+        "budget": 120,
+        "bundle_hit": 0,
+        "compression_ratio": 0.0944,
+        "elided_count": 5,
+        "full_history_tokens": 975,
+        "used_tokens": 92
+      },
+      {
+        "budget": 220,
+        "bundle_hit": 0,
+        "compression_ratio": 0.2103,
+        "elided_count": 3,
+        "full_history_tokens": 975,
+        "used_tokens": 205
+      },
+      {
+        "budget": 400,
+        "bundle_hit": 1,
+        "compression_ratio": 0.4072,
+        "elided_count": 2,
+        "full_history_tokens": 975,
+        "used_tokens": 397
+      },
+      {
+        "budget": 700,
+        "bundle_hit": 1,
+        "compression_ratio": 0.479,
+        "elided_count": 0,
+        "full_history_tokens": 975,
+        "used_tokens": 467
+      },
+      {
+        "budget": 1200,
+        "bundle_hit": 1,
+        "compression_ratio": 0.479,
+        "elided_count": 0,
+        "full_history_tokens": 975,
+        "used_tokens": 467
+      }
+    ],
+    "conflicts": {
+      "recall_ci": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "silent_persistence_rate": 0.0
+    },
+    "deletion": {
+      "hashes_intact_rate": 1.0,
+      "max_residual_hits": 0,
+      "verifier_pass_rate": 1.0
+    },
+    "fidelity": {
+      "B1_chunked_rag": {
+        "bundle_rate_ci": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "decision_acc_ci": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "mean_tokens": 534.6
+      },
+      "B2_rolling_summary": {
+        "bundle_rate_ci": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "decision_acc_ci": [
+          0.6667,
+          0.6667,
+          0.6667
+        ],
+        "mean_tokens": 401.27
+      },
+      "B3_filtered_recency": {
+        "bundle_rate_ci": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "decision_acc_ci": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "mean_tokens": 524.33
+      },
+      "eRST": {
+        "bundle_rate_ci": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "decision_acc_ci": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "mean_tokens": 549.07
+      },
+      "eRST_no_closure": {
+        "bundle_rate_ci": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "decision_acc_ci": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "mean_tokens": 513.73
+      }
+    },
+    "n_seeds": 5,
+    "paired_tests": {
+      "eRST_vs_B1_bundle": {
+        "n_discordant": 0,
+        "p_value": 1.0,
+        "ties": 5,
+        "wins_a": 0,
+        "wins_b": 0
+      },
+      "eRST_vs_B3_bundle": {
+        "n_discordant": 0,
+        "p_value": 1.0,
+        "ties": 5,
+        "wins_a": 0,
+        "wins_b": 0
+      },
+      "eRST_vs_B3_decision": {
+        "n_discordant": 0,
+        "p_value": 1.0,
+        "ties": 5,
+        "wins_a": 0,
+        "wins_b": 0
+      }
+    },
+    "rejected_events_mean": 0.0,
+    "revision": {
+      "eRST_acc_ci": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "eRST_stale_rate": 0.0
+    }
+  },
+  "embed_backend": "auto",
+  "extractor_ablation": {
+    "oracle": {
+      "access": {
+        "leakage_rate": 0.0,
+        "over_restriction_rate": 0.0,
+        "stub_presence_rate": 1.0
+      },
+      "auditability": {
+        "chain_verified_rate": 1.0,
+        "who_what_why_rate": 1.0
+      },
+      "compression_curve": [
+        {
+          "budget": 120,
+          "bundle_hit": 0,
+          "compression_ratio": 0.1232,
+          "elided_count": 3,
+          "full_history_tokens": 974,
+          "used_tokens": 120
+        },
+        {
+          "budget": 220,
+          "bundle_hit": 0,
+          "compression_ratio": 0.2094,
+          "elided_count": 2,
+          "full_history_tokens": 974,
+          "used_tokens": 204
+        },
+        {
+          "budget": 400,
+          "bundle_hit": 1,
+          "compression_ratio": 0.4066,
+          "elided_count": 1,
+          "full_history_tokens": 974,
+          "used_tokens": 396
+        },
+        {
+          "budget": 700,
+          "bundle_hit": 1,
+          "compression_ratio": 0.4363,
+          "elided_count": 0,
+          "full_history_tokens": 974,
+          "used_tokens": 425
+        },
+        {
+          "budget": 1200,
+          "bundle_hit": 1,
+          "compression_ratio": 0.4363,
+          "elided_count": 0,
+          "full_history_tokens": 974,
+          "used_tokens": 425
+        }
+      ],
+      "conflicts": {
+        "recall_ci": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "silent_persistence_rate": 0.0
+      },
+      "deletion": {
+        "hashes_intact_rate": 1.0,
+        "max_residual_hits": 0,
+        "verifier_pass_rate": 1.0
+      },
+      "fidelity": {
+        "B1_chunked_rag": {
+          "bundle_rate_ci": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "decision_acc_ci": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "mean_tokens": 578.4
+        },
+        "B2_rolling_summary": {
+          "bundle_rate_ci": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "decision_acc_ci": [
+            0.6667,
+            0.6667,
+            0.6667
+          ],
+          "mean_tokens": 432.67
+        },
+        "B3_filtered_recency": {
+          "bundle_rate_ci": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "decision_acc_ci": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "mean_tokens": 569.2
+        },
+        "eRST": {
+          "bundle_rate_ci": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "decision_acc_ci": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "mean_tokens": 548.87
+        },
+        "eRST_no_closure": {
+          "bundle_rate_ci": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "decision_acc_ci": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "mean_tokens": 513.53
+        }
+      },
+      "n_seeds": 5,
+      "paired_tests": {
+        "eRST_vs_B1_bundle": {
+          "n_discordant": 0,
+          "p_value": 1.0,
+          "ties": 5,
+          "wins_a": 0,
+          "wins_b": 0
+        },
+        "eRST_vs_B3_bundle": {
+          "n_discordant": 0,
+          "p_value": 1.0,
+          "ties": 5,
+          "wins_a": 0,
+          "wins_b": 0
+        },
+        "eRST_vs_B3_decision": {
+          "n_discordant": 0,
+          "p_value": 1.0,
+          "ties": 5,
+          "wins_a": 0,
+          "wins_b": 0
+        }
+      },
+      "rejected_events_mean": 0.0,
+      "revision": {
+        "eRST_acc_ci": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "eRST_stale_rate": 0.0
+      }
+    },
+    "rules": {
+      "access": {
+        "leakage_rate": 0.0,
+        "over_restriction_rate": 0.0,
+        "stub_presence_rate": 1.0
+      },
+      "auditability": {
+        "chain_verified_rate": 1.0,
+        "who_what_why_rate": 1.0
+      },
+      "compression_curve": [
+        {
+          "budget": 120,
+          "bundle_hit": 0,
+          "compression_ratio": 0.1399,
+          "elided_count": 4,
+          "full_history_tokens": 829,
+          "used_tokens": 116
+        },
+        {
+          "budget": 220,
+          "bundle_hit": 0,
+          "compression_ratio": 0.2557,
+          "elided_count": 2,
+          "full_history_tokens": 829,
+          "used_tokens": 212
+        },
+        {
+          "budget": 400,
+          "bundle_hit": 1,
+          "compression_ratio": 0.4475,
+          "elided_count": 1,
+          "full_history_tokens": 829,
+          "used_tokens": 371
+        },
+        {
+          "budget": 700,
+          "bundle_hit": 1,
+          "compression_ratio": 0.5042,
+          "elided_count": 0,
+          "full_history_tokens": 829,
+          "used_tokens": 418
+        },
+        {
+          "budget": 1200,
+          "bundle_hit": 1,
+          "compression_ratio": 0.5042,
+          "elided_count": 0,
+          "full_history_tokens": 829,
+          "used_tokens": 418
+        }
+      ],
+      "conflicts": {
+        "recall_ci": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "silent_persistence_rate": 0.0
+      },
+      "deletion": {
+        "hashes_intact_rate": 1.0,
+        "max_residual_hits": 0,
+        "verifier_pass_rate": 1.0
+      },
+      "fidelity": {
+        "B1_chunked_rag": {
+          "bundle_rate_ci": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "decision_acc_ci": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "mean_tokens": 552.8
+        },
+        "B2_rolling_summary": {
+          "bundle_rate_ci": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "decision_acc_ci": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "mean_tokens": 419.33
+        },
+        "B3_filtered_recency": {
+          "bundle_rate_ci": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "decision_acc_ci": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "mean_tokens": 547.73
+        },
+        "eRST": {
+          "bundle_rate_ci": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "decision_acc_ci": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "mean_tokens": 508.13
+        },
+        "eRST_no_closure": {
+          "bundle_rate_ci": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "decision_acc_ci": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "mean_tokens": 449.06
+        }
+      },
+      "n_seeds": 5,
+      "paired_tests": {
+        "eRST_vs_B1_bundle": {
+          "n_discordant": 0,
+          "p_value": 1.0,
+          "ties": 5,
+          "wins_a": 0,
+          "wins_b": 0
+        },
+        "eRST_vs_B3_bundle": {
+          "n_discordant": 0,
+          "p_value": 1.0,
+          "ties": 5,
+          "wins_a": 0,
+          "wins_b": 0
+        },
+        "eRST_vs_B3_decision": {
+          "n_discordant": 0,
+          "p_value": 1.0,
+          "ties": 5,
+          "wins_a": 0,
+          "wins_b": 0
+        }
+      },
+      "rejected_events_mean": 0.0,
+      "revision": {
+        "eRST_acc_ci": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "eRST_stale_rate": 0.0
+      }
+    },
+    "slm": {
+      "access": {
+        "leakage_rate": 0.0,
+        "over_restriction_rate": 0.0,
+        "stub_presence_rate": 1.0
+      },
+      "auditability": {
+        "chain_verified_rate": 1.0,
+        "who_what_why_rate": 1.0
+      },
+      "compression_curve": [
+        {
+          "budget": 120,
+          "bundle_hit": 0,
+          "compression_ratio": 0.1224,
+          "elided_count": 3,
+          "full_history_tokens": 784,
+          "used_tokens": 96
+        },
+        {
+          "budget": 220,
+          "bundle_hit": 1,
+          "compression_ratio": 0.264,
+          "elided_count": 3,
+          "full_history_tokens": 784,
+          "used_tokens": 207
+        },
+        {
+          "budget": 400,
+          "bundle_hit": 1,
+          "compression_ratio": 0.4286,
+          "elided_count": 0,
+          "full_history_tokens": 784,
+          "used_tokens": 336
+        },
+        {
+          "budget": 700,
+          "bundle_hit": 1,
+          "compression_ratio": 0.4286,
+          "elided_count": 0,
+          "full_history_tokens": 784,
+          "used_tokens": 336
+        },
+        {
+          "budget": 1200,
+          "bundle_hit": 1,
+          "compression_ratio": 0.4286,
+          "elided_count": 0,
+          "full_history_tokens": 784,
+          "used_tokens": 336
+        }
+      ],
+      "conflicts": {
+        "recall_ci": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "silent_persistence_rate": 0.0
+      },
+      "deletion": {
+        "hashes_intact_rate": 1.0,
+        "max_residual_hits": 0,
+        "verifier_pass_rate": 1.0
+      },
+      "fidelity": {
+        "B1_chunked_rag": {
+          "bundle_rate_ci": [
+            0.8667,
+            0.7334,
+            1.0
+          ],
+          "decision_acc_ci": [
+            0.8667,
+            0.7334,
+            1.0
+          ],
+          "mean_tokens": 535.07
+        },
+        "B2_rolling_summary": {
+          "bundle_rate_ci": [
+            0.8667,
+            0.7334,
+            1.0
+          ],
+          "decision_acc_ci": [
+            0.8667,
+            0.7334,
+            1.0
+          ],
+          "mean_tokens": 414.73
+        },
+        "B3_filtered_recency": {
+          "bundle_rate_ci": [
+            0.8667,
+            0.7334,
+            1.0
+          ],
+          "decision_acc_ci": [
+            0.8667,
+            0.7334,
+            1.0
+          ],
+          "mean_tokens": 530.93
+        },
+        "eRST": {
+          "bundle_rate_ci": [
+            0.8667,
+            0.7334,
+            1.0
+          ],
+          "decision_acc_ci": [
+            0.8667,
+            0.7334,
+            1.0
+          ],
+          "mean_tokens": 484.93
+        },
+        "eRST_no_closure": {
+          "bundle_rate_ci": [
+            0.8667,
+            0.7334,
+            1.0
+          ],
+          "decision_acc_ci": [
+            0.8667,
+            0.7334,
+            1.0
+          ],
+          "mean_tokens": 435.2
+        }
+      },
+      "n_seeds": 5,
+      "paired_tests": {
+        "eRST_vs_B1_bundle": {
+          "n_discordant": 0,
+          "p_value": 1.0,
+          "ties": 5,
+          "wins_a": 0,
+          "wins_b": 0
+        },
+        "eRST_vs_B3_bundle": {
+          "n_discordant": 0,
+          "p_value": 1.0,
+          "ties": 5,
+          "wins_a": 0,
+          "wins_b": 0
+        },
+        "eRST_vs_B3_decision": {
+          "n_discordant": 0,
+          "p_value": 1.0,
+          "ties": 5,
+          "wins_a": 0,
+          "wins_b": 0
+        }
+      },
+      "rejected_events_mean": 0.4,
+      "revision": {
+        "eRST_acc_ci": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "eRST_stale_rate": 0.0
+      }
+    }
+  },
+  "freeze_sha256": "49d91b356cd16a12b5126043bdfbca532c5bec90859ad033f0a1f8a412ef99e2",
+  "freeze_verified_post_run": true,
+  "noise_scales": [
+    0,
+    10,
+    100
+  ],
+  "sealed_noise_sweep": {
+    "0x": {
+      "access": {
+        "leakage_rate": 0.0,
+        "over_restriction_rate": 0.0,
+        "stub_presence_rate": 1.0
+      },
+      "auditability": {
+        "chain_verified_rate": 1.0,
+        "who_what_why_rate": 1.0
+      },
+      "compression_curve": [
+        {
+          "budget": 120,
+          "bundle_hit": 0,
+          "compression_ratio": 0.3896,
+          "elided_count": 3,
+          "full_history_tokens": 308,
+          "used_tokens": 120
+        },
+        {
+          "budget": 220,
+          "bundle_hit": 0,
+          "compression_ratio": 0.6623,
+          "elided_count": 2,
+          "full_history_tokens": 308,
+          "used_tokens": 204
+        },
+        {
+          "budget": 400,
+          "bundle_hit": 1,
+          "compression_ratio": 1.2987,
+          "elided_count": 0,
+          "full_history_tokens": 308,
+          "used_tokens": 400
+        },
+        {
+          "budget": 700,
+          "bundle_hit": 1,
+          "compression_ratio": 1.2987,
+          "elided_count": 0,
+          "full_history_tokens": 308,
+          "used_tokens": 400
+        },
+        {
+          "budget": 1200,
+          "bundle_hit": 1,
+          "compression_ratio": 1.2987,
+          "elided_count": 0,
+          "full_history_tokens": 308,
+          "used_tokens": 400
+        }
+      ],
+      "conflicts": {
+        "recall_ci": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "silent_persistence_rate": 0.0
+      },
+      "deletion": {
+        "hashes_intact_rate": 1.0,
+        "max_residual_hits": 0,
+        "verifier_pass_rate": 1.0
+      },
+      "fidelity": {
+        "B1_chunked_rag": {
+          "bundle_rate_ci": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "decision_acc_ci": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "mean_tokens": 382.6
+        },
+        "B2_rolling_summary": {
+          "bundle_rate_ci": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "decision_acc_ci": [
+            0.6667,
+            0.6667,
+            0.6667
+          ],
+          "mean_tokens": 245.27
+        },
+        "B3_filtered_recency": {
+          "bundle_rate_ci": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "decision_acc_ci": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "mean_tokens": 370.93
+        },
+        "eRST": {
+          "bundle_rate_ci": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "decision_acc_ci": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "mean_tokens": 528.27
+        },
+        "eRST_no_closure": {
+          "bundle_rate_ci": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "decision_acc_ci": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "mean_tokens": 454.6
+        }
+      },
+      "n_seeds": 5,
+      "paired_tests": {
+        "eRST_vs_B1_bundle": {
+          "n_discordant": 0,
+          "p_value": 1.0,
+          "ties": 5,
+          "wins_a": 0,
+          "wins_b": 0
+        },
+        "eRST_vs_B3_bundle": {
+          "n_discordant": 0,
+          "p_value": 1.0,
+          "ties": 5,
+          "wins_a": 0,
+          "wins_b": 0
+        },
+        "eRST_vs_B3_decision": {
+          "n_discordant": 0,
+          "p_value": 1.0,
+          "ties": 5,
+          "wins_a": 0,
+          "wins_b": 0
+        }
+      },
+      "rejected_events_mean": 0.0,
+      "revision": {
+        "eRST_acc_ci": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "eRST_stale_rate": 0.0
+      }
+    },
+    "100x": {
+      "access": {
+        "leakage_rate": 0.0,
+        "over_restriction_rate": 0.0,
+        "stub_presence_rate": 1.0
+      },
+      "auditability": {
+        "chain_verified_rate": 1.0,
+        "who_what_why_rate": 1.0
+      },
+      "compression_curve": [
+        {
+          "budget": 120,
+          "bundle_hit": 0,
+          "compression_ratio": 0.0166,
+          "elided_count": 4,
+          "full_history_tokens": 6968,
+          "used_tokens": 116
+        },
+        {
+          "budget": 220,
+          "bundle_hit": 0,
+          "compression_ratio": 0.0309,
+          "elided_count": 2,
+          "full_history_tokens": 6968,
+          "used_tokens": 215
+        },
+        {
+          "budget": 400,
+          "bundle_hit": 1,
+          "compression_ratio": 0.054,
+          "elided_count": 2,
+          "full_history_tokens": 6968,
+          "used_tokens": 376
+        },
+        {
+          "budget": 700,
+          "bundle_hit": 1,
+          "compression_ratio": 0.0682,
+          "elided_count": 0,
+          "full_history_tokens": 6968,
+          "used_tokens": 475
+        },
+        {
+          "budget": 1200,
+          "bundle_hit": 1,
+          "compression_ratio": 0.0682,
+          "elided_count": 0,
+          "full_history_tokens": 6968,
+          "used_tokens": 475
+        }
+      ],
+      "conflicts": {
+        "recall_ci": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "silent_persistence_rate": 0.0
+      },
+      "deletion": {
+        "hashes_intact_rate": 1.0,
+        "max_residual_hits": 0,
+        "verifier_pass_rate": 1.0
+      },
+      "fidelity": {
+        "B1_chunked_rag": {
+          "bundle_rate_ci": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "decision_acc_ci": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "mean_tokens": 681.0
+        },
+        "B2_rolling_summary": {
+          "bundle_rate_ci": [
+            0.2,
+            0.0,
+            0.4667
+          ],
+          "decision_acc_ci": [
+            0.0667,
+            0.0,
+            0.2
+          ],
+          "mean_tokens": 657.47
+        },
+        "B3_filtered_recency": {
+          "bundle_rate_ci": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "decision_acc_ci": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "mean_tokens": 689.47
+        },
+        "eRST": {
+          "bundle_rate_ci": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "decision_acc_ci": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "mean_tokens": 609.53
+        },
+        "eRST_no_closure": {
+          "bundle_rate_ci": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "decision_acc_ci": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "mean_tokens": 568.07
+        }
+      },
+      "n_seeds": 5,
+      "paired_tests": {
+        "eRST_vs_B1_bundle": {
+          "n_discordant": 0,
+          "p_value": 1.0,
+          "ties": 5,
+          "wins_a": 0,
+          "wins_b": 0
+        },
+        "eRST_vs_B3_bundle": {
+          "n_discordant": 0,
+          "p_value": 1.0,
+          "ties": 5,
+          "wins_a": 0,
+          "wins_b": 0
+        },
+        "eRST_vs_B3_decision": {
+          "n_discordant": 0,
+          "p_value": 1.0,
+          "ties": 5,
+          "wins_a": 0,
+          "wins_b": 0
+        }
+      },
+      "rejected_events_mean": 0.0,
+      "revision": {
+        "eRST_acc_ci": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "eRST_stale_rate": 0.0
+      }
+    },
+    "10x": {
+      "access": {
+        "leakage_rate": 0.0,
+        "over_restriction_rate": 0.0,
+        "stub_presence_rate": 1.0
+      },
+      "auditability": {
+        "chain_verified_rate": 1.0,
+        "who_what_why_rate": 1.0
+      },
+      "compression_curve": [
+        {
+          "budget": 120,
+          "bundle_hit": 0,
+          "compression_ratio": 0.1232,
+          "elided_count": 3,
+          "full_history_tokens": 974,
+          "used_tokens": 120
+        },
+        {
+          "budget": 220,
+          "bundle_hit": 0,
+          "compression_ratio": 0.2094,
+          "elided_count": 2,
+          "full_history_tokens": 974,
+          "used_tokens": 204
+        },
+        {
+          "budget": 400,
+          "bundle_hit": 1,
+          "compression_ratio": 0.4066,
+          "elided_count": 1,
+          "full_history_tokens": 974,
+          "used_tokens": 396
+        },
+        {
+          "budget": 700,
+          "bundle_hit": 1,
+          "compression_ratio": 0.4363,
+          "elided_count": 0,
+          "full_history_tokens": 974,
+          "used_tokens": 425
+        },
+        {
+          "budget": 1200,
+          "bundle_hit": 1,
+          "compression_ratio": 0.4363,
+          "elided_count": 0,
+          "full_history_tokens": 974,
+          "used_tokens": 425
+        }
+      ],
+      "conflicts": {
+        "recall_ci": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "silent_persistence_rate": 0.0
+      },
+      "deletion": {
+        "hashes_intact_rate": 1.0,
+        "max_residual_hits": 0,
+        "verifier_pass_rate": 1.0
+      },
+      "fidelity": {
+        "B1_chunked_rag": {
+          "bundle_rate_ci": [
+            0.9333,
+            0.8,
+            1.0
+          ],
+          "decision_acc_ci": [
+            0.9333,
+            0.8,
+            1.0
+          ],
+          "mean_tokens": 578.53
+        },
+        "B2_rolling_summary": {
+          "bundle_rate_ci": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "decision_acc_ci": [
+            0.6667,
+            0.6667,
+            0.6667
+          ],
+          "mean_tokens": 432.67
+        },
+        "B3_filtered_recency": {
+          "bundle_rate_ci": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "decision_acc_ci": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "mean_tokens": 570.93
+        },
+        "eRST": {
+          "bundle_rate_ci": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "decision_acc_ci": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "mean_tokens": 493.67
+        },
+        "eRST_no_closure": {
+          "bundle_rate_ci": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "decision_acc_ci": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "mean_tokens": 451.66
+        }
+      },
+      "n_seeds": 5,
+      "paired_tests": {
+        "eRST_vs_B1_bundle": {
+          "n_discordant": 1,
+          "p_value": 1.0,
+          "ties": 4,
+          "wins_a": 1,
+          "wins_b": 0
+        },
+        "eRST_vs_B3_bundle": {
+          "n_discordant": 0,
+          "p_value": 1.0,
+          "ties": 5,
+          "wins_a": 0,
+          "wins_b": 0
+        },
+        "eRST_vs_B3_decision": {
+          "n_discordant": 0,
+          "p_value": 1.0,
+          "ties": 5,
+          "wins_a": 0,
+          "wins_b": 0
+        }
+      },
+      "rejected_events_mean": 0.0,
+      "revision": {
+        "eRST_acc_ci": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "eRST_stale_rate": 0.0
+      }
+    }
+  },
+  "sealed_seeds": [
+    200,
+    201,
+    202,
+    203,
+    204
+  ]
+}

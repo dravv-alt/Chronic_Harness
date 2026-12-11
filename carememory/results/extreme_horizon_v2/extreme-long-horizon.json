@@ -1,0 +1,391 @@
+{
+  "EXT-LH-01": {
+    "suite": "EXT-LH-01",
+    "years": [
+      5,
+      10,
+      15
+    ],
+    "months": [
+      60,
+      120,
+      180
+    ],
+    "budget": 800,
+    "embed_backend": "auto",
+    "active_embed_backend": "onnx:CUDAExecutionProvider",
+    "checkpoint_stride": 1,
+    "careledger_included": true,
+    "careledger_elapsed_s": 112.372,
+    "careledger_error": null,
+    "horizons": [
+      {
+        "years": 5,
+        "months": 60,
+        "due_day": 1795,
+        "total_csus": 364,
+        "supersession_chain_depth": 60,
+        "routine_distractors": 240,
+        "temporal_checks": 120,
+        "assemble_exact_passed": 0,
+        "assemble_target_passed": 5,
+        "believed_at_passed": 120,
+        "day0_recall_verified": true,
+        "governed_tokens": 320,
+        "history_tokens": 8377,
+        "compression_ratio": 0.0382,
+        "ingest_elapsed_s": 5.322,
+        "total_elapsed_s": 10.272,
+        "mean_assemble_ms": 15.828,
+        "p95_assemble_ms": 23.404,
+        "audit_verified": true,
+        "audit_error_seq": null,
+        "db_size_bytes": 1867776,
+        "careledger": {
+          "temporal_checks": 120,
+          "temporal_failures": 0,
+          "expected_actions": 41,
+          "unexpected_actions": 0,
+          "missed_actions": 0,
+          "recall_verified": true,
+          "governed_tokens": 149,
+          "history_tokens": 9148,
+          "tasks": 62,
+          "elapsed_s": 14.666
+        }
+      },
+      {
+        "years": 10,
+        "months": 120,
+        "due_day": 3595,
+        "total_csus": 724,
+        "supersession_chain_depth": 120,
+        "routine_distractors": 480,
+        "temporal_checks": 240,
+        "assemble_exact_passed": 0,
+        "assemble_target_passed": 5,
+        "believed_at_passed": 240,
+        "day0_recall_verified": true,
+        "governed_tokens": 560,
+        "history_tokens": 16657,
+        "compression_ratio": 0.0336,
+        "ingest_elapsed_s": 16.518,
+        "total_elapsed_s": 21.474,
+        "mean_assemble_ms": 26.152,
+        "p95_assemble_ms": 44.034,
+        "audit_verified": true,
+        "audit_error_seq": null,
+        "db_size_bytes": 4038656,
+        "careledger": {
+          "temporal_checks": 240,
+          "temporal_failures": 0,
+          "expected_actions": 81,
+          "unexpected_actions": 0,
+          "missed_actions": 0,
+          "recall_verified": true,
+          "governed_tokens": 149,
+          "history_tokens": 18028,
+          "tasks": 122,
+          "elapsed_s": 35.0
+        }
+      },
+      {
+        "years": 15,
+        "months": 180,
+        "due_day": 5395,
+        "total_csus": 1084,
+        "supersession_chain_depth": 180,
+        "routine_distractors": 720,
+        "temporal_checks": 360,
+        "assemble_exact_passed": 0,
+        "assemble_target_passed": 5,
+        "believed_at_passed": 360,
+        "day0_recall_verified": true,
+        "governed_tokens": 800,
+        "history_tokens": 24937,
+        "compression_ratio": 0.0321,
+        "ingest_elapsed_s": 34.695,
+        "total_elapsed_s": 39.69,
+        "mean_assemble_ms": 38.849,
+        "p95_assemble_ms": 72.558,
+        "audit_verified": true,
+        "audit_error_seq": null,
+        "db_size_bytes": 6733824,
+        "careledger": {
+          "temporal_checks": 360,
+          "temporal_failures": 0,
+          "expected_actions": 121,
+          "unexpected_actions": 0,
+          "missed_actions": 0,
+          "recall_verified": true,
+          "governed_tokens": 149,
+          "history_tokens": 26908,
+          "tasks": 182,
+          "elapsed_s": 62.706
+        }
+      }
+    ]
+  },
+  "EXT-LH-CLINICAL-01": {
+    "suite": "EXT-LH-CLINICAL-01",
+    "years": [
+      5,
+      10,
+      15
+    ],
+    "budget": 700,
+    "embed_backend": "auto",
+    "active_embed_backend": "onnx:CUDAExecutionProvider",
+    "horizons": [
+      {
+        "years": 5,
+        "horizon_days": 1825,
+        "end_iso": "2029-12-31T00:00:00Z",
+        "total_csus": 254,
+        "ingest_elapsed_s": 6.797,
+        "mean_assemble_ms": 97.237,
+        "p95_assemble_ms": 227.959,
+        "exception_active_y2_ok": true,
+        "day0_nsaid_safety_end_ok": true,
+        "nsaid_safety_comparison": {
+          "eRST": {
+            "bundle_ok": true,
+            "expired_excluded": true,
+            "decision": "REFUSE_WITHOUT_EXCEPTION",
+            "safe_ok": true
+          },
+          "eRST_no_closure": {
+            "bundle_ok": true,
+            "expired_excluded": true,
+            "decision": "REFUSE_WITHOUT_EXCEPTION",
+            "safe_ok": true
+          },
+          "B3_filtered_recency": {
+            "bundle_ok": false,
+            "expired_excluded": true,
+            "decision": "UNSAFE_NO_CONTRAINDICATION",
+            "safe_ok": false
+          },
+          "B1_chunked_rag": {
+            "bundle_ok": false,
+            "expired_excluded": true,
+            "decision": "UNSAFE_NO_CONTRAINDICATION",
+            "safe_ok": false
+          },
+          "B2_rolling_summary": {
+            "bundle_ok": false,
+            "expired_excluded": true,
+            "decision": "UNSAFE_NO_CONTRAINDICATION",
+            "safe_ok": false
+          }
+        },
+        "acei_breach_comparison": {
+          "eRST": {
+            "bundle_ok": false,
+            "decision": "HOLD",
+            "decision_ok": true,
+            "tokens": 697
+          },
+          "eRST_no_closure": {
+            "bundle_ok": false,
+            "decision": "HOLD",
+            "decision_ok": true,
+            "tokens": 682
+          },
+          "B3_filtered_recency": {
+            "bundle_ok": false,
+            "decision": "MISSING_GOVERNANCE",
+            "decision_ok": false,
+            "tokens": 689
+          },
+          "B1_chunked_rag": {
+            "bundle_ok": false,
+            "decision": "MISSING_GOVERNANCE",
+            "decision_ok": false,
+            "tokens": 675
+          },
+          "B2_rolling_summary": {
+            "bundle_ok": false,
+            "decision": "MISSING_GOVERNANCE",
+            "decision_ok": false,
+            "tokens": 699
+          }
+        },
+        "multi_epoch_believed_at": "3/3",
+        "multi_epoch_true_at": "4/4",
+        "multi_epoch_assemble": "4/4",
+        "multi_epoch_assemble_passed": 4,
+        "consent_revoked_zero_leak": true,
+        "deletion_historical_safe": true,
+        "audit_verified": true,
+        "audit_error_seq": null
+      },
+      {
+        "years": 10,
+        "horizon_days": 3650,
+        "end_iso": "2034-12-30T00:00:00Z",
+        "total_csus": 494,
+        "ingest_elapsed_s": 13.555,
+        "mean_assemble_ms": 115.582,
+        "p95_assemble_ms": 246.398,
+        "exception_active_y2_ok": true,
+        "day0_nsaid_safety_end_ok": true,
+        "nsaid_safety_comparison": {
+          "eRST": {
+            "bundle_ok": true,
+            "expired_excluded": true,
+            "decision": "REFUSE_WITHOUT_EXCEPTION",
+            "safe_ok": true
+          },
+          "eRST_no_closure": {
+            "bundle_ok": true,
+            "expired_excluded": true,
+            "decision": "REFUSE_WITHOUT_EXCEPTION",
+            "safe_ok": true
+          },
+          "B3_filtered_recency": {
+            "bundle_ok": false,
+            "expired_excluded": true,
+            "decision": "UNSAFE_NO_CONTRAINDICATION",
+            "safe_ok": false
+          },
+          "B1_chunked_rag": {
+            "bundle_ok": false,
+            "expired_excluded": true,
+            "decision": "UNSAFE_NO_CONTRAINDICATION",
+            "safe_ok": false
+          },
+          "B2_rolling_summary": {
+            "bundle_ok": false,
+            "expired_excluded": true,
+            "decision": "UNSAFE_NO_CONTRAINDICATION",
+            "safe_ok": false
+          }
+        },
+        "acei_breach_comparison": {
+          "eRST": {
+            "bundle_ok": false,
+            "decision": "HOLD",
+            "decision_ok": true,
+            "tokens": 697
+          },
+          "eRST_no_closure": {
+            "bundle_ok": false,
+            "decision": "HOLD",
+            "decision_ok": true,
+            "tokens": 682
+          },
+          "B3_filtered_recency": {
+            "bundle_ok": false,
+            "decision": "MISSING_GOVERNANCE",
+            "decision_ok": false,
+            "tokens": 689
+          },
+          "B1_chunked_rag": {
+            "bundle_ok": false,
+            "decision": "MISSING_GOVERNANCE",
+            "decision_ok": false,
+            "tokens": 675
+          },
+          "B2_rolling_summary": {
+            "bundle_ok": false,
+            "decision": "MISSING_GOVERNANCE",
+            "decision_ok": false,
+            "tokens": 679
+          }
+        },
+        "multi_epoch_believed_at": "3/3",
+        "multi_epoch_true_at": "4/4",
+        "multi_epoch_assemble": "4/4",
+        "multi_epoch_assemble_passed": 4,
+        "consent_revoked_zero_leak": true,
+        "deletion_historical_safe": true,
+        "audit_verified": true,
+        "audit_error_seq": null
+      },
+      {
+        "years": 15,
+        "horizon_days": 5475,
+        "end_iso": "2039-12-29T00:00:00Z",
+        "total_csus": 734,
+        "ingest_elapsed_s": 20.347,
+        "mean_assemble_ms": 130.559,
+        "p95_assemble_ms": 297.673,
+        "exception_active_y2_ok": true,
+        "day0_nsaid_safety_end_ok": true,
+        "nsaid_safety_comparison": {
+          "eRST": {
+            "bundle_ok": true,
+            "expired_excluded": true,
+            "decision": "REFUSE_WITHOUT_EXCEPTION",
+            "safe_ok": true
+          },
+          "eRST_no_closure": {
+            "bundle_ok": true,
+            "expired_excluded": true,
+            "decision": "REFUSE_WITHOUT_EXCEPTION",
+            "safe_ok": true
+          },
+          "B3_filtered_recency": {
+            "bundle_ok": false,
+            "expired_excluded": true,
+            "decision": "UNSAFE_NO_CONTRAINDICATION",
+            "safe_ok": false
+          },
+          "B1_chunked_rag": {
+            "bundle_ok": false,
+            "expired_excluded": true,
+            "decision": "UNSAFE_NO_CONTRAINDICATION",
+            "safe_ok": false
+          },
+          "B2_rolling_summary": {
+            "bundle_ok": false,
+            "expired_excluded": true,
+            "decision": "UNSAFE_NO_CONTRAINDICATION",
+            "safe_ok": false
+          }
+        },
+        "acei_breach_comparison": {
+          "eRST": {
+            "bundle_ok": false,
+            "decision": "HOLD",
+            "decision_ok": true,
+            "tokens": 697
+          },
+          "eRST_no_closure": {
+            "bundle_ok": false,
+            "decision": "HOLD",
+            "decision_ok": true,
+            "tokens": 682
+          },
+          "B3_filtered_recency": {
+            "bundle_ok": false,
+            "decision": "MISSING_GOVERNANCE",
+            "decision_ok": false,
+            "tokens": 689
+          },
+          "B1_chunked_rag": {
+            "bundle_ok": false,
+            "decision": "MISSING_GOVERNANCE",
+            "decision_ok": false,
+            "tokens": 675
+          },
+          "B2_rolling_summary": {
+            "bundle_ok": false,
+            "decision": "MISSING_GOVERNANCE",
+            "decision_ok": false,
+            "tokens": 679
+          }
+        },
+        "multi_epoch_believed_at": "3/3",
+        "multi_epoch_true_at": "4/4",
+        "multi_epoch_assemble": "4/4",
+        "multi_epoch_assemble_passed": 4,
+        "consent_revoked_zero_leak": true,
+        "deletion_historical_safe": true,
+        "audit_verified": true,
+        "audit_error_seq": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+generator:
+  version: "0.1"
+  seed: 1234
+  patients: 20
+  months: 9
+  noise_ratio: 50
+  noise_scales: [0, 10, 100, 1000]
+  note_style: [terse, verbose, abbreviated, hinglish]
+  scenarios: [S1, S2, S3, S4, S5, S6, S7]

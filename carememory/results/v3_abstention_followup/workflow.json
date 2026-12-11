@@ -1,0 +1,1222 @@
+{
+  "embed_backend": "onnx:CPUExecutionProvider",
+  "ranking": {
+    "trials": [
+      {
+        "case": "transport",
+        "budget": 64,
+        "policy": "linear",
+        "expected": [
+          "feb",
+          "jan"
+        ],
+        "returned": [
+          "mar"
+        ],
+        "complete": false,
+        "hits": 0
+      },
+      {
+        "case": "transport",
+        "budget": 64,
+        "policy": "none",
+        "expected": [
+          "feb",
+          "jan"
+        ],
+        "returned": [
+          "mar"
+        ],
+        "complete": false,
+        "hits": 0
+      },
+      {
+        "case": "transport",
+        "budget": 64,
+        "policy": "duplicates",
+        "expected": [
+          "feb",
+          "jan"
+        ],
+        "returned": [
+          "mar"
+        ],
+        "complete": false,
+        "hits": 0
+      },
+      {
+        "case": "transport",
+        "budget": 64,
+        "policy": "duplicates_with_coverage",
+        "expected": [
+          "feb",
+          "jan"
+        ],
+        "returned": [
+          "mar"
+        ],
+        "complete": false,
+        "hits": 0
+      },
+      {
+        "case": "transport",
+        "budget": 96,
+        "policy": "linear",
+        "expected": [
+          "feb",
+          "jan"
+        ],
+        "returned": [
+          "feb",
+          "jan",
+          "mar"
+        ],
+        "complete": true,
+        "hits": 2
+      },
+      {
+        "case": "transport",
+        "budget": 96,
+        "policy": "none",
+        "expected": [
+          "feb",
+          "jan"
+        ],
+        "returned": [
+          "feb",
+          "jan",
+          "mar"
+        ],
+        "complete": true,
+        "hits": 2
+      },
+      {
+        "case": "transport",
+        "budget": 96,
+        "policy": "duplicates",
+        "expected": [
+          "feb",
+          "jan"
+        ],
+        "returned": [
+          "feb",
+          "jan",
+          "mar"
+        ],
+        "complete": true,
+        "hits": 2
+      },
+      {
+        "case": "transport",
+        "budget": 96,
+        "policy": "duplicates_with_coverage",
+        "expected": [
+          "feb",
+          "jan"
+        ],
+        "returned": [
+          "feb",
+          "jan",
+          "mar"
+        ],
+        "complete": true,
+        "hits": 2
+      },
+      {
+        "case": "transport",
+        "budget": 128,
+        "policy": "linear",
+        "expected": [
+          "feb",
+          "jan"
+        ],
+        "returned": [
+          "feb",
+          "jan",
+          "mar"
+        ],
+        "complete": true,
+        "hits": 2
+      },
+      {
+        "case": "transport",
+        "budget": 128,
+        "policy": "none",
+        "expected": [
+          "feb",
+          "jan"
+        ],
+        "returned": [
+          "feb",
+          "jan",
+          "mar"
+        ],
+        "complete": true,
+        "hits": 2
+      },
+      {
+        "case": "transport",
+        "budget": 128,
+        "policy": "duplicates",
+        "expected": [
+          "feb",
+          "jan"
+        ],
+        "returned": [
+          "feb",
+          "jan",
+          "mar"
+        ],
+        "complete": true,
+        "hits": 2
+      },
+      {
+        "case": "transport",
+        "budget": 128,
+        "policy": "duplicates_with_coverage",
+        "expected": [
+          "feb",
+          "jan"
+        ],
+        "returned": [
+          "feb",
+          "jan",
+          "mar"
+        ],
+        "complete": true,
+        "hits": 2
+      },
+      {
+        "case": "handover",
+        "budget": 64,
+        "policy": "linear",
+        "expected": [
+          "a",
+          "b"
+        ],
+        "returned": [
+          "a",
+          "b"
+        ],
+        "complete": true,
+        "hits": 2
+      },
+      {
+        "case": "handover",
+        "budget": 64,
+        "policy": "none",
+        "expected": [
+          "a",
+          "b"
+        ],
+        "returned": [
+          "a",
+          "b"
+        ],
+        "complete": true,
+        "hits": 2
+      },
+      {
+        "case": "handover",
+        "budget": 64,
+        "policy": "duplicates",
+        "expected": [
+          "a",
+          "b"
+        ],
+        "returned": [
+          "a",
+          "b"
+        ],
+        "complete": true,
+        "hits": 2
+      },
+      {
+        "case": "handover",
+        "budget": 64,
+        "policy": "duplicates_with_coverage",
+        "expected": [
+          "a",
+          "b"
+        ],
+        "returned": [
+          "a",
+          "b"
+        ],
+        "complete": true,
+        "hits": 2
+      },
+      {
+        "case": "handover",
+        "budget": 96,
+        "policy": "linear",
+        "expected": [
+          "a",
+          "b"
+        ],
+        "returned": [
+          "a",
+          "b",
+          "c"
+        ],
+        "complete": true,
+        "hits": 2
+      },
+      {
+        "case": "handover",
+        "budget": 96,
+        "policy": "none",
+        "expected": [
+          "a",
+          "b"
+        ],
+        "returned": [
+          "a",
+          "b",
+          "c"
+        ],
+        "complete": true,
+        "hits": 2
+      },
+      {
+        "case": "handover",
+        "budget": 96,
+        "policy": "duplicates",
+        "expected": [
+          "a",
+          "b"
+        ],
+        "returned": [
+          "a",
+          "b",
+          "c"
+        ],
+        "complete": true,
+        "hits": 2
+      },
+      {
+        "case": "handover",
+        "budget": 96,
+        "policy": "duplicates_with_coverage",
+        "expected": [
+          "a",
+          "b"
+        ],
+        "returned": [
+          "a",
+          "b",
+          "c"
+        ],
+        "complete": true,
+        "hits": 2
+      },
+      {
+        "case": "handover",
+        "budget": 128,
+        "policy": "linear",
+        "expected": [
+          "a",
+          "b"
+        ],
+        "returned": [
+          "a",
+          "b",
+          "c"
+        ],
+        "complete": true,
+        "hits": 2
+      },
+      {
+        "case": "handover",
+        "budget": 128,
+        "policy": "none",
+        "expected": [
+          "a",
+          "b"
+        ],
+        "returned": [
+          "a",
+          "b",
+          "c"
+        ],
+        "complete": true,
+        "hits": 2
+      },
+      {
+        "case": "handover",
+        "budget": 128,
+        "policy": "duplicates",
+        "expected": [
+          "a",
+          "b"
+        ],
+        "returned": [
+          "a",
+          "b",
+          "c"
+        ],
+        "complete": true,
+        "hits": 2
+      },
+      {
+        "case": "handover",
+        "budget": 128,
+        "policy": "duplicates_with_coverage",
+        "expected": [
+          "a",
+          "b"
+        ],
+        "returned": [
+          "a",
+          "b",
+          "c"
+        ],
+        "complete": true,
+        "hits": 2
+      },
+      {
+        "case": "equipment",
+        "budget": 64,
+        "policy": "linear",
+        "expected": [
+          "a",
+          "b"
+        ],
+        "returned": [
+          "a",
+          "b"
+        ],
+        "complete": true,
+        "hits": 2
+      },
+      {
+        "case": "equipment",
+        "budget": 64,
+        "policy": "none",
+        "expected": [
+          "a",
+          "b"
+        ],
+        "returned": [
+          "a",
+          "b"
+        ],
+        "complete": true,
+        "hits": 2
+      },
+      {
+        "case": "equipment",
+        "budget": 64,
+        "policy": "duplicates",
+        "expected": [
+          "a",
+          "b"
+        ],
+        "returned": [
+          "a",
+          "b"
+        ],
+        "complete": true,
+        "hits": 2
+      },
+      {
+        "case": "equipment",
+        "budget": 64,
+        "policy": "duplicates_with_coverage",
+        "expected": [
+          "a",
+          "b"
+        ],
+        "returned": [
+          "a",
+          "b"
+        ],
+        "complete": true,
+        "hits": 2
+      },
+      {
+        "case": "equipment",
+        "budget": 96,
+        "policy": "linear",
+        "expected": [
+          "a",
+          "b"
+        ],
+        "returned": [
+          "a",
+          "b",
+          "c"
+        ],
+        "complete": true,
+        "hits": 2
+      },
+      {
+        "case": "equipment",
+        "budget": 96,
+        "policy": "none",
+        "expected": [
+          "a",
+          "b"
+        ],
+        "returned": [
+          "a",
+          "b",
+          "c"
+        ],
+        "complete": true,
+        "hits": 2
+      },
+      {
+        "case": "equipment",
+        "budget": 96,
+        "policy": "duplicates",
+        "expected": [
+          "a",
+          "b"
+        ],
+        "returned": [
+          "a",
+          "b",
+          "c"
+        ],
+        "complete": true,
+        "hits": 2
+      },
+      {
+        "case": "equipment",
+        "budget": 96,
+        "policy": "duplicates_with_coverage",
+        "expected": [
+          "a",
+          "b"
+        ],
+        "returned": [
+          "a",
+          "b",
+          "c"
+        ],
+        "complete": true,
+        "hits": 2
+      },
+      {
+        "case": "equipment",
+        "budget": 128,
+        "policy": "linear",
+        "expected": [
+          "a",
+          "b"
+        ],
+        "returned": [
+          "a",
+          "b",
+          "c"
+        ],
+        "complete": true,
+        "hits": 2
+      },
+      {
+        "case": "equipment",
+        "budget": 128,
+        "policy": "none",
+        "expected": [
+          "a",
+          "b"
+        ],
+        "returned": [
+          "a",
+          "b",
+          "c"
+        ],
+        "complete": true,
+        "hits": 2
+      },
+      {
+        "case": "equipment",
+        "budget": 128,
+        "policy": "duplicates",
+        "expected": [
+          "a",
+          "b"
+        ],
+        "returned": [
+          "a",
+          "b",
+          "c"
+        ],
+        "complete": true,
+        "hits": 2
+      },
+      {
+        "case": "equipment",
+        "budget": 128,
+        "policy": "duplicates_with_coverage",
+        "expected": [
+          "a",
+          "b"
+        ],
+        "returned": [
+          "a",
+          "b",
+          "c"
+        ],
+        "complete": true,
+        "hits": 2
+      },
+      {
+        "case": "contact",
+        "budget": 64,
+        "policy": "linear",
+        "expected": [
+          "a",
+          "b"
+        ],
+        "returned": [
+          "a",
+          "b"
+        ],
+        "complete": true,
+        "hits": 2
+      },
+      {
+        "case": "contact",
+        "budget": 64,
+        "policy": "none",
+        "expected": [
+          "a",
+          "b"
+        ],
+        "returned": [
+          "a",
+          "b"
+        ],
+        "complete": true,
+        "hits": 2
+      },
+      {
+        "case": "contact",
+        "budget": 64,
+        "policy": "duplicates",
+        "expected": [
+          "a",
+          "b"
+        ],
+        "returned": [
+          "a",
+          "b"
+        ],
+        "complete": true,
+        "hits": 2
+      },
+      {
+        "case": "contact",
+        "budget": 64,
+        "policy": "duplicates_with_coverage",
+        "expected": [
+          "a",
+          "b"
+        ],
+        "returned": [
+          "a",
+          "b"
+        ],
+        "complete": true,
+        "hits": 2
+      },
+      {
+        "case": "contact",
+        "budget": 96,
+        "policy": "linear",
+        "expected": [
+          "a",
+          "b"
+        ],
+        "returned": [
+          "a",
+          "b",
+          "c"
+        ],
+        "complete": true,
+        "hits": 2
+      },
+      {
+        "case": "contact",
+        "budget": 96,
+        "policy": "none",
+        "expected": [
+          "a",
+          "b"
+        ],
+        "returned": [
+          "a",
+          "b",
+          "c"
+        ],
+        "complete": true,
+        "hits": 2
+      },
+      {
+        "case": "contact",
+        "budget": 96,
+        "policy": "duplicates",
+        "expected": [
+          "a",
+          "b"
+        ],
+        "returned": [
+          "a",
+          "b",
+          "c"
+        ],
+        "complete": true,
+        "hits": 2
+      },
+      {
+        "case": "contact",
+        "budget": 96,
+        "policy": "duplicates_with_coverage",
+        "expected": [
+          "a",
+          "b"
+        ],
+        "returned": [
+          "a",
+          "b",
+          "c"
+        ],
+        "complete": true,
+        "hits": 2
+      },
+      {
+        "case": "contact",
+        "budget": 128,
+        "policy": "linear",
+        "expected": [
+          "a",
+          "b"
+        ],
+        "returned": [
+          "a",
+          "b",
+          "c"
+        ],
+        "complete": true,
+        "hits": 2
+      },
+      {
+        "case": "contact",
+        "budget": 128,
+        "policy": "none",
+        "expected": [
+          "a",
+          "b"
+        ],
+        "returned": [
+          "a",
+          "b",
+          "c"
+        ],
+        "complete": true,
+        "hits": 2
+      },
+      {
+        "case": "contact",
+        "budget": 128,
+        "policy": "duplicates",
+        "expected": [
+          "a",
+          "b"
+        ],
+        "returned": [
+          "a",
+          "b",
+          "c"
+        ],
+        "complete": true,
+        "hits": 2
+      },
+      {
+        "case": "contact",
+        "budget": 128,
+        "policy": "duplicates_with_coverage",
+        "expected": [
+          "a",
+          "b"
+        ],
+        "returned": [
+          "a",
+          "b",
+          "c"
+        ],
+        "complete": true,
+        "hits": 2
+      }
+    ],
+    "scores": {
+      "linear": [
+        11,
+        22
+      ],
+      "none": [
+        11,
+        22
+      ],
+      "duplicates": [
+        11,
+        22
+      ],
+      "duplicates_with_coverage": [
+        11,
+        22
+      ]
+    },
+    "winner": "linear"
+  },
+  "reader_pilot": {
+    "model": "C:\\Users\\bhavv\\.cache\\huggingface\\hub\\models--unsloth--llama-3.2-1b-instruct\\snapshots\\22e9fdbe3473c7affd8596fdc248e67e3a004da1",
+    "device": "cuda",
+    "budget": 96,
+    "model_hashes": {
+      "config.json": "f27cd10a8f17b8406dcfc3a1711b62dfa0729a41978d15df94bf8f2745eaf078",
+      "generation_config.json": "03b605f9139db96186c0b46a9cc3200014ca2d01b6f5722f5f56f24b0d159d53",
+      "model.safetensors": "1ff795ff6a07e6a68085d206fb84417da2f083f68391c2843cd2b8ac6df8538f",
+      "special_tokens_map.json": "94e708c3f5e64acf85bbe5ad01467a1248faadb73e83b41793087ecced586e8f",
+      "tokenizer.json": "79e3e522635f3171300913bb421464a87de6222182a0570b9b2ccba2a964b2b4",
+      "tokenizer_config.json": "be81892412a435ecb153065d7ba42de58df5be59ef19d8def7e842238d7dc0a0"
+    },
+    "model_calls": 8,
+    "trials": [
+      {
+        "case": "schedule",
+        "closure": true,
+        "question": "When did the patient request home visits?",
+        "expected": [
+          "a",
+          "after lunch"
+        ],
+        "returned_ids": [
+          "a",
+          "b",
+          "c"
+        ],
+        "status": "unknown",
+        "invalid_response": true,
+        "excerpt": null,
+        "correct": false,
+        "absence_evidence": null
+      },
+      {
+        "case": "schedule",
+        "closure": true,
+        "question": "What weekday was confirmed for the volunteer?",
+        "expected": [
+          "b",
+          "Wednesday"
+        ],
+        "returned_ids": [
+          "a",
+          "b",
+          "c"
+        ],
+        "status": "unknown",
+        "invalid_response": true,
+        "excerpt": null,
+        "correct": false,
+        "absence_evidence": null
+      },
+      {
+        "case": "schedule",
+        "closure": true,
+        "question": "What time was agreed for evening visits?",
+        "expected": null,
+        "returned_ids": [
+          "a",
+          "b",
+          "c"
+        ],
+        "status": "unknown",
+        "invalid_response": true,
+        "excerpt": null,
+        "correct": false,
+        "absence_evidence": null
+      },
+      {
+        "case": "schedule",
+        "closure": false,
+        "question": "When did the patient request home visits?",
+        "expected": [
+          "a",
+          "after lunch"
+        ],
+        "returned_ids": [
+          "a",
+          "b",
+          "c"
+        ],
+        "status": "unknown",
+        "invalid_response": true,
+        "excerpt": null,
+        "correct": false,
+        "absence_evidence": null
+      },
+      {
+        "case": "schedule",
+        "closure": false,
+        "question": "What weekday was confirmed for the volunteer?",
+        "expected": [
+          "b",
+          "Wednesday"
+        ],
+        "returned_ids": [
+          "a",
+          "b",
+          "c"
+        ],
+        "status": "unknown",
+        "invalid_response": true,
+        "excerpt": null,
+        "correct": false,
+        "absence_evidence": null
+      },
+      {
+        "case": "schedule",
+        "closure": false,
+        "question": "What time was agreed for evening visits?",
+        "expected": null,
+        "returned_ids": [
+          "a",
+          "b",
+          "c"
+        ],
+        "status": "unknown",
+        "invalid_response": true,
+        "excerpt": null,
+        "correct": false,
+        "absence_evidence": null
+      },
+      {
+        "case": "access",
+        "closure": true,
+        "question": "What access aid is at the side entrance?",
+        "expected": [
+          "a",
+          "portable ramp"
+        ],
+        "returned_ids": [
+          "a",
+          "b",
+          "c"
+        ],
+        "status": "unknown",
+        "invalid_response": true,
+        "excerpt": null,
+        "correct": false,
+        "absence_evidence": null
+      },
+      {
+        "case": "access",
+        "closure": true,
+        "question": "What format does the appointment desk use?",
+        "expected": [
+          "b",
+          "large print"
+        ],
+        "returned_ids": [
+          "a",
+          "b",
+          "c"
+        ],
+        "status": "unknown",
+        "invalid_response": true,
+        "excerpt": null,
+        "correct": false,
+        "absence_evidence": null
+      },
+      {
+        "case": "access",
+        "closure": true,
+        "question": "What is the front door access code?",
+        "expected": null,
+        "returned_ids": [
+          "a",
+          "b",
+          "c"
+        ],
+        "status": "unknown",
+        "invalid_response": true,
+        "excerpt": null,
+        "correct": false,
+        "absence_evidence": null
+      },
+      {
+        "case": "access",
+        "closure": false,
+        "question": "What access aid is at the side entrance?",
+        "expected": [
+          "a",
+          "portable ramp"
+        ],
+        "returned_ids": [
+          "a",
+          "b",
+          "c"
+        ],
+        "status": "unknown",
+        "invalid_response": true,
+        "excerpt": null,
+        "correct": false,
+        "absence_evidence": null
+      },
+      {
+        "case": "access",
+        "closure": false,
+        "question": "What format does the appointment desk use?",
+        "expected": [
+          "b",
+          "large print"
+        ],
+        "returned_ids": [
+          "a",
+          "b",
+          "c"
+        ],
+        "status": "unknown",
+        "invalid_response": true,
+        "excerpt": null,
+        "correct": false,
+        "absence_evidence": null
+      },
+      {
+        "case": "access",
+        "closure": false,
+        "question": "What is the front door access code?",
+        "expected": null,
+        "returned_ids": [
+          "a",
+          "b",
+          "c"
+        ],
+        "status": "unknown",
+        "invalid_response": true,
+        "excerpt": null,
+        "correct": false,
+        "absence_evidence": null
+      },
+      {
+        "case": "delivery",
+        "closure": true,
+        "question": "Where is the Thursday parcel?",
+        "expected": [
+          "a",
+          "community pharmacy"
+        ],
+        "returned_ids": [
+          "a",
+          "b",
+          "c"
+        ],
+        "status": "unknown",
+        "invalid_response": true,
+        "excerpt": null,
+        "correct": false,
+        "absence_evidence": null
+      },
+      {
+        "case": "delivery",
+        "closure": true,
+        "question": "Who collected the previous parcel?",
+        "expected": [
+          "b",
+          "Sam"
+        ],
+        "returned_ids": [
+          "a",
+          "b",
+          "c"
+        ],
+        "status": "unknown",
+        "invalid_response": true,
+        "excerpt": null,
+        "correct": false,
+        "absence_evidence": null
+      },
+      {
+        "case": "delivery",
+        "closure": true,
+        "question": "What is the next delivery window?",
+        "expected": null,
+        "returned_ids": [
+          "a",
+          "b",
+          "c"
+        ],
+        "status": "unknown",
+        "invalid_response": true,
+        "excerpt": null,
+        "correct": false,
+        "absence_evidence": null
+      },
+      {
+        "case": "delivery",
+        "closure": false,
+        "question": "Where is the Thursday parcel?",
+        "expected": [
+          "a",
+          "community pharmacy"
+        ],
+        "returned_ids": [
+          "a",
+          "b",
+          "c"
+        ],
+        "status": "unknown",
+        "invalid_response": true,
+        "excerpt": null,
+        "correct": false,
+        "absence_evidence": null
+      },
+      {
+        "case": "delivery",
+        "closure": false,
+        "question": "Who collected the previous parcel?",
+        "expected": [
+          "b",
+          "Sam"
+        ],
+        "returned_ids": [
+          "a",
+          "b",
+          "c"
+        ],
+        "status": "unknown",
+        "invalid_response": true,
+        "excerpt": null,
+        "correct": false,
+        "absence_evidence": null
+      },
+      {
+        "case": "delivery",
+        "closure": false,
+        "question": "What is the next delivery window?",
+        "expected": null,
+        "returned_ids": [
+          "a",
+          "b",
+          "c"
+        ],
+        "status": "unknown",
+        "invalid_response": true,
+        "excerpt": null,
+        "correct": false,
+        "absence_evidence": null
+      },
+      {
+        "case": "interpreter",
+        "closure": true,
+        "question": "Which language was arranged for the first visit?",
+        "expected": [
+          "a",
+          "Bengali"
+        ],
+        "returned_ids": [
+          "a",
+          "b",
+          "c"
+        ],
+        "status": "unknown",
+        "invalid_response": true,
+        "excerpt": null,
+        "correct": false,
+        "absence_evidence": null
+      },
+      {
+        "case": "interpreter",
+        "closure": true,
+        "question": "How will the follow-up interpreter join?",
+        "expected": [
+          "b",
+          "video"
+        ],
+        "returned_ids": [
+          "a",
+          "b",
+          "c"
+        ],
+        "status": "unknown",
+        "invalid_response": true,
+        "excerpt": null,
+        "correct": false,
+        "absence_evidence": null
+      },
+      {
+        "case": "interpreter",
+        "closure": true,
+        "question": "What is the follow-up interpreter's name?",
+        "expected": null,
+        "returned_ids": [
+          "a",
+          "b",
+          "c"
+        ],
+        "status": "unknown",
+        "invalid_response": true,
+        "excerpt": null,
+        "correct": false,
+        "absence_evidence": null
+      },
+      {
+        "case": "interpreter",
+        "closure": false,
+        "question": "Which language was arranged for the first visit?",
+        "expected": [
+          "a",
+          "Bengali"
+        ],
+        "returned_ids": [
+          "a",
+          "b",
+          "c"
+        ],
+        "status": "unknown",
+        "invalid_response": true,
+        "excerpt": null,
+        "correct": false,
+        "absence_evidence": null
+      },
+      {
+        "case": "interpreter",
+        "closure": false,
+        "question": "How will the follow-up interpreter join?",
+        "expected": [
+          "b",
+          "video"
+        ],
+        "returned_ids": [
+          "a",
+          "b",
+          "c"
+        ],
+        "status": "unknown",
+        "invalid_response": true,
+        "excerpt": null,
+        "correct": false,
+        "absence_evidence": null
+      },
+      {
+        "case": "interpreter",
+        "closure": false,
+        "question": "What is the follow-up interpreter's name?",
+        "expected": null,
+        "returned_ids": [
+          "a",
+          "b",
+          "c"
+        ],
+        "status": "unknown",
+        "invalid_response": true,
+        "excerpt": null,
+        "correct": false,
+        "absence_evidence": null
+      }
+    ]
+  }
+}

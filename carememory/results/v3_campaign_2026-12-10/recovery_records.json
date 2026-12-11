@@ -1,0 +1,38 @@
+{
+  "v2_horizon": {
+    "artifact": "v2_horizon_retry/extreme-long-horizon.json",
+    "log": "v2-horizon-retry.log",
+    "command": [
+      "python",
+      "-c",
+      "from pathlib import Path; from carememory.eval import extreme_horizon as m; m._repo_root = Path.cwd; m.main()",
+      "--years",
+      "5",
+      "10",
+      "15",
+      "--checkpoint-stride",
+      "1",
+      "--output-dir",
+      "C:\\Users\\bhavv\\OneDrive\\Desktop\\Dravvya(4th Sem)\\Projects\\ChronicDiseaseHarness\\carememory\\results\\v3_campaign_2026-12-10\\v2_horizon_retry"
+    ],
+    "cwd": "C:\\Users\\bhavv\\OneDrive\\Desktop\\Dravvya(4th Sem)\\Projects\\ChronicDiseaseHarness",
+    "exit_code": 0,
+    "sha256": "03793fd3f9f0468cb4478b2ab27aaebd402e0535c4d579aca61c0cb494b4b524"
+  },
+  "v3_workflow": {
+    "artifact": "workflow_retry.json",
+    "log": "workflow-retry.log",
+    "command": [
+      "python",
+      "-m",
+      "carememory.eval.workflow_v3",
+      "--output",
+      "carememory\\results\\v3_campaign_2026-12-10\\workflow_retry.json",
+      "--model",
+      "C:\\Users\\bhavv\\.cache\\huggingface\\hub\\models--unsloth--llama-3.2-1b-instruct\\snapshots\\22e9fdbe3473c7affd8596fdc248e67e3a004da1"
+    ],
+    "cwd": "C:\\Users\\bhavv\\OneDrive\\Desktop\\Dravvya(4th Sem)\\Projects\\ChronicDiseaseHarness",
+    "exit_code": 0,
+    "sha256": "565209fc331e154b55273d94245e0c081a85662bb75850d986fd21bca1da28c5"
+  }
+}

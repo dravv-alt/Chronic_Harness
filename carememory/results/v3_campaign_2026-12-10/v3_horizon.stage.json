@@ -1,0 +1,24 @@
+{
+  "command": [
+    "C:\\Users\\bhavv\\anaconda3\\python.exe",
+    "-c",
+    "from pathlib import Path; from carememory.eval import extreme_horizon as m; m._repo_root = Path.cwd; m.main()",
+    "--years",
+    "5",
+    "10",
+    "15",
+    "--checkpoint-stride",
+    "1",
+    "--output-dir",
+    "C:\\Users\\bhavv\\OneDrive\\Desktop\\Dravvya(4th Sem)\\Projects\\ChronicDiseaseHarness\\carememory\\results\\v3_campaign_2026-12-10\\v3\\horizon"
+  ],
+  "cwd": "C:\\Users\\bhavv\\OneDrive\\Desktop\\Dravvya(4th Sem)\\Projects\\ChronicDiseaseHarness",
+  "pythonpath": [
+    "C:\\Users\\bhavv\\OneDrive\\Desktop\\Dravvya(4th Sem)\\Projects\\ChronicDiseaseHarness\\carememory\\src",
+    "C:\\Users\\bhavv\\OneDrive\\Desktop\\Dravvya(4th Sem)\\Projects\\ChronicDiseaseHarness\\careledger",
+    "C:\\Users\\bhavv\\OneDrive\\Desktop\\Dravvya(4th Sem)\\Projects\\ChronicDiseaseHarness"
+  ],
+  "started_utc": "2026-12-10T16:42:01.949769+00:00",
+  "exit_code": 0,
+  "elapsed_s": 156.574
+}

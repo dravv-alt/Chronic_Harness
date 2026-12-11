@@ -1,0 +1,19 @@
+{
+  "command": [
+    "C:\\Users\\bhavv\\anaconda3\\python.exe",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "C:\\Users\\bhavv\\OneDrive\\Desktop\\Dravvya(4th Sem)\\Projects\\ChronicDiseaseHarness\\careledger\\tests",
+    "-p",
+    "test_[ap]*.py"
+  ],
+  "cwd": "C:\\Users\\bhavv\\OneDrive\\Desktop\\Dravvya(4th Sem)\\Projects\\ChronicDiseaseHarness",
+  "pythonpath": [
+    "C:\\Users\\bhavv\\OneDrive\\Desktop\\Dravvya(4th Sem)\\Projects\\ChronicDiseaseHarness\\carememory\\src",
+    "C:\\Users\\bhavv\\OneDrive\\Desktop\\Dravvya(4th Sem)\\Projects\\ChronicDiseaseHarness\\careledger",
+    "C:\\Users\\bhavv\\OneDrive\\Desktop\\Dravvya(4th Sem)\\Projects\\ChronicDiseaseHarness"
+  ],
+  "started_utc": "2026-12-10T16:41:52.311320+00:00"
+}

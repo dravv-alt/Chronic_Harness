@@ -1,0 +1,63 @@
+{
+  "dev_seeds": [
+    100,
+    101,
+    102,
+    103,
+    104
+  ],
+  "file_count": 38,
+  "files": {
+    "config/generator.yaml": "d16d7916227f8631444bf182f06749f31c7275a0bf9287b0e28578c7d831ee9f",
+    "config/retention.yaml": "cad382ffaf6c5ef9451c3b294fb388408b3c9df2ae9a43ecd64bac03a8cac538",
+    "config/roles.yaml": "136c0fcf80e78529edf748ad60885c93aae2481d07e4944b9f5219d14477383c",
+    "src/carememory/__init__.py": "f19e8cf3c7b5a65524587c82c7cde6ef0193ebc20def7b4e4de0f95a0672ff8c",
+    "src/carememory/assemble.py": "be470ae61d4c565ade471f2afe6a384ea64dc09242f412ffbb905557a90d892e",
+    "src/carememory/audit.py": "de8086130dcd864ebb02ffe557b4ab75cbc9edefa67391239ce3a641937c5d2a",
+    "src/carememory/closure.py": "3284ec11b910e08ea9c0461102461f2d97392263a452572165c6eeba7a8a79a7",
+    "src/carememory/conflicts.py": "45d622f9892c52d5aac56f5a63b0af0f80981f8b7b7fb36b330b6c72073027ee",
+    "src/carememory/eval/__init__.py": "93e8e51bf42f7c7d61803db6c7ca5021710e4ea0583a9d93634682024f592598",
+    "src/carememory/eval/baselines.py": "ecb99717e078f214ad2fd837a3172497c1e9d859cbe5caa6b4313e7cf8bec51c",
+    "src/carememory/eval/extreme_horizon.py": "933c539e34782ddcc50585f863461694cc677f3a9a03a30e1b8a821e69605b12",
+    "src/carememory/eval/freeze.py": "b36187b484a29dc3b0cf744759e2798523a6fadd28126e183c1bbb15eeb95695",
+    "src/carememory/eval/metrics.py": "6b9be10540bfc20963af8c6cb4b6495cdf486d82d074a3023805e05723ea0efb",
+    "src/carememory/eval/orig_benches.py": "f35dfe8122205544afc58077e3d3fac920efb2eaf309d4ee8a99e73b0f442220",
+    "src/carememory/eval/probes.py": "33c1f1264d42e6c5491904eba397fa855f64bb9ebc4d8281ec1e3549630a1f44",
+    "src/carememory/eval/run.py": "e9d77fc3f109c5429a6bedd3a519f05b380513f8c8628b9ac3d47203ca2437cf",
+    "src/carememory/eval/track_b_eval.py": "a1b2489ae9f98484f8a18adc4b463838004ed00c5026551659f17508192715c4",
+    "src/carememory/gateway.py": "c489f8be766656597bacad3a435c2a452a10618c2e31aaac36c33b1f0855d654",
+    "src/carememory/gen/__init__.py": "91f6a7b8befd4f46ea6f01b4fdfbe56dd5c40a2dda98597bbad7f4075ea298ff",
+    "src/carememory/gen/build.py": "8d5b0d2bbea483f1da46a884f19b4663f2800ac435adc642e058ebc5aa29fd27",
+    "src/carememory/gen/noise.py": "62fdc9bc9a9431586a77f796a72f3e70fde4ce5b15627557571c30c45048f506",
+    "src/carememory/gen/ontology.py": "cdad9762184fc20aea0187b1d1553a05ad9f93917003b3bc0d2b075e499497c0",
+    "src/carememory/gen/scenarios.py": "8c202d2df12eb61efb0995d630a8aee53eeb832cc6e4d130640ad9ee0eae37ae",
+    "src/carememory/ingest/__init__.py": "aa5f3f2102c896cec6f162d0d13b021f52c534a4f9619355e7f148c976b27f46",
+    "src/carememory/ingest/rules.py": "daf023e95e910e88a6762f75dce473c3c88adcb87c8218c47dd116cc4fe53aea",
+    "src/carememory/ingest/slm.py": "822d01894d510f6ba0caecad8b636b001e16ee94d797ed8f2c8c0a4c28c52ddb",
+    "src/carememory/ingest/validate.py": "669f3e83af4a4b03f2cadd6b5bb838d57ba006ae9e8822d863d3b3c2ddd02884",
+    "src/carememory/models.py": "77559e4c6f3935b50692a2739af8e48ca83bcb9b548c470c0913fd9c0d47bd34",
+    "src/carememory/policy.py": "c28e044088a94170a7d177d6de956c73ee5d6713be91a2971e398373c79eabd4",
+    "src/carememory/retention.py": "5510e846cf3dcdee9c533efe7362f21cf8a852352ffa38497283230d26c63ffb",
+    "src/carememory/revision.py": "ab7d39e7b50510aff6b2a544be9726443af0fc92d41dbef921cc9fd719c666b4",
+    "src/carememory/schema.sql": "d9c92f911f6dfd2ce5e537a6c48f66edd2046af0d4f87b38f0d036761b0965bb",
+    "src/carememory/search/__init__.py": "4afe534c95b81ee88c0fd69d309eb340a7b09b604fb33bf95f9faddf433bb5c1",
+    "src/carememory/search/embed.py": "e83a45bbeebee88cbdf1bb095321377e78b9684853d706389b379db9f9557e45",
+    "src/carememory/search/fts.py": "7200d09e5aede3bb188bb31adad11ba52def9f8571cb9dc2a664d7da657784f2",
+    "src/carememory/store.py": "a86406406d2bb133e1462ea2be0318d1662aa57af4a1241df1a615771160730a",
+    "src/carememory/ui/__init__.py": "fe258149576aba2031cb22d74f055c90d1393f5e7556c61e1b33e3818d0623b8",
+    "src/carememory/ui/app.py": "c6498a03721a1b81c48d3f19bfddbac6b8a3c2dab2f34261755d7d237d1dc519"
+  },
+  "freeze_sha256": "fc0bf699af57118f3151660aa1252a92f60750307d2dc8ec3a2e1640c868daba",
+  "noise_scales": [
+    0,
+    10,
+    100
+  ],
+  "sealed_seeds": [
+    200,
+    201,
+    202,
+    203,
+    204
+  ]
+}

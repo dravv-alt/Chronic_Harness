@@ -48,7 +48,10 @@ def main():
     parser.add_argument("--output", type=Path, default=Path(".runtime/results"))
     args = parser.parse_args()
     if args.command == "init":
-        command.upgrade(Config("alembic.ini"), "head")
+        ini = Path("alembic.ini")
+        if not ini.exists():
+            ini = Path(__file__).resolve().parents[1] / "alembic.ini"
+        command.upgrade(Config(str(ini)), "head")
         if args.manifest:
             from .db import transaction
             from .memory import advance, initialize, ingest

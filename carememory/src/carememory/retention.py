@@ -179,7 +179,7 @@ def delete_csu(
     )
 
     with store.transaction() as db:
-        # Step 1: Audit deletion initiation (IDs only)
+        # Stage 1: Commit durable tombstone + wipe payload/FTS/derived index FIRST (crash-safe blocking)
         audit_append(
             db,
             tx_now,
@@ -197,22 +197,13 @@ def delete_csu(
                 "manifest_hash": None,
             },
         )
-
-        # Step 2: Impact computation over hard edges
         impacted_ids, dependent_ids = compute_deletion_impact(db, target_csu_id)
-
-        # Step 3: Shred DEK key outside SQLite, null payload_enc + text_hmac, keep tombstone intervals/edges
-        store.keystore.destroy_key(row["key_id"])
         db.execute(
-            "UPDATE csu SET payload_enc=NULL, key_id=NULL, text_hmac=NULL, state='tombstoned' "
-            "WHERE csu_id=?",
+            "UPDATE csu SET payload_enc=NULL, text_hmac=NULL, state='tombstoned' WHERE csu_id=?",
             (target_csu_id,),
         )
-
-        # Step 4: Purge derived artifacts (FTS, embeddings, summaries) via derived_from lineage
         purged_fts, purged_emb, purged_sum = store.purge_derived_for_csu(target_csu_id)
 
-        # Step 5: Dependents whose governor was shredded enter needs_review
         needs_review_ids: list[str] = []
         for did in dependent_ids:
             drow = db.execute(
@@ -224,7 +215,12 @@ def delete_csu(
                 )
                 needs_review_ids.append(did)
 
-        # Step 7: Audit completion (IDs only, never deleted content)
+    # Stage 2: Shred external DEK key outside SQLite (resumable via reconcile_tombstoned_keys if interrupted)
+    store.keystore.destroy_key(row["key_id"])
+
+    # Stage 3: Finalize NULL key_id + append terminal delete audit record
+    with store.transaction() as db:
+        db.execute("UPDATE csu SET key_id=NULL WHERE csu_id=?", (target_csu_id,))
         audit_append(
             db,
             tx_now,

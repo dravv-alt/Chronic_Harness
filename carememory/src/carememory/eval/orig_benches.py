@@ -28,6 +28,7 @@ from typing import Any
 
 import numpy as np
 
+from ..assemble import assemble
 from ..gateway import MemoryGateway
 from ..models import day_to_iso
 from ..search.embed import Embedder
@@ -38,9 +39,10 @@ def _repo_root() -> Path:
 
 
 def _ensure_repo_imports() -> None:
-    root_str = str(_repo_root())
-    if root_str not in sys.path:
-        sys.path.insert(0, root_str)
+    root = _repo_root()
+    for p in (str(root / "careledger"), str(root)):
+        if p not in sys.path:
+            sys.path.insert(0, p)
 
 
 def enable_cuda_dlls() -> None:
@@ -1056,9 +1058,9 @@ def run_int_lh_and_str(embedder: Embedder, out_dir: Path) -> dict[str, Any]:
     return {"INT-LH-01": lh_results, "INT-STR-01": str_payload}
 
 
-def _eval_public_worker_batch(args: tuple[list[tuple], dict[str, np.ndarray]]) -> list[dict[str, Any]]:
+def _eval_public_worker_batch(args: tuple[list[tuple], dict[str, np.ndarray], bool]) -> list[dict[str, Any]]:
     """Worker evaluating public-memory items on `carememory` using pre-encoded GPU vectors."""
-    items, vec_subset = args
+    items, vec_subset, controls = args
     emb = Embedder(backend="hashed")
     emb._cache.update(vec_subset)
 
@@ -1091,57 +1093,70 @@ def _eval_public_worker_batch(args: tuple[list[tuple], dict[str, np.ndarray]]) -
                 for ident, cat, question, gold, answers, exp_override in queries:
                     # Enforce exact question[:200] parity with Care Ledger `Query.text`!
                     q_text = question[:200]
-                    ts = perf_counter()
-                    ctx = gw.assemble(
-                        agent="mon",
-                        role_name="monitoring",
-                        purpose="anomaly_check",
-                        patient_id="fixture",
-                        query=q_text,
-                        t=t0_iso,
-                        x=t0_iso,
-                        budget=budget,
-                    )
-                    dt_ms = (perf_counter() - ts) * 1000.0
-                    labels = {src[cid] for cid in ctx.manifest.included_ids if cid in src}
-                    body_text = " ".join(
-                        m.body for b in ctx.bundles for m in b.members
-                    ).casefold()
-                    ds_name = exp_override[1] if exp_override else dataset
-                    eid = exp_override[0] if exp_override else exp_id
-                    row = {
-                        "experiment_id": eid,
-                        "dataset": ds_name,
-                        "method": "carememory",
-                        "budget": budget,
-                        "group": group,
-                        "id": str(ident),
-                        "category": cat,
-                        "question_truncated": len(question) > 200,
-                        "tokens": ctx.manifest.used_tokens,
-                        "returned": len(labels),
-                        "gold": len(gold),
-                        "hits": len(labels & gold),
-                        "metric": "all_gold_evidence",
-                        "success": int(bool(gold) and gold <= labels),
-                        "latency_ms": round(dt_ms, 3),
-                    }
-                    if answers:
-                        row["metric"] = "gold_string_in_evidence"
-                        row["success"] = int(
-                            any(
-                                re.search(
-                                    r"(?<!\w)" + re.escape(a.casefold()) + r"(?!\w)",
-                                    body_text,
-                                )
-                                for a in answers
-                                if a
-                            )
+                    methods = ["carememory"]
+                    if controls:
+                        methods.extend(("BM25_uncapped_matched", "B5_hybrid_matched"))
+                    for method in methods:
+                        lexical = method == "BM25_uncapped_matched"
+                        ts = perf_counter()
+                        query_args = dict(
+                            agent="mon", role_name="monitoring", purpose="anomaly_check",
+                            patient_id="fixture", query=q_text, t=t0_iso, x=t0_iso, budget=budget,
                         )
-                    if cat in {"unanswerable", "5_adversarial"}:
-                        row["metric"] = "empty_packet_on_unanswerable"
-                        row["success"] = int(not labels)
-                    rows.append(row)
+                        if method == "carememory":
+                            ctx = gw.assemble(**query_args)
+                        else:
+                            ctx = assemble(
+                                gw.store, gw.policy, **query_args,
+                                embedder=None if lexical else emb,
+                                enable_closure=False, enable_soft_expansion=False,
+                                redundancy_policy="none" if lexical else "linear",
+                                candidate_limit=None if lexical else 40,
+                            )
+                        dt_ms = (perf_counter() - ts) * 1000.0
+                        labels = {src[cid] for cid in ctx.manifest.included_ids if cid in src}
+                        body_text = " ".join(
+                            m.body for b in ctx.bundles for m in b.members
+                        ).casefold()
+                        ds_name = exp_override[1] if exp_override else dataset
+                        eid = exp_override[0] if exp_override else exp_id
+                        row = {
+                            "experiment_id": eid,
+                            "dataset": ds_name,
+                            "method": method,
+                            "budget": budget,
+                            "group": group,
+                            "id": str(ident),
+                            "category": cat,
+                            "question_truncated": len(question) > 200,
+                            "tokens": ctx.manifest.used_tokens,
+                            "returned": len(labels),
+                            "gold": len(gold),
+                            "hits": len(labels & gold),
+                            "metric": "all_gold_evidence",
+                            "success": int(bool(gold) and gold <= labels),
+                            "latency_ms": round(dt_ms, 3),
+                        }
+                        if answers:
+                            row["metric"] = "gold_string_in_evidence"
+                            row["success"] = int(
+                                any(
+                                    re.search(
+                                        r"(?<!\w)" + re.escape(a.casefold()) + r"(?!\w)",
+                                        body_text,
+                                    )
+                                    for a in answers
+                                    if a
+                                )
+                            )
+                        if cat in {"unanswerable", "5_adversarial"}:
+                            row["metric"] = "empty_packet_on_unanswerable"
+                            row["success"] = int(not labels)
+                        row["expected_labels"] = sorted(gold)
+                        row["returned_labels"] = sorted(labels)
+                        row["included_ids"] = ctx.manifest.included_ids
+                        row["packet_status"] = ctx.manifest.status
+                        rows.append(row)
         finally:
             gw.close()
     return rows
@@ -1178,6 +1193,7 @@ def _run_public_dataset(
     embedder: Embedder,
     workers: int,
     label: str,
+    controls: bool = False,
 ) -> list[dict[str, Any]]:
     """Pre-encode texts on GPU in one batch, then evaluate sharded tasks via disk shards."""
     t_enc0 = perf_counter()
@@ -1194,7 +1210,7 @@ def _run_public_dataset(
     t_eval0 = perf_counter()
     work_items = _shard_large_items(items_with_exp, workers)
     if workers <= 1 or len(work_items) <= 1:
-        rows = _eval_public_worker_batch((work_items, vec_map))
+        rows = _eval_public_worker_batch((work_items, vec_map, controls))
     else:
         n_shards = max(workers, min(len(work_items), workers * 3))
         chunk_size = max(1, (len(work_items) + n_shards - 1) // n_shards)
@@ -1217,7 +1233,7 @@ def _run_public_dataset(
                             needed[q200] = vec_map[q200]
                 sp = tmp / f"shard_{s_idx}.pkl"
                 with sp.open("wb") as fh:
-                    pickle.dump((batch, needed), fh, protocol=pickle.HIGHEST_PROTOCOL)
+                    pickle.dump((batch, needed, controls), fh, protocol=pickle.HIGHEST_PROTOCOL)
                 shard_paths.append(str(sp))
             # Release main-process embedding copies before spawning / receiving rows
             vec_map.clear()
@@ -1239,6 +1255,7 @@ def run_public_benchmarks(
     budgets: tuple[int, ...] = (256, 512, 1024, 2048),
     workers: int = 8,
     suites: tuple[str, ...] = ("mab", "lme", "locomo"),
+    controls: bool = False,
 ) -> dict[str, Any]:
     """Run public benchmarks matching original splits and write exact mirror files."""
     _ensure_repo_imports()
@@ -1258,21 +1275,21 @@ def run_public_benchmarks(
         for eid, src in (("PB-MAB-02", "ruler_qa1_197K"), ("PB-MAB-03", "ruler_qa2_421K")):
             for ds, grp, recs, qs in build_mab_items(cache, src):
                 mab_items.append((eid, ds, grp, recs, qs, budgets))
-        all_rows.extend(_run_public_dataset(items_with_exp=mab_items, embedder=embedder, workers=workers, label="MAB"))
+        all_rows.extend(_run_public_dataset(items_with_exp=mab_items, embedder=embedder, workers=workers, label="MAB", controls=controls))
 
     if "lme" in suites:
         lme_items = [
             ("PB-LME-02", ds, grp, recs, qs, budgets)
             for ds, grp, recs, qs in build_longmemeval_items(cache)
         ]
-        all_rows.extend(_run_public_dataset(items_with_exp=lme_items, embedder=embedder, workers=workers, label="LongMemEval-S"))
+        all_rows.extend(_run_public_dataset(items_with_exp=lme_items, embedder=embedder, workers=workers, label="LongMemEval-S", controls=controls))
 
     if "locomo" in suites:
         loc_items = [
             ("PB-LCM-02", ds, grp, recs, qs, budgets)
             for ds, grp, recs, qs in build_locomo_items(cache, include_cat5=True)
         ]
-        all_rows.extend(_run_public_dataset(items_with_exp=loc_items, embedder=embedder, workers=workers, label="LoCoMo"))
+        all_rows.extend(_run_public_dataset(items_with_exp=loc_items, embedder=embedder, workers=workers, label="LoCoMo", controls=controls))
 
     # Write comparative_trials.csv (exact 15 columns of original comparative_trials.csv)
     fieldnames = [
@@ -1280,9 +1297,13 @@ def run_public_benchmarks(
         "question_truncated", "tokens", "returned", "gold", "hits", "metric", "success", "latency_ms",
     ]
     with (analysis_dir / "comparative_trials.csv").open("w", encoding="utf8", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=fieldnames)
+        w = csv.DictWriter(f, fieldnames=fieldnames, extrasaction="ignore")
         w.writeheader()
         w.writerows(all_rows)
+
+    with (analysis_dir / "comparative_evidence.jsonl").open("w", encoding="utf8") as f:
+        for row in all_rows:
+            f.write(json.dumps(row, ensure_ascii=False) + "\n")
 
     comp_summary = aggregate_comparative(all_rows)
     if "mab" in suites:
@@ -1296,7 +1317,7 @@ def run_public_benchmarks(
         qa2_split = {}
         for budget in budgets:
             sub = [
-                r for r in all_rows if r["experiment_id"] == "PB-MAB-03" and int(r["budget"]) == budget
+                r for r in all_rows if r["method"] == "carememory" and r["experiment_id"] == "PB-MAB-03" and int(r["budget"]) == budget
             ]
             qa2_split[f"carememory@{budget}"] = {
                 "binary_yes_no": summarize_rows([r for r in sub if r["id"] in qa2_binary_ids]),
@@ -1312,7 +1333,7 @@ def run_public_benchmarks(
     pb01_rows = [
         {k: r[k] for k in ("dataset", "group", "id", "category", "question_truncated", "tokens", "returned", "gold", "hits", "metric", "success")}
         for r in all_rows
-        if int(r["budget"]) == 512
+        if r["method"] == "carememory" and int(r["budget"]) == 512
         and r["experiment_id"] in {"PB-LME-02", "PB-LCM-02", "PB-MAB-02"}
     ]
     if pb01_rows:
@@ -1359,6 +1380,7 @@ def main() -> None:
         default=Path(__file__).resolve().parents[3] / "results/original_bench_parity",
     )
     parser.add_argument("--workers", type=int, default=8)
+    parser.add_argument("--public-controls", action="store_true")
     args = parser.parse_args()
 
     out_dir = args.output_dir
@@ -1387,7 +1409,7 @@ def main() -> None:
             cache=args.cache,
             pub_dir=pub_dir,
             analysis_dir=analysis_dir,
-            workers=args.workers,
+            workers=args.workers, controls=args.public_controls,
             suites=("mab", "lme", "locomo"),
         )
         print(f"Public parity artifacts written to {analysis_dir} in {perf_counter()-t0:.1f}s", flush=True)

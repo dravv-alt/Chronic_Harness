@@ -252,6 +252,13 @@ def resolve_conflict(
     ).fetchone()
     if row is None:
         raise KeyError(f"Conflict not found: {conflict_id}")
+    if row["status"] == "resolved":
+        if row["resolution_csu_id"] == resolution_csu_id:
+            return dict(row)
+        raise ValueError(
+            f"Conflict {conflict_id} already resolved with '{row['resolution_csu_id']}', "
+            f"cannot overwrite with '{resolution_csu_id}'"
+        )
     res_csu = db.execute(
         "SELECT csu_id, state FROM csu WHERE csu_id=? AND patient_id=?",
         (resolution_csu_id, patient_id),

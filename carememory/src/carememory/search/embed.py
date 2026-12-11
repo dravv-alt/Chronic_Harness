@@ -12,6 +12,7 @@ from typing import Any
 import numpy as np
 
 from ..policy import PolicyEngine
+from ..revision import temporal_slice_exists_sql
 from ..store import canonical_json
 
 _CHROMA_ARCHIVE = (
@@ -71,7 +72,7 @@ class Embedder:
                         model_raw, sess_options=opts, providers=providers
                     )
                     self._tokenizer = tok
-                    self.active_backend = f"onnx:{providers[0]}"
+                    self.active_backend = f"onnx:{self._ort_session.get_providers()[0]}"
                 except Exception:
                     self._ort_session = None
                     self._tokenizer = None
@@ -181,8 +182,7 @@ class Embedder:
             f"JOIN csu c ON ('emb:' || c.csu_id) = d.artifact_id "
             f"WHERE d.artifact_type='embedding' AND d.vector IS NOT NULL AND {where_sql} "
             f"AND c.state != 'tombstoned' "
-            f"AND c.valid_from <= ? AND (c.valid_to IS NULL OR ? < c.valid_to) "
-            f"AND c.tx_from <= ? AND (c.tx_to IS NULL OR ? < c.tx_to)",
+            f"AND {temporal_slice_exists_sql('c')}",
             tuple(params) + (t, t, x, x),
         ).fetchall()
         if not rows:

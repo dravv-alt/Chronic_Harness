@@ -14,14 +14,24 @@ from .models import (
     ConditionWitness,
     ContextManifest,
     GovernanceStub,
+    SOFT_RELS,
     evaluate_predicate,
 )
 from .policy import PolicyEngine
+from .revision import slice_active_at, temporal_slice_exists_sql
 from .store import MemoryStore
 
 
-def valid_at(r: sqlite3.Row | dict[str, Any], t: str, x: str) -> bool:
+def valid_at(
+    r: sqlite3.Row | dict[str, Any],
+    t: str,
+    x: str,
+    *,
+    db: sqlite3.Connection | None = None,
+) -> bool:
     """Check whether CSU r is active at clinical time t and transaction time x."""
+    if db is not None:
+        return slice_active_at(db, str(r["csu_id"]), t, x)
     if r["valid_from"] > t:
         return False
     if r["valid_to"] is not None and t >= r["valid_to"]:
@@ -43,7 +53,7 @@ def hard_bundle(
 ) -> set[str] | None:
     """Anchored BFS over hard=1 edges valid at (t, x). Never returns disconnected satellites."""
     seed_row = db.execute("SELECT * FROM csu WHERE csu_id=?", (seed,)).fetchone()
-    if seed_row is None or not valid_at(seed_row, t, x):
+    if seed_row is None or not valid_at(seed_row, t, x, db=db):
         return set()
     if not include_tombstoned_in_closure and seed_row["state"] == "tombstoned":
         return set()
@@ -65,7 +75,7 @@ def hard_bundle(
             r_node = db.execute("SELECT * FROM csu WHERE csu_id=?", (nxt,)).fetchone()
             if r_node is None:
                 continue
-            if not valid_at(r_node, t, x):
+            if not valid_at(r_node, t, x, db=db):
                 continue
             if not include_tombstoned_in_closure and r_node["state"] == "tombstoned":
                 continue
@@ -101,13 +111,12 @@ def find_condition_witness(
 
     consents = policy.active_consents(store.conn, patient_id)
     where_sql, params = policy.compile_sql_filter(
-        role_name, purpose, patient_id, consents, x
+        role_name, purpose, patient_id, consents, x, table_alias="c"
     )
     rows = store.conn.execute(
-        f"SELECT * FROM csu WHERE {where_sql} AND kind IN ('observation', 'device_reading') "
-        "AND state != 'tombstoned' AND valid_from <= ? AND (valid_to IS NULL OR ? < valid_to) "
-        "AND tx_from <= ? AND (tx_to IS NULL OR ? < tx_to) "
-        "ORDER BY valid_from DESC, tx_from DESC, csu_id DESC",
+        f"SELECT c.* FROM csu c WHERE {where_sql} AND c.kind IN ('observation', 'device_reading') "
+        f"AND c.state != 'tombstoned' AND {temporal_slice_exists_sql('c')} "
+        f"ORDER BY c.valid_from DESC, c.tx_from DESC, c.csu_id DESC",
         tuple(params) + (t, t, x, x),
     ).fetchall()
 
@@ -153,6 +162,50 @@ def find_condition_witness(
     )
 
 
+def soft_expand(
+    db: sqlite3.Connection,
+    core_ids: set[str],
+    t: str,
+    x: str,
+    *,
+    max_extra: int = 4,
+) -> tuple[set[str], list[tuple[str, str, str, int]]]:
+    """Attach bounded 1-hop optional SOFT_RELS satellites active at (t, x) without crossing hard gates."""
+    if not core_ids or max_extra <= 0:
+        return set(), []
+    id_list = sorted(core_ids)
+    ph = ",".join("?" for _ in id_list)
+    soft_ph = ",".join("?" for _ in SOFT_RELS)
+    rows = db.execute(
+        f"SELECT src, dst, rel FROM edge WHERE hard=0 AND rel IN ({soft_ph}) "
+        f"AND tx_from <= ? AND (tx_to IS NULL OR ? < tx_to) "
+        f"AND (src IN ({ph}) OR dst IN ({ph})) ORDER BY src, dst, rel",
+        tuple(SOFT_RELS) + (x, x) + tuple(id_list) + tuple(id_list),
+    ).fetchall()
+
+    soft_ids: set[str] = set()
+    cand_edges: list[tuple[str, str, str, int]] = []
+    for er in rows:
+        src, dst, rel = str(er["src"]), str(er["dst"]), str(er["rel"])
+        nbr = dst if src in core_ids and dst not in core_ids else (src if dst in core_ids and src not in core_ids else None)
+        if nbr is None:
+            continue
+        if nbr not in soft_ids:
+            if len(soft_ids) >= max_extra:
+                continue
+            nrow = db.execute("SELECT * FROM csu WHERE csu_id=?", (nbr,)).fetchone()
+            if nrow is None or nrow["state"] == "tombstoned" or not valid_at(nrow, t, x, db=db):
+                continue
+            # Only attach optional satellites whose own hard closure is contained in core_ids | {nbr}
+            own_hard = hard_bundle(db, nbr, t, x, max_nodes=len(core_ids) + 4)
+            if own_hard is None or not own_hard.issubset(core_ids | {nbr}):
+                continue
+            soft_ids.add(nbr)
+        if nbr in soft_ids:
+            cand_edges.append((src, dst, rel, 0))
+    return soft_ids, cand_edges
+
+
 def apply_policy_to_bundle(
     store: MemoryStore,
     policy: PolicyEngine,
@@ -166,21 +219,27 @@ def apply_policy_to_bundle(
     x: str,
     pinned: bool = False,
     score: float = 1.0,
+    soft_member_ids: set[str] | None = None,
+    soft_edges: list[tuple[str, str, str, int]] | None = None,
 ) -> BundleView:
-    """Evaluate policy over every node in a hard bundle, inserting governance stubs cleanly."""
+    """Evaluate policy over core hard bundle + optional soft satellites, emitting stubs only for core dependencies."""
     consents = policy.active_consents(store.conn, patient_id)
     id_list = sorted(member_ids)
+    soft_only_ids = sorted(set(soft_member_ids or set()) - member_ids)
+    all_lookup_ids = sorted(member_ids | set(soft_only_ids))
     ph = ",".join("?" for _ in id_list)
+    ph_all = ",".join("?" for _ in all_lookup_ids)
     rows = {
         r["csu_id"]: r
         for r in store.conn.execute(
-            f"SELECT * FROM csu WHERE csu_id IN ({ph})", tuple(id_list)
+            f"SELECT * FROM csu WHERE csu_id IN ({ph_all})", tuple(all_lookup_ids)
         ).fetchall()
     }
     edges_raw = store.conn.execute(
-        f"SELECT src, dst, rel, hard FROM edge WHERE hard=1 AND tx_to IS NULL "
+        f"SELECT src, dst, rel, hard FROM edge WHERE hard=1 "
+        f"AND tx_from <= ? AND (tx_to IS NULL OR ? < tx_to) "
         f"AND src IN ({ph}) AND dst IN ({ph})",
-        tuple(id_list) + tuple(id_list),
+        (x, x) + tuple(id_list) + tuple(id_list),
     ).fetchall()
     hard_edges = [
         (r["src"], r["dst"], r["rel"], int(r["hard"])) for r in edges_raw
@@ -188,7 +247,8 @@ def apply_policy_to_bundle(
 
     decisions = {
         cid: policy.evaluate_row(role_name, purpose, rows[cid], consents, x)
-        for cid in id_list
+        for cid in all_lookup_ids
+        if cid in rows
     }
 
     # Check if strict category withhold requires withholding governed nodes when a governor is denied
@@ -206,7 +266,7 @@ def apply_policy_to_bundle(
         if src in denied_governor_ids and dst not in denied_governor_ids:
             gov_row = rows[src]
             gov_dec = decisions[src]
-            if gov_row["state"] != "tombstoned" and policy.should_withhold_governed(role_name, gov_row):
+            if policy.should_withhold_governed(role_name, gov_row):
                 withheld_sensitive = True
                 break
             stubs.append(policy.build_stub(gov_row, dst, rel, gov_dec))
@@ -214,7 +274,7 @@ def apply_policy_to_bundle(
             # Soft defensive bidirectional stub if a denied/tombstoned node is attached to src
             att_row = rows[dst]
             att_dec = decisions[dst]
-            if att_row["state"] != "tombstoned" and policy.should_withhold_governed(role_name, att_row):
+            if policy.should_withhold_governed(role_name, att_row):
                 withheld_sensitive = True
                 break
             stubs.append(policy.build_stub(att_row, src, rel, att_dec))
@@ -237,13 +297,17 @@ def apply_policy_to_bundle(
 
     members: list[BundleMember] = []
     witnesses: list[ConditionWitness] = []
-    for cid in id_list:
-        row = rows[cid]
-        dec = decisions[cid]
-        if row["state"] == "tombstoned" or dec.effect == "deny":
+    permitted_soft_ids: set[str] = set()
+    for cid in id_list + soft_only_ids:
+        is_soft = cid not in member_ids
+        row = rows.get(cid)
+        dec = decisions.get(cid)
+        if row is None or dec is None or row["state"] == "tombstoned" or dec.effect == "deny":
             continue
         payload = store.decode_csu(row)
         display_body, summary = policy.redact_body(row, payload, dec)
+        if is_soft:
+            permitted_soft_ids.add(cid)
         members.append(
             BundleMember(
                 csu_id=cid,
@@ -296,6 +360,10 @@ def apply_policy_to_bundle(
         )
 
     included_id_set = {m.csu_id for m in members}
+    visible_soft_edges = [
+        e for e in (soft_edges or []) if e[0] in included_id_set and e[1] in included_id_set
+    ]
+    all_edges = sorted(set(hard_edges) | set(visible_soft_edges))
     active_conflicts = list_conflicts(
         store.conn, patient_id, status="open", csu_ids=included_id_set | member_ids
     )
@@ -305,7 +373,7 @@ def apply_policy_to_bundle(
         root=root,
         member_ids=member_ids,
         members=members,
-        edges=hard_edges,
+        edges=all_edges,
         stubs=stubs,
         witnesses=witnesses,
         conflict_ids=conflict_ids,
@@ -313,6 +381,7 @@ def apply_policy_to_bundle(
         score=score,
         tokens=0,  # populated by assembler exact renderer
         denied_all=False,
+        soft_member_ids=permitted_soft_ids,
     )
 
 
@@ -342,7 +411,7 @@ def verify_closure(
         if row is None:
             violations.append(f"G1.4 missing included CSU {uid}")
             continue
-        if not valid_at(row, t, x):
+        if not valid_at(row, t, x, db=db):
             violations.append(f"G1.4 superseded/invalid CSU {uid} appeared at ({t}, {x})")
         if row["state"] == "tombstoned":
             violations.append(f"G1.4 tombstoned CSU {uid} appeared in content")
@@ -366,9 +435,10 @@ def verify_closure(
             else:
                 # Out-of-scope or tombstoned governor/neighbor must have a stub attached
                 edge_exists = db.execute(
-                    "SELECT 1 FROM edge WHERE hard=1 AND tx_to IS NULL "
+                    "SELECT 1 FROM edge WHERE hard=1 "
+                    "AND tx_from <= ? AND (tx_to IS NULL OR ? < tx_to) "
                     "AND ((src=? AND dst=?) OR (src=? AND dst=?))",
-                    (neighbor_id, uid, uid, neighbor_id),
+                    (x, x, neighbor_id, uid, uid, neighbor_id),
                 ).fetchone()
                 if edge_exists is not None and (
                     neighbor_id not in stub_governors

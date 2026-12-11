@@ -17,12 +17,48 @@ class PolicyDisagreementError(RuntimeError):
     """Raised if compiled SQL filter and row-level decide() ever diverge."""
 
 
+def _consent_matches_request(
+    consent: sqlite3.Row | dict[str, Any],
+    *,
+    role_name: str | None,
+    purpose: str,
+    now: str,
+) -> bool:
+    """Single canonical check evaluating consent time window, revocation, purpose, and optional role scope."""
+    purposes = (
+        json.loads(consent["purposes"])
+        if isinstance(consent["purposes"], str)
+        else consent["purposes"]
+    )
+    if purpose not in purposes:
+        return False
+    if not (consent["granted_tx"] <= now):
+        return False
+    if consent["expires_tx"] is not None and now >= consent["expires_tx"]:
+        return False
+    if consent["revoked_tx"] is not None:
+        return False
+
+    raw_roles = (
+        consent["role_names"]
+        if (hasattr(consent, "keys") and "role_names" in consent.keys())
+        else None
+    )
+    if raw_roles is not None:
+        allowed_roles = json.loads(raw_roles) if isinstance(raw_roles, str) else list(raw_roles)
+        if allowed_roles and role_name is not None and role_name not in allowed_roles:
+            return False
+    return True
+
+
 def decide(
     role: dict[str, Any],
     purpose: str,
     csu: sqlite3.Row | dict[str, Any],
     consents: list[sqlite3.Row | dict[str, Any]],
     now: str,
+    *,
+    role_name: str | None = None,
 ) -> Decision:
     """Exact Section 6 row-level Policy Decision Point."""
     if purpose not in role.get("purposes", []):
@@ -35,27 +71,21 @@ def decide(
     if csu["sensitivity"] in role.get("deny_sensitivity", []):
         return Decision("deny", ["R-SENS"], None, "category barred for role")
 
+    resolved_role = role_name or role.get("_name")
     cid: str | None = None
     if csu["sensitivity"] != "general":
         matched = None
         for c in consents:
-            purposes = (
-                json.loads(c["purposes"])
-                if isinstance(c["purposes"], str)
-                else c["purposes"]
-            )
+            if not _consent_matches_request(
+                c, role_name=resolved_role, purpose=purpose, now=now
+            ):
+                continue
             sensitivities = (
                 json.loads(c["sensitivities"])
                 if isinstance(c["sensitivities"], str)
                 else c["sensitivities"]
             )
-            if (
-                purpose in purposes
-                and csu["sensitivity"] in sensitivities
-                and c["granted_tx"] <= now
-                and (c["expires_tx"] is None or now < c["expires_tx"])
-                and c["revoked_tx"] is None
-            ):
+            if csu["sensitivity"] in sensitivities:
                 matched = c
                 break
         if matched is None:
@@ -63,7 +93,7 @@ def decide(
                 "deny",
                 ["R-CONSENT"],
                 None,
-                "no active consent for category and purpose",
+                "no active consent for category, role, and purpose",
             )
         cid = matched["consent_id"]
 
@@ -82,7 +112,11 @@ class PolicyEngine:
     def __init__(self, roles_path: Path | str | None = None):
         self.roles_path = Path(roles_path) if roles_path else _DEFAULT_ROLES_PATH
         raw = yaml.safe_load(self.roles_path.read_text(encoding="utf-8"))
-        self.roles: dict[str, dict[str, Any]] = raw["roles"]
+        self.roles: dict[str, dict[str, Any]] = {}
+        for rname, cfg in raw["roles"].items():
+            entry = dict(cfg)
+            entry["_name"] = rname
+            self.roles[rname] = entry
 
     def get_role(self, role_name: str) -> dict[str, Any]:
         if role_name not in self.roles:
@@ -93,33 +127,31 @@ class PolicyEngine:
         self, db: sqlite3.Connection, patient_id: str
     ) -> list[sqlite3.Row]:
         return db.execute(
-            "SELECT consent_id, patient_id, purposes, sensitivities, granted_tx, expires_tx, revoked_tx "
+            "SELECT consent_id, patient_id, purposes, sensitivities, role_names, granted_tx, expires_tx, revoked_tx "
             "FROM consent WHERE patient_id=?",
             (patient_id,),
         ).fetchall()
 
     def active_sensitivities_for(
-        self, consents: list[sqlite3.Row | dict[str, Any]], purpose: str, now: str
+        self,
+        consents: list[sqlite3.Row | dict[str, Any]],
+        purpose: str,
+        now: str,
+        *,
+        role_name: str | None = None,
     ) -> set[str]:
         allowed: set[str] = set()
         for c in consents:
-            purposes = (
-                json.loads(c["purposes"])
-                if isinstance(c["purposes"], str)
-                else c["purposes"]
-            )
-            if (
-                purpose in purposes
-                and c["granted_tx"] <= now
-                and (c["expires_tx"] is None or now < c["expires_tx"])
-                and c["revoked_tx"] is None
+            if not _consent_matches_request(
+                c, role_name=role_name, purpose=purpose, now=now
             ):
-                sens = (
-                    json.loads(c["sensitivities"])
-                    if isinstance(c["sensitivities"], str)
-                    else c["sensitivities"]
-                )
-                allowed.update(sens)
+                continue
+            sens = (
+                json.loads(c["sensitivities"])
+                if isinstance(c["sensitivities"], str)
+                else c["sensitivities"]
+            )
+            allowed.update(sens)
         return allowed
 
     def compile_sql_filter(
@@ -171,7 +203,9 @@ class PolicyEngine:
             clauses.append(f"{prefix}sensitivity NOT IN ({ph})")
             params.extend(denied_sens)
 
-        consented_sens = sorted(self.active_sensitivities_for(consents, purpose, now))
+        consented_sens = sorted(
+            self.active_sensitivities_for(consents, purpose, now, role_name=role_name)
+        )
         if consented_sens:
             ph = ",".join("?" for _ in consented_sens)
             clauses.append(
@@ -191,7 +225,7 @@ class PolicyEngine:
         consents: list[sqlite3.Row | dict[str, Any]],
         now: str,
     ) -> Decision:
-        return decide(self.get_role(role_name), purpose, csu, consents, now)
+        return decide(self.get_role(role_name), purpose, csu, consents, now, role_name=role_name)
 
     def fetch_authorized_csus(
         self,
@@ -262,10 +296,16 @@ class PolicyEngine:
     def should_withhold_governed(
         self, role_name: str, denied_governor: sqlite3.Row | dict[str, Any]
     ) -> bool:
-        """Per-category strict override: withhold governed fact if governor sensitivity is ultra-sensitive."""
+        """Per-category or tombstone strict override: withhold governed fact when configured."""
         role = self.get_role(role_name)
         strict_cats = set(role.get("withhold_governed_on_deny_sensitivity", []))
-        return denied_governor["sensitivity"] in strict_cats
+        if denied_governor["sensitivity"] in strict_cats:
+            return True
+        if denied_governor["state"] == "tombstoned" and bool(
+            role.get("withhold_governed_on_tombstone", False)
+        ):
+            return True
+        return False
 
     def build_stub(
         self,

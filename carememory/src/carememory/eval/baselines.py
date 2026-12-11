@@ -10,7 +10,9 @@ import numpy as np
 
 from ..models import count_tokens, iso_to_day
 from ..policy import PolicyEngine
+from ..revision import temporal_slice_exists_sql
 from ..search.embed import Embedder
+from ..search.fts import extract_content_terms, fts_search
 from ..store import MemoryStore
 
 
@@ -32,6 +34,7 @@ def _load_patient_rows_for_baseline(
     purpose: str | None = None,
 ) -> list[dict[str, Any]]:
     """Fetch valid patient records (either unfiltered for B1/B2 or metadata-filtered for B3)."""
+    slice_sql = temporal_slice_exists_sql("csu")
     if policy is not None and role_name and purpose:
         consents = policy.active_consents(store.conn, patient_id)
         where_sql, params = policy.compile_sql_filter(
@@ -39,14 +42,14 @@ def _load_patient_rows_for_baseline(
         )
         rows = store.conn.execute(
             f"SELECT * FROM csu WHERE {where_sql} AND state != 'tombstoned' "
-            "AND valid_from <= ? AND tx_from <= ? ORDER BY valid_from, tx_from, csu_id",
-            tuple(params) + (t, x),
+            f"AND {slice_sql} ORDER BY valid_from, tx_from, csu_id",
+            tuple(params) + (t, t, x, x),
         ).fetchall()
     else:
         rows = store.conn.execute(
             "SELECT * FROM csu WHERE patient_id=? AND state != 'tombstoned' "
-            "AND valid_from <= ? AND tx_from <= ? ORDER BY valid_from, tx_from, csu_id",
-            (patient_id, t, x),
+            f"AND {slice_sql} ORDER BY valid_from, tx_from, csu_id",
+            (patient_id, t, t, x, x),
         ).fetchall()
 
     out: list[dict[str, Any]] = []
@@ -259,6 +262,172 @@ def run_b3_filtered_recency_rag(
     return BaselineResult(
         method="B3_filtered_recency",
         text="\n".join(chosen_txt),
+        returned_ids=chosen_ids,
+        tokens=used,
+    )
+
+
+def run_b4_temporal_sql(
+    store: MemoryStore,
+    policy: PolicyEngine,
+    *,
+    role_name: str,
+    purpose: str,
+    patient_id: str,
+    query: str,
+    t: str,
+    x: str,
+    budget: int,
+) -> BaselineResult:
+    """B4 structured temporal SQL comparator: canonical csu_slice + SQL FK hard-edge join without graph ranking."""
+    rows = _load_patient_rows_for_baseline(store, patient_id, t, x, policy, role_name, purpose)
+    if not rows:
+        return BaselineResult(method="B4_temporal_sql", text="", returned_ids=[], tokens=0)
+
+    by_id = {r["csu_id"]: r for r in rows}
+    ids = list(by_id)
+    ph = ",".join("?" for _ in ids)
+    adj: dict[str, set[str]] = {cid: {cid} for cid in ids}
+    for er in store.conn.execute(
+        f"SELECT src, dst FROM edge WHERE hard=1 AND tx_from <= ? AND (tx_to IS NULL OR ? < tx_to) "
+        f"AND src IN ({ph}) AND dst IN ({ph})",
+        (x, x) + tuple(ids) + tuple(ids),
+    ).fetchall():
+        src, dst = str(er["src"]), str(er["dst"])
+        adj[src].add(dst)
+        adj[dst].add(src)
+
+    q_terms = set(extract_content_terms(query))
+    scored: list[tuple[int, float, str]] = []
+    for r in rows:
+        terms = set(extract_content_terms(r["body"]))
+        overlap = len(q_terms & terms) if q_terms else 0
+        scored.append((overlap, iso_to_day(r["valid_from"]), r["csu_id"]))
+    scored.sort(key=lambda item: (item[0], item[1], item[2]), reverse=True)
+
+    chosen_ids: list[str] = []
+    seen: set[str] = set()
+    lines: list[str] = []
+    used = 0
+    for _, _, seed_id in scored:
+        if seed_id in seen:
+            continue
+        group_ids = [cid for cid in sorted(adj[seed_id]) if cid not in seen and cid in by_id]
+        group_lines = [
+            f"- {by_id[cid]['csu_id']} ({by_id[cid]['kind']}, {by_id[cid]['valid_from'][:10]}): {by_id[cid]['body']}"
+            for cid in group_ids
+        ]
+        gtoks = sum(count_tokens(line) for line in group_lines)
+        if used + gtoks <= budget:
+            chosen_ids.extend(group_ids)
+            seen.update(group_ids)
+            lines.extend(group_lines)
+            used += gtoks
+    return BaselineResult(
+        method="B4_temporal_sql",
+        text="\n".join(lines),
+        returned_ids=chosen_ids,
+        tokens=used,
+    )
+
+
+def run_b5_hybrid_rrf(
+    store: MemoryStore,
+    embedder: Embedder | None,
+    policy: PolicyEngine,
+    *,
+    role_name: str,
+    purpose: str,
+    patient_id: str,
+    query: str,
+    t: str,
+    x: str,
+    budget: int,
+) -> BaselineResult:
+    """B5 flat Hybrid RRF + MMR comparator at identical (t, x, policy) without graph closure, stubs, or pinning."""
+    rows = _load_patient_rows_for_baseline(store, patient_id, t, x, policy, role_name, purpose)
+    if not rows:
+        return BaselineResult(method="B5_hybrid_rrf", text="", returned_ids=[], tokens=0)
+    by_id = {r["csu_id"]: r for r in rows}
+
+    fts_hits = fts_search(
+        store.conn,
+        policy,
+        role_name=role_name,
+        purpose=purpose,
+        patient_id=patient_id,
+        query=query,
+        t=t,
+        x=x,
+        k=40,
+    )
+    vec_hits = (
+        embedder.search(
+            store.conn,
+            policy,
+            role_name=role_name,
+            purpose=purpose,
+            patient_id=patient_id,
+            query=query,
+            t=t,
+            x=x,
+            k=40,
+        )
+        if embedder is not None
+        else []
+    )
+    fts_set = {cid for cid, _ in fts_hits}
+    active_backend = getattr(embedder, "active_backend", "hashed") if embedder is not None else "hashed"
+    vec_floor = 0.24 if active_backend != "hashed" else 0.28
+
+    scores: dict[str, float] = {}
+    for rank, (cid, raw_sc) in enumerate(fts_hits):
+        if cid in by_id:
+            scores[cid] = scores.get(cid, 0.0) + 1.25 / (rank + 20.0) + min(1.0, max(0.0, raw_sc) / 20.0) * 0.15
+    for rank, (cid, cos_sc) in enumerate(vec_hits):
+        if cid not in by_id or (cid not in fts_set and cos_sc < vec_floor):
+            continue
+        scores[cid] = scores.get(cid, 0.0) + 1.00 / (rank + 20.0) + max(0.0, cos_sc) * 0.25
+
+    q_terms = set(extract_content_terms(query))
+    pool = [cid for cid, _ in sorted(scores.items(), key=lambda kv: (-kv[1], kv[0]))]
+    cand_terms = {cid: set(extract_content_terms(by_id[cid]["body"])) for cid in pool}
+
+    chosen_ids: list[str] = []
+    chosen_sets: list[set[str]] = []
+    covered_q: set[str] = set()
+    lines: list[str] = []
+    used = 0
+    remaining = list(pool)
+    while remaining:
+        best_idx = -1
+        best_key: tuple[float, str] | None = None
+        for idx, cid in enumerate(remaining):
+            bt = cand_terms[cid]
+            max_sim = max(
+                (len(bt & cs) / len(bt | cs) for cs in chosen_sets if (bt or cs)),
+                default=0.0,
+            )
+            novel_q = len((bt & q_terms) - covered_q) / len(q_terms) if q_terms else 0.0
+            eff = scores[cid] * (1.0 - 0.65 * max_sim) + 0.05 * novel_q
+            ck = (-eff, cid)
+            if best_key is None or ck < best_key:
+                best_key = ck
+                best_idx = idx
+        cid = remaining.pop(best_idx)
+        rec = by_id[cid]
+        line = f"- {rec['csu_id']} ({rec['kind']}, {rec['valid_from'][:10]}): {rec['body']}"
+        tok = count_tokens(line)
+        if used + tok <= budget:
+            chosen_ids.append(cid)
+            lines.append(line)
+            used += tok
+            if cand_terms[cid]:
+                chosen_sets.append(cand_terms[cid])
+                covered_q |= (cand_terms[cid] & q_terms)
+    return BaselineResult(
+        method="B5_hybrid_rrf",
+        text="\n".join(lines),
         returned_ids=chosen_ids,
         tokens=used,
     )

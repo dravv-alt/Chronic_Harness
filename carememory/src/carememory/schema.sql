@@ -20,8 +20,22 @@ CREATE TABLE IF NOT EXISTS csu (
   initial_valid_to TEXT,
   tx_from TEXT NOT NULL,
   tx_to TEXT,
+  lineage_id TEXT,
+  operation_id TEXT,
+  operation_hash TEXT,
   state TEXT NOT NULL DEFAULT 'active'
     CHECK(state IN ('active', 'needs_review', 'tombstoned'))
+);
+
+CREATE TABLE IF NOT EXISTS csu_slice (
+  slice_id TEXT PRIMARY KEY,
+  csu_id TEXT NOT NULL REFERENCES csu(csu_id),
+  patient_id TEXT NOT NULL,
+  lineage_id TEXT NOT NULL,
+  valid_from TEXT NOT NULL,
+  valid_to TEXT,
+  tx_from TEXT NOT NULL,
+  tx_to TEXT
 );
 
 CREATE TABLE IF NOT EXISTS edge (
@@ -51,6 +65,7 @@ CREATE TABLE IF NOT EXISTS consent (
   patient_id TEXT NOT NULL,
   purposes TEXT NOT NULL,
   sensitivities TEXT NOT NULL,
+  role_names TEXT,
   granted_tx TEXT NOT NULL,
   expires_tx TEXT,
   revoked_tx TEXT
@@ -89,6 +104,8 @@ CREATE TABLE IF NOT EXISTS review_queue (
 
 CREATE INDEX IF NOT EXISTS csu_patient ON csu(patient_id, kind, slot);
 CREATE INDEX IF NOT EXISTS csu_temporal ON csu(patient_id, valid_from, valid_to, tx_from, tx_to);
+CREATE INDEX IF NOT EXISTS csu_slice_lookup ON csu_slice(patient_id, tx_from, tx_to, valid_from, valid_to, csu_id);
+CREATE INDEX IF NOT EXISTS csu_slice_csu ON csu_slice(csu_id, tx_to);
 CREATE INDEX IF NOT EXISTS edge_src ON edge(src);
 CREATE INDEX IF NOT EXISTS edge_dst ON edge(dst);
 CREATE INDEX IF NOT EXISTS derived_patient ON derived_index(patient_id, artifact_type);

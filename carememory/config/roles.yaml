@@ -4,6 +4,7 @@ roles:
     kinds: [observation, claim, diagnosis, medication, contraindication, condition, note]
     deny_sensitivity: [mental_health, reproductive, hiv]
     withhold_governed_on_deny_sensitivity: [hiv]
+    withhold_governed_on_tombstone: false
     detail:
       note: summary
       diagnosis: full
@@ -22,6 +23,7 @@ roles:
     kinds: [observation, device_reading, order, medication, contraindication, condition, exception]
     deny_sensitivity: [mental_health, reproductive, hiv]
     withhold_governed_on_deny_sensitivity: [hiv]
+    withhold_governed_on_tombstone: false
     detail:
       order: full
       medication: full
@@ -41,6 +43,7 @@ roles:
     kinds: all
     deny_sensitivity: [hiv]
     withhold_governed_on_deny_sensitivity: [hiv]
+    withhold_governed_on_tombstone: false
     detail:
       default: full
     can_delete: false
@@ -53,6 +56,7 @@ roles:
     kinds: all
     deny_sensitivity: []
     withhold_governed_on_deny_sensitivity: []
+    withhold_governed_on_tombstone: false
     detail:
       default: full
     can_delete: true

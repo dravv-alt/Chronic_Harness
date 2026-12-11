@@ -37,7 +37,13 @@ class _LocalHfExtractor:
         start, end = decoded.find("{"), decoded.rfind("}")
         if start == -1 or end <= start:
             return {"csus": [], "edges": [], "overall_confidence": 0.2}
-        return json.loads(decoded[start : end + 1])
+        try:
+            proposal = json.loads(decoded[start : end + 1])
+        except json.JSONDecodeError:
+            proposal = None
+        if not isinstance(proposal, dict):
+            return {"csus": [], "edges": [], "overall_confidence": 0.2}
+        return proposal
 
 
 def extract_slm(

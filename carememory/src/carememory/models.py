@@ -86,6 +86,28 @@ def count_tokens(text: str) -> int:
     return len(_WORD_OR_PUNCT_RE.findall(text))
 
 
+def split_text_windows(text: str, max_tokens: int = 240) -> list[str]:
+    """Split on token boundaries, preferring lines and sentences within the budget."""
+    if max_tokens < 1:
+        raise ValueError("max_tokens must be positive")
+    tokens = list(_WORD_OR_PUNCT_RE.finditer(text))
+    windows = []
+    start = 0
+    while start < len(tokens):
+        end = min(start + max_tokens, len(tokens))
+        if end < len(tokens):
+            for pos in range(end, start + max_tokens // 2, -1):
+                gap = text[tokens[pos - 1].end():tokens[pos].start()]
+                if "\n" in gap or tokens[pos - 1].group() in (".", "?", "!"):
+                    end = pos
+                    break
+        left = tokens[start].start() if start else 0
+        right = tokens[end].start() if end < len(tokens) else len(text)
+        windows.append(text[left:right])
+        start = end
+    return windows
+
+
 def compute_nuclearity(
     kind: str,
     body: str,
@@ -198,6 +220,7 @@ class BundleView:
     tokens: int
     denied_all: bool = False
     withheld_for_sensitive_governor: bool = False
+    soft_member_ids: set[str] = field(default_factory=set)
 
 
 @dataclass
@@ -227,6 +250,7 @@ class ContextManifest:
     elided: list[ElisionMarker]
     manifest_hash: str
     full_history_tokens: int = 0
+    status: str = "ok"
 
 
 @dataclass
@@ -234,6 +258,42 @@ class ContextResult:
     text: str
     manifest: ContextManifest
     bundles: list[BundleView]
+
+
+    def assess_slot_values(self, slots: list[str]) -> dict[str, Any]:
+        """Assess explicit single-valued slots in this authorized packet at its query times.
+
+        Callers must supply the requested canonical slots. Empty or unresolved
+        requests are unknown. A missing value says nothing about the whole chart.
+        """
+        requested = list(dict.fromkeys(slots))
+        if any(not isinstance(slot, str) or not slot.strip() for slot in requested):
+            raise ValueError("Expected nonempty canonical slot names")
+        supported = {}
+        missing = []
+        for slot in requested:
+            values: dict[str, set[str]] = {}
+            uncertain = False
+            for bundle in self.bundles:
+                for member in bundle.members:
+                    if member.slot != slot:
+                        continue
+                    value = member.payload.get("normalized_value")
+                    if (bundle.stubs or bundle.conflict_ids or member.effect != "allow"
+                            or member.state != "active" or not isinstance(value, str)
+                            or not value.strip()):
+                        uncertain = True
+                        continue
+                    values.setdefault(value, set()).add(member.csu_id)
+            if len(values) == 1 and not uncertain:
+                value, ids = next(iter(values.items()))
+                supported[slot] = {"value": value, "evidence_ids": sorted(ids)}
+            else:
+                missing.append(slot)
+        status = "unknown"
+        if supported:
+            status = "partial" if missing else "sufficient"
+        return {"status": status, "supported": supported, "unresolved_slots": missing}
 
 
 @dataclass

@@ -402,6 +402,7 @@ def evaluate_seed(
                 t=p1["t_breach"],
                 x=p1["t_breach"],
                 budget=b_step,
+                include_full_history=True,
             )
             full_tok = max(1, c_res.manifest.full_history_tokens)
             compression_curve.append(

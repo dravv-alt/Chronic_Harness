@@ -32,11 +32,12 @@ class MemoryGateway:
         retention_path: Path | str | None = None,
         key_path: Path | str | None = None,
         embed_backend: str = "auto",
+        embedder: Embedder | None = None,
     ):
         self.store = MemoryStore(db_path=db_path, key_path=key_path)
         self.policy = PolicyEngine(roles_path=roles_path)
         self.retention_path = retention_path
-        self.embedder = Embedder(backend=embed_backend)
+        self.embedder = embedder if embedder is not None else Embedder(backend=embed_backend)
 
     def close(self) -> None:
         self.store.close()
@@ -73,20 +74,23 @@ class MemoryGateway:
         sensitivities: list[str],
         granted_tx: str,
         expires_tx: str | None = None,
+        role_names: list[str] | None = None,
         actor: str = "patient",
         role_name: str = "clinician",
         consent_id: str | None = None,
     ) -> str:
         cid = consent_id or f"cns-{uuid.uuid4().hex[:10]}"
+        encoded_roles = canonical_json(role_names) if role_names else None
         with self.store.transaction() as db:
             db.execute(
-                "INSERT INTO consent(consent_id, patient_id, purposes, sensitivities, granted_tx, expires_tx, revoked_tx) "
-                "VALUES (?,?,?,?,?,?,NULL)",
+                "INSERT INTO consent(consent_id, patient_id, purposes, sensitivities, role_names, granted_tx, expires_tx, revoked_tx) "
+                "VALUES (?,?,?,?,?,?,?,NULL)",
                 (
                     cid,
                     patient_id,
                     canonical_json(purposes),
                     canonical_json(sensitivities),
+                    encoded_roles,
                     granted_tx,
                     expires_tx,
                 ),
@@ -166,6 +170,7 @@ class MemoryGateway:
         edges_out: list[tuple[str, str]] | None = None,
         edges_in: list[tuple[str, str]] | None = None,
         csu_id: str | None = None,
+        operation_id: str | None = None,
     ) -> dict[str, Any]:
         role = self._require_purpose(agent, role_name, purpose, "observe", patient_id, tx_from)
         auth = int(authority if authority is not None else role.get("default_authority", 2))
@@ -190,6 +195,7 @@ class MemoryGateway:
             edges_out=edges_out,
             edges_in=edges_in,
             csu_id=csu_id,
+            operation_id=operation_id,
             embedder=self.embedder,
         )
 
@@ -205,6 +211,7 @@ class MemoryGateway:
         body: str,
         valid_from: str,
         tx_from: str,
+        valid_to: str | None = None,
         authority: int | None = None,
         slot: str | None = None,
         sensitivity: str = "general",
@@ -214,6 +221,7 @@ class MemoryGateway:
         edges_out: list[tuple[str, str]] | None = None,
         edges_in: list[tuple[str, str]] | None = None,
         csu_id: str | None = None,
+        operation_id: str | None = None,
     ) -> dict[str, Any]:
         role = self._require_purpose(
             agent, role_name, purpose, "propose_revision", patient_id, tx_from
@@ -232,6 +240,7 @@ class MemoryGateway:
             authority=auth,
             slot=slot,
             sensitivity=sensitivity,
+            valid_to=valid_to,
             supersedes_id=supersedes_id,
             temporal_rel=temporal_rel,
             basis_ids=basis_ids,
@@ -239,6 +248,7 @@ class MemoryGateway:
             edges_out=edges_out,
             edges_in=edges_in,
             csu_id=csu_id,
+            operation_id=operation_id,
             embedder=self.embedder,
         )
 
@@ -254,6 +264,10 @@ class MemoryGateway:
         x: str,
         budget: int = 800,
         enable_closure: bool = True,
+        include_full_history: bool = False,
+        enable_soft_expansion: bool = True,
+        enable_nuclearity_shedding: bool = True,
+        redundancy_policy: str = "linear",
     ) -> ContextResult:
         self._require_purpose(agent, role_name, purpose, "assemble", patient_id, x)
         return _assemble(
@@ -269,6 +283,10 @@ class MemoryGateway:
             budget=budget,
             embedder=self.embedder,
             enable_closure=enable_closure,
+            include_full_history=include_full_history,
+            enable_soft_expansion=enable_soft_expansion,
+            enable_nuclearity_shedding=enable_nuclearity_shedding,
+            redundancy_policy=redundancy_policy,
         )
 
     def _filter_and_decode(
@@ -340,7 +358,7 @@ class MemoryGateway:
         patient_id: str,
         now_tx: str,
     ) -> list[dict[str, Any]]:
-        rows = _current_belief(self.store.conn, patient_id)
+        rows = _current_belief(self.store.conn, patient_id, now_tx=now_tx)
         return self._filter_and_decode(
             agent=agent,
             role_name=role_name,
@@ -361,7 +379,7 @@ class MemoryGateway:
         t: str,
         now_tx: str,
     ) -> list[dict[str, Any]]:
-        rows = _true_at(self.store.conn, patient_id, t)
+        rows = _true_at(self.store.conn, patient_id, t, now_tx=now_tx)
         return self._filter_and_decode(
             agent=agent,
             role_name=role_name,
@@ -380,8 +398,9 @@ class MemoryGateway:
         purpose: str,
         patient_id: str,
         tau: str,
+        t: str | None = None,
     ) -> list[dict[str, Any]]:
-        rows = _believed_at(self.store.conn, patient_id, tau)
+        rows = _believed_at(self.store.conn, patient_id, tau, t=t)
         return self._filter_and_decode(
             agent=agent,
             role_name=role_name,

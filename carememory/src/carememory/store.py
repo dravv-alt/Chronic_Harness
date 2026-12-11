@@ -10,9 +10,11 @@ import json
 import os
 from pathlib import Path
 import sqlite3
+import threading
 from typing import Any, Iterator
 import uuid
 
+from cryptography.exceptions import InvalidTag
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
 _SCHEMA_PATH = Path(__file__).with_name("schema.sql")
@@ -70,13 +72,30 @@ class KeyStore:
     def decrypt_payload(
         self, key_id: str | None, csu_id: str, blob: bytes | None
     ) -> dict[str, Any] | None:
-        """Decrypt payload_enc if its key is still intact; return None if shredded."""
-        if not key_id or not blob or key_id not in self._keys:
+        """Decrypt payload_enc if key intact and tag valid; fail closed on tamper or shred."""
+        if not key_id or not blob or len(blob) <= 12 or key_id not in self._keys:
             return None
         key = self._keys[key_id]
         nonce, ct = blob[:12], blob[12:]
-        raw = AESGCM(key).decrypt(nonce, ct, csu_id.encode("utf-8"))
-        return json.loads(raw.decode("utf-8"))
+        try:
+            raw = AESGCM(key).decrypt(nonce, ct, csu_id.encode("utf-8"))
+            return json.loads(raw.decode("utf-8"))
+        except (InvalidTag, ValueError, json.JSONDecodeError):
+            return None
+
+    def verify_tag_and_hmac(
+        self, key_id: str | None, csu_id: str, blob: bytes | None, expected_hmac: str | None
+    ) -> bool:
+        """Strictly verify AES-256-GCM tag and keyed text HMAC without throwing on corruption."""
+        payload = self.decrypt_payload(key_id, csu_id, blob)
+        if payload is None or not key_id or key_id not in self._keys:
+            return False
+        if expected_hmac:
+            key = self._keys[key_id]
+            body_text = str(payload.get("body", ""))
+            mac = hmac.new(key, body_text.encode("utf-8"), hashlib.sha256).hexdigest()
+            return hmac.compare_digest(mac, expected_hmac)
+        return True
 
     def destroy_key(self, key_id: str | None) -> bool:
         """Crypto-shred a CSU by permanently destroying its encryption & HMAC key."""
@@ -111,32 +130,131 @@ class MemoryStore:
         else:
             resolved_key_path = Path(key_path) if key_path is not None else None
 
+        self._lock = threading.RLock()
         self.keystore = KeyStore(resolved_key_path)
         self.conn = sqlite3.connect(self.db_path_str, check_same_thread=False)
         self.conn.row_factory = sqlite3.Row
+        if self.db_path is not None:
+            self.conn.execute("PRAGMA journal_mode=WAL")
+            self.conn.execute("PRAGMA busy_timeout=5000")
         self.conn.executescript(_SCHEMA_PATH.read_text(encoding="utf-8"))
+        self._ensure_schema_migrations()
+        self.reconcile_tombstoned_keys()
+
+    def reconcile_tombstoned_keys(self) -> int:
+        """Finish destroying external keys and clearing key_id after a crash mid-erasure."""
+        dangling = self.conn.execute(
+            "SELECT csu_id, key_id FROM csu WHERE state='tombstoned' AND key_id IS NOT NULL"
+        ).fetchall()
+        reconciled = 0
+        if dangling:
+            for r in dangling:
+                self.keystore.destroy_key(r["key_id"])
+            with self.transaction() as db:
+                for r in dangling:
+                    self.purge_derived_for_csu(r["csu_id"])
+                    db.execute("UPDATE csu SET key_id=NULL WHERE csu_id=?", (r["csu_id"],))
+                    reconciled += 1
+        return reconciled
+
+    def verify_csu_integrity(self, row: sqlite3.Row) -> bool:
+        """Return True iff non-tombstoned row decrypts cleanly and matches keyed text_hmac."""
+        if row["state"] == "tombstoned" or row["payload_enc"] is None:
+            return False
+        return self.keystore.verify_tag_and_hmac(
+            row["key_id"], row["csu_id"], row["payload_enc"], row["text_hmac"]
+        )
+
+    def _ensure_schema_migrations(self) -> None:
+        """Upgrade pre-existing SQLite databases idempotently without losing records."""
+        csu_cols = {
+            r["name"] for r in self.conn.execute("PRAGMA table_info(csu)").fetchall()
+        }
+        for col_name, col_type in (
+            ("lineage_id", "TEXT"),
+            ("operation_id", "TEXT"),
+            ("operation_hash", "TEXT"),
+        ):
+            if col_name not in csu_cols:
+                self.conn.execute(f"ALTER TABLE csu ADD COLUMN {col_name} {col_type}")
+
+        consent_cols = {
+            r["name"] for r in self.conn.execute("PRAGMA table_info(consent)").fetchall()
+        }
+        if "role_names" not in consent_cols:
+            self.conn.execute("ALTER TABLE consent ADD COLUMN role_names TEXT")
+
+        self.conn.executescript(
+            """
+            CREATE TABLE IF NOT EXISTS csu_slice (
+              slice_id TEXT PRIMARY KEY,
+              csu_id TEXT NOT NULL REFERENCES csu(csu_id),
+              patient_id TEXT NOT NULL,
+              lineage_id TEXT NOT NULL,
+              valid_from TEXT NOT NULL,
+              valid_to TEXT,
+              tx_from TEXT NOT NULL,
+              tx_to TEXT
+            );
+            CREATE INDEX IF NOT EXISTS csu_slice_lookup
+              ON csu_slice(patient_id, tx_from, tx_to, valid_from, valid_to, csu_id);
+            CREATE INDEX IF NOT EXISTS csu_slice_csu
+              ON csu_slice(csu_id, tx_to);
+            """
+        )
+
+        # Backfill missing slices for pre-v2 databases cleanly inside one transaction
+        missing = self.conn.execute(
+            "SELECT c.csu_id, c.patient_id, COALESCE(c.lineage_id, c.csu_id) AS lid, "
+            "c.valid_from, c.valid_to, c.tx_from, c.tx_to "
+            "FROM csu c WHERE NOT EXISTS (SELECT 1 FROM csu_slice s WHERE s.csu_id = c.csu_id)"
+        ).fetchall()
+        if missing:
+            with self.transaction() as db:
+                for r in missing:
+                    db.execute(
+                        "UPDATE csu SET lineage_id=COALESCE(lineage_id, csu_id) WHERE csu_id=?",
+                        (r["csu_id"],),
+                    )
+                    db.execute(
+                        "INSERT INTO csu_slice("
+                        "slice_id, csu_id, patient_id, lineage_id, valid_from, valid_to, tx_from, tx_to"
+                        ") VALUES (?,?,?,?,?,?,?,?)",
+                        (
+                            f"slc-{uuid.uuid4().hex[:14]}",
+                            r["csu_id"],
+                            r["patient_id"],
+                            r["lid"],
+                            r["valid_from"],
+                            r["valid_to"],
+                            r["tx_from"],
+                            r["tx_to"],
+                        ),
+                    )
 
     def close(self) -> None:
         self.conn.close()
 
     @contextmanager
     def transaction(self) -> Iterator[sqlite3.Connection]:
-        """Serialize SQLite write transactions cleanly with rollback on failure."""
-        if self.conn.in_transaction:
-            yield self.conn
-            return
-        self.conn.execute("BEGIN IMMEDIATE")
-        try:
-            yield self.conn
-            self.conn.commit()
-        except Exception:
-            self.conn.rollback()
-            raise
+        """Serialize SQLite write transactions cleanly across threads with rollback on failure."""
+        with self._lock:
+            if self.conn.in_transaction:
+                yield self.conn
+                return
+            self.conn.execute("BEGIN IMMEDIATE")
+            try:
+                yield self.conn
+                self.conn.commit()
+            except Exception:
+                self.conn.rollback()
+                raise
 
     def vacuum(self) -> None:
         """Reclaim freed pages so PRAGMA secure_delete leaves no plaintext remnants."""
-        if not self.conn.in_transaction:
-            self.conn.execute("VACUUM")
+        with self._lock:
+            if not self.conn.in_transaction:
+                self.conn.execute("VACUUM")
 
     def decode_csu(self, row: sqlite3.Row) -> dict[str, Any]:
         """Decode an allowed CSU row into structured payload + metadata."""
@@ -152,7 +270,7 @@ class MemoryStore:
         )
         if payload is None:
             return {
-                "body": f"[GOVERNANCE_REDACTED: key shredded for {csu_id}]",
+                "body": f"[GOVERNANCE_REDACTED: payload unavailable or failed integrity check for {csu_id}]",
                 "summary": f"[SHREDDED:{row['kind']}:{csu_id}]",
                 "tombstoned": True,
             }

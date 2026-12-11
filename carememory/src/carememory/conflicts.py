@@ -141,8 +141,10 @@ def check_stale_basis(
             stale[bid] = []
             continue
         is_valid_now = (
-            row["state"] != "tombstoned"
+            row["state"] == "active"
             and row["tx_to"] is None
+            and row["tx_from"] <= tx_now
+            and row["valid_from"] <= t_valid
             and (row["valid_to"] is None or t_valid < row["valid_to"])
         )
         if not is_valid_now:

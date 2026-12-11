@@ -364,6 +364,17 @@ def validate_and_commit(
                 written_ids.append(cid)
                 conflicts_opened.extend(res.get("conflicts_opened", []))
     except _StaleProposal as exc:
+        with gateway.store.transaction() as db:
+            audit_append(
+                db, tx_from,
+                {
+                    "agent": agent, "role": role_name, "purpose": purpose,
+                    "op": "ingest", "patient": patient_id, "object_ids": [],
+                    "decision": "deny", "rule_ids": ["STALE_BASIS"],
+                    "consent_id": None, "reason": "proposal rejected for stale basis",
+                    "manifest_hash": None,
+                },
+            )
         return ValidationVerdict(accepted=False, reason=str(exc))
 
 

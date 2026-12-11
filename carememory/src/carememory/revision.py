@@ -21,6 +21,7 @@ from .models import (
     compute_nuclearity,
 )
 from .store import MemoryStore, canonical_json
+from .policy import PolicyEngine
 
 
 def _valid_interval_contains(r: sqlite3.Row, t: str) -> bool:
@@ -322,6 +323,7 @@ def write_csu(
     operation_id: str | None = None,
     embedder: Any = None,
     slm_checker: Any = None,
+    policy: PolicyEngine | None = None,
 ) -> dict[str, Any]:
     """Append a CSU with optimistic basis validation, operation_id idempotency, slot collision checks, and edge inheritance."""
     basis_list = list(basis_ids or [])
@@ -339,6 +341,15 @@ def write_csu(
             canonical_json(
                 {
                     "patient_id": patient_id,
+                    "author_agent": author_agent,
+                    "author_role": author_role,
+                    "purpose": purpose,
+                    "nuclearity": nuclearity,
+                    "csu_id": csu_id,
+                    "payload_extra": extra,
+                    "derived_from": derived_list,
+                    "edges_out": out_edges,
+                    "edges_in": in_edges,
                     "kind": kind,
                     "body": body,
                     "slot": slot,
@@ -353,14 +364,24 @@ def write_csu(
                 }
             ).encode("utf-8")
         ).hexdigest()
+        op_hash = f"v2:{op_hash}"
 
     with store.transaction() as db:
         if operation_id is not None:
             existing_op = db.execute(
-                "SELECT csu_id, nuclearity, key_id, operation_hash FROM csu WHERE patient_id=? AND operation_id=?",
+                "SELECT * FROM csu WHERE patient_id=? AND operation_id=?",
                 (patient_id, operation_id),
             ).fetchone()
             if existing_op is not None:
+                if existing_op["state"] == "tombstoned" or not store.keystore.has_key(existing_op["key_id"]):
+                    raise PermissionError("The operation receipt is unavailable after erasure")
+                if existing_op["sensitivity"] != "general":
+                    if policy is None or policy.evaluate_row(
+                        author_role, purpose, existing_op, policy.active_consents(db, patient_id), tx_from
+                    ).effect != "allow":
+                        raise PermissionError("The operation receipt is outside the current consent scope")
+                if not (existing_op["operation_hash"] or "").startswith("v2:"):
+                    raise ValueError("Legacy operation receipt cannot verify the complete replay request")
                 if existing_op["operation_hash"] != op_hash:
                     raise ValueError(
                         f"Idempotency conflict: operation_id '{operation_id}' already committed with different payload"
@@ -421,7 +442,7 @@ def write_csu(
         )
 
         # Encrypt payload & compute keyed HMAC
-        key_id, key_bytes = store.keystore.create_key()
+        key_id, key_bytes = store.create_transaction_key()
         blob, mac = store.keystore.encrypt_payload(key_id, key_bytes, new_id, payload)
 
         # Insert new CSU row (preserve immutable valid_to; track lineage_id + operation_id)

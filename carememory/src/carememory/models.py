@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Sequence
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
 import re
@@ -258,42 +259,62 @@ class ContextResult:
     text: str
     manifest: ContextManifest
     bundles: list[BundleView]
+    sufficiency: dict[str, Any] | None = None
 
-
-    def assess_slot_values(self, slots: list[str]) -> dict[str, Any]:
-        """Assess explicit single-valued slots in this authorized packet at its query times.
-
-        Callers must supply the requested canonical slots. Empty or unresolved
-        requests are unknown. A missing value says nothing about the whole chart.
-        """
+    def assess_requirements(self, slots: Sequence[str]) -> dict[str, Any]:
+        """Assess whether this packet supports each requested canonical slot."""
+        if isinstance(slots, str) or any(not isinstance(slot, str) or not slot.strip() for slot in slots):
+            raise ValueError("Expected a sequence of nonempty canonical slot names")
         requested = list(dict.fromkeys(slots))
-        if any(not isinstance(slot, str) or not slot.strip() for slot in requested):
-            raise ValueError("Expected nonempty canonical slot names")
         supported = {}
-        missing = []
+        unresolved = {}
+        conflicted_ids = {
+            cid for conflict in self.manifest.conflicts
+            for key in ("csu_a", "csu_b") if (cid := conflict.get(key))
+        }
         for slot in requested:
             values: dict[str, set[str]] = {}
-            uncertain = False
+            blocked = False
+            unvalued = False
             for bundle in self.bundles:
+                unresolved_condition = any(w.predicate_triggered is None for w in bundle.witnesses)
                 for member in bundle.members:
                     if member.slot != slot:
                         continue
-                    value = member.payload.get("normalized_value")
-                    if (bundle.stubs or bundle.conflict_ids or member.effect != "allow"
-                            or member.state != "active" or not isinstance(value, str)
-                            or not value.strip()):
-                        uncertain = True
+                    if (bundle.stubs or bundle.conflict_ids or unresolved_condition
+                            or member.csu_id in conflicted_ids
+                            or member.effect != "allow" or member.state != "active"
+                            or member.payload.get("tombstoned")):
+                        blocked = True
                         continue
-                    values.setdefault(value, set()).add(member.csu_id)
-            if len(values) == 1 and not uncertain:
+                    value = member.payload.get("normalized_value")
+                    if isinstance(value, str) and value.strip():
+                        values.setdefault(value, set()).add(member.csu_id)
+                    else:
+                        unvalued = True
+            if blocked or len(values) > 1 or (values and unvalued):
+                unresolved[slot] = "undetermined"
+            elif values:
                 value, ids = next(iter(values.items()))
                 supported[slot] = {"value": value, "evidence_ids": sorted(ids)}
+            elif self.manifest.elided or self.manifest.status == "withheld":
+                unresolved[slot] = "undetermined"
             else:
-                missing.append(slot)
-        status = "unknown"
+                unresolved[slot] = "insufficient"
         if supported:
-            status = "partial" if missing else "sufficient"
-        return {"status": status, "supported": supported, "unresolved_slots": missing}
+            status = "partial" if unresolved else "supported"
+        elif not requested or "undetermined" in unresolved.values():
+            status = "undetermined"
+        else:
+            status = "insufficient"
+        return {"status": status, "supported": supported, "unresolved": unresolved}
+
+    def assess_slot_values(self, slots: list[str]) -> dict[str, Any]:
+        """Compatibility view of the packet's structured evidence assessment."""
+        result = self.assess_requirements(slots)
+        status = {"supported": "sufficient", "partial": "partial"}.get(result["status"], "unknown")
+        return {"status": status, "supported": result["supported"],
+                "unresolved_slots": list(result["unresolved"])}
 
 
 @dataclass

@@ -8,29 +8,48 @@ import sqlite3
 from typing import Any
 
 
+def _entry_hash(seq: int, ts: str, prev: str, body: str) -> str:
+    encoded = json.dumps([seq, ts, prev, body], ensure_ascii=False, separators=(",", ":"))
+    return "v2:" + hashlib.sha256(encoded.encode("utf-8")).hexdigest()
+
+
 def audit_append(db: sqlite3.Connection, ts: str, entry: dict[str, Any]) -> str:
     """Append an IDs-only hash-chained entry to the audit table and return its hash."""
-    row = db.execute("SELECT entry_hash FROM audit ORDER BY seq DESC LIMIT 1").fetchone()
-    prev = row[0] if row else "GENESIS"
     body = json.dumps(entry, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
-    h = hashlib.sha256((prev + body).encode("utf-8")).hexdigest()
+    tip = db.execute("SELECT seq, entry_hash FROM audit ORDER BY seq DESC LIMIT 1").fetchone()
+    seq, prev = (tip[0] + 1, tip[1]) if tip else (1, "GENESIS")
+    digest = _entry_hash(seq, ts, prev, body)
     db.execute(
-        "INSERT INTO audit(ts, body, prev_hash, entry_hash) VALUES (?,?,?,?)",
-        (ts, body, prev, h),
+        "INSERT INTO audit(seq, ts, body, prev_hash, entry_hash) VALUES (?,?,?,?,?)",
+        (seq, ts, body, prev, digest),
     )
-    return h
+    return digest
 
 
-def audit_verify(db: sqlite3.Connection) -> tuple[bool, int | None]:
+def audit_verify(
+    db: sqlite3.Connection, *, checkpoint: tuple[int, str] | None = None
+) -> tuple[bool, int | None]:
     """Verify hash continuity across every audit row from GENESIS to tip."""
     prev = "GENESIS"
-    for seq, body, ph, eh in db.execute(
-        "SELECT seq, body, prev_hash, entry_hash FROM audit ORDER BY seq"
+    checkpoint_seen = checkpoint is None
+    versioned = False
+    for seq, ts, body, ph, eh in db.execute(
+        "SELECT seq, ts, body, prev_hash, entry_hash FROM audit ORDER BY seq"
     ):
-        expected = hashlib.sha256((prev + body).encode("utf-8")).hexdigest()
+        if eh.startswith("v2:") or versioned:
+            expected = _entry_hash(seq, ts, prev, body)
+            versioned = True
+        else:
+            expected = hashlib.sha256((prev + body).encode("utf-8")).hexdigest()
         if ph != prev or expected != eh:
             return False, seq
+        if checkpoint is not None and seq == checkpoint[0]:
+            if eh != checkpoint[1]:
+                return False, seq
+            checkpoint_seen = True
         prev = eh
+    if not checkpoint_seen and checkpoint is not None:
+        return False, checkpoint[0]
     return True, None
 
 

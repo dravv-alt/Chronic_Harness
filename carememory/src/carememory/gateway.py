@@ -196,6 +196,7 @@ class MemoryGateway:
             edges_in=edges_in,
             csu_id=csu_id,
             operation_id=operation_id,
+            policy=self.policy,
             embedder=self.embedder,
         )
 
@@ -249,6 +250,7 @@ class MemoryGateway:
             edges_in=edges_in,
             csu_id=csu_id,
             operation_id=operation_id,
+            policy=self.policy,
             embedder=self.embedder,
         )
 
@@ -268,9 +270,13 @@ class MemoryGateway:
         enable_soft_expansion: bool = True,
         enable_nuclearity_shedding: bool = True,
         redundancy_policy: str = "linear",
+        requested_slots: list[str] | None = None,
     ) -> ContextResult:
+        """Assemble context and optionally assess explicit structured evidence requirements."""
+        if requested_slots is not None and not enable_closure:
+            raise ValueError("Structured evidence assessment requires governed closure")
         self._require_purpose(agent, role_name, purpose, "assemble", patient_id, x)
-        return _assemble(
+        result = _assemble(
             self.store,
             self.policy,
             agent=agent,
@@ -288,6 +294,9 @@ class MemoryGateway:
             enable_nuclearity_shedding=enable_nuclearity_shedding,
             redundancy_policy=redundancy_policy,
         )
+        if requested_slots is not None:
+            result.sufficiency = result.assess_requirements(requested_slots)
+        return result
 
     def _filter_and_decode(
         self,
@@ -487,8 +496,8 @@ class MemoryGateway:
     def list_conflicts(self, patient_id: str, status: str | None = "open") -> list[dict[str, Any]]:
         return list_conflicts(self.store.conn, patient_id, status=status)
 
-    def verify_audit(self) -> tuple[bool, int | None]:
-        return audit_verify(self.store.conn)
+    def verify_audit(self, *, checkpoint: tuple[int, str] | None = None) -> tuple[bool, int | None]:
+        return audit_verify(self.store.conn, checkpoint=checkpoint)
 
     def narrate_audit(
         self,

@@ -241,7 +241,7 @@ def extract_rules(event: dict[str, Any]) -> dict[str, Any]:
                 "valid_to": valid_to,
                 "basis_ids": basis_ids,
                 "supersedes_id": supersedes_id,
-                "payload_extra": {"drug": drug, "normalized_value": structured.get("normalized_value", raw_text[:48])},
+                "payload_extra": {"drug": drug, "normalized_value": structured.get("normalized_value")},
                 "confidence": 0.88,
             }
         )

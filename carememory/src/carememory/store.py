@@ -31,6 +31,9 @@ class KeyStore:
     def __init__(self, key_path: Path | str | None = None):
         self.path = Path(key_path) if key_path is not None else None
         self._keys: dict[str, bytes] = {}
+        self.reload()
+
+    def reload(self) -> None:
         if self.path is not None and self.path.exists():
             raw = json.loads(self.path.read_text(encoding="utf-8"))
             self._keys = {k: base64.b64decode(v) for k, v in raw.items()}
@@ -43,8 +46,11 @@ class KeyStore:
             k: base64.b64encode(v).decode("ascii") for k, v in sorted(self._keys.items())
         }
         tmp = self.path.with_name(f".{self.path.name}.{uuid.uuid4().hex[:8]}.tmp")
-        tmp.write_text(json.dumps(serialized, sort_keys=True), encoding="utf-8")
-        tmp.replace(self.path)
+        try:
+            tmp.write_text(json.dumps(serialized, sort_keys=True), encoding="utf-8")
+            tmp.replace(self.path)
+        finally:
+            tmp.unlink(missing_ok=True)
 
     def create_key(self) -> tuple[str, bytes]:
         """Provision a fresh 256-bit key and persist it outside SQLite."""
@@ -145,6 +151,16 @@ class MemoryStore:
         self.conn.executescript(_SCHEMA_PATH.read_text(encoding="utf-8"))
         self._ensure_schema_migrations()
         self.reconcile_tombstoned_keys()
+        if self.db_path is not None and key_path is None:
+            self._reconcile_unreferenced_keys()
+
+    def _reconcile_unreferenced_keys(self) -> None:
+        """Recover the database-owned sidecar after a process exits before commit."""
+        with self.transaction() as db:
+            self.keystore.reload()
+            referenced = {row[0] for row in db.execute("SELECT key_id FROM csu WHERE key_id IS NOT NULL")}
+            for key_id in self.keystore.key_ids() - referenced:
+                self.keystore.destroy_key(key_id)
 
     def reconcile_tombstoned_keys(self) -> int:
         """Finish destroying external keys and clearing key_id after a crash mid-erasure."""

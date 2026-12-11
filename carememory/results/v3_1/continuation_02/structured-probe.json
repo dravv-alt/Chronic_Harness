@@ -1,0 +1,89 @@
+﻿{
+  "before_reading": {
+    "sufficiency": {
+      "status": "undetermined",
+      "supported": {},
+      "unresolved": {
+        "follow_up:format": "undetermined",
+        "follow_up:time": "insufficient"
+      }
+    },
+    "ids": [
+      "condition",
+      "format"
+    ],
+    "witnesses": [
+      null
+    ]
+  },
+  "after_reading": {
+    "sufficiency": {
+      "status": "partial",
+      "supported": {
+        "follow_up:format": {
+          "value": "large print",
+          "evidence_ids": [
+            "format"
+          ]
+        }
+      },
+      "unresolved": {
+        "follow_up:time": "insufficient"
+      }
+    },
+    "ids": [
+      "condition",
+      "format"
+    ],
+    "witnesses": [
+      false
+    ]
+  },
+  "earlier_valid_time_with_later_recorded_time": {
+    "sufficiency": {
+      "status": "undetermined",
+      "supported": {},
+      "unresolved": {
+        "follow_up:format": "undetermined",
+        "follow_up:time": "insufficient"
+      }
+    },
+    "ids": [
+      "condition",
+      "format"
+    ],
+    "witnesses": [
+      null
+    ]
+  },
+  "budget_one": {
+    "sufficiency": {
+      "status": "undetermined",
+      "supported": {},
+      "unresolved": {
+        "follow_up:format": "undetermined",
+        "follow_up:time": "undetermined"
+      }
+    },
+    "ids": [],
+    "witnesses": []
+  },
+  "competing_values": {
+    "sufficiency": {
+      "status": "undetermined",
+      "supported": {},
+      "unresolved": {
+        "follow_up:format": "undetermined",
+        "follow_up:time": "insufficient"
+      }
+    },
+    "ids": [
+      "competing_format",
+      "condition",
+      "format"
+    ],
+    "witnesses": [
+      false
+    ]
+  }
+}

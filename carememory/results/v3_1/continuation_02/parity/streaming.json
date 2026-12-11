@@ -1,0 +1,88 @@
+{
+  "trajectory_days": 180,
+  "checks": [
+    {
+      "day": 1,
+      "case": "initial version and condition",
+      "observed": [
+        "condition",
+        "r1"
+      ],
+      "expected": [
+        "condition",
+        "r1"
+      ],
+      "passed": true
+    },
+    {
+      "day": 1,
+      "case": "triage scope excludes unentitled order",
+      "observed": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "day": 30,
+      "case": "authorized complete temporary exception",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "day": 55,
+      "case": "temporary exception expired after day 50",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "day": 60,
+      "case": "whole-bundle budget abstention",
+      "observed": [],
+      "expected": [],
+      "passed": true
+    },
+    {
+      "day": 120,
+      "case": "assemble belief before late correction",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "day": 120,
+      "case": "believed_at Day 89 preserves r1b before Day 90 post",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "day": 120,
+      "case": "retrospective correction after Day 90 (budget=512 under 32 noise)",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "day": 150,
+      "case": "discrepancy opens on stale r1 quote",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "day": 150,
+      "case": "triage cannot resolve discrepancy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "day": 180,
+      "case": "unaffected current instruction survives",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    }
+  ]
+}

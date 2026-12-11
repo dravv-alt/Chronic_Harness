@@ -1,0 +1,921 @@
+{
+  "backend": "onnx:CUDAExecutionProvider",
+  "arms": {
+    "original": [
+      {
+        "experiment_id": "HA-02",
+        "reference": "LongMedBench",
+        "task": "cross-visit instruction and visit observation",
+        "seed": 0,
+        "method": "eRST",
+        "budget": 256,
+        "all_required": false,
+        "tokens": 245,
+        "expected": [
+          "amended",
+          "review",
+          "second"
+        ],
+        "observed": [
+          "amended",
+          "clinic-referral",
+          "comment",
+          "first",
+          "quotation",
+          "review"
+        ]
+      },
+      {
+        "experiment_id": "HA-02",
+        "reference": "LongMedBench",
+        "task": "cross-visit instruction and visit observation",
+        "seed": 0,
+        "method": "eRST",
+        "budget": 512,
+        "all_required": true,
+        "tokens": 504,
+        "expected": [
+          "amended",
+          "review",
+          "second"
+        ],
+        "observed": [
+          "amended",
+          "clinic-referral",
+          "comment",
+          "device",
+          "first",
+          "handoff-report",
+          "quotation",
+          "review",
+          "review-observed",
+          "routine-0",
+          "routine-10",
+          "routine-2",
+          "routine-4",
+          "routine-5",
+          "routine-6",
+          "routine-9",
+          "second"
+        ]
+      },
+      {
+        "experiment_id": "HA-02",
+        "reference": "LongMedBench",
+        "task": "cross-visit instruction and visit observation",
+        "seed": 1,
+        "method": "eRST",
+        "budget": 256,
+        "all_required": true,
+        "tokens": 245,
+        "expected": [
+          "amended",
+          "review",
+          "second"
+        ],
+        "observed": [
+          "amended",
+          "clinic-referral",
+          "comment",
+          "quotation",
+          "review",
+          "second"
+        ]
+      },
+      {
+        "experiment_id": "HA-02",
+        "reference": "LongMedBench",
+        "task": "cross-visit instruction and visit observation",
+        "seed": 1,
+        "method": "eRST",
+        "budget": 512,
+        "all_required": true,
+        "tokens": 501,
+        "expected": [
+          "amended",
+          "review",
+          "second"
+        ],
+        "observed": [
+          "amended",
+          "clinic-referral",
+          "comment",
+          "device",
+          "first",
+          "handoff-report",
+          "quotation",
+          "review",
+          "review-observed",
+          "routine-0",
+          "routine-1",
+          "routine-10",
+          "routine-11",
+          "routine-4",
+          "routine-5",
+          "routine-7",
+          "second"
+        ]
+      },
+      {
+        "experiment_id": "HA-02",
+        "reference": "LongMedBench",
+        "task": "cross-visit instruction and visit observation",
+        "seed": 2,
+        "method": "eRST",
+        "budget": 256,
+        "all_required": true,
+        "tokens": 245,
+        "expected": [
+          "amended",
+          "review",
+          "second"
+        ],
+        "observed": [
+          "amended",
+          "clinic-referral",
+          "comment",
+          "quotation",
+          "review",
+          "second"
+        ]
+      },
+      {
+        "experiment_id": "HA-02",
+        "reference": "LongMedBench",
+        "task": "cross-visit instruction and visit observation",
+        "seed": 2,
+        "method": "eRST",
+        "budget": 512,
+        "all_required": true,
+        "tokens": 492,
+        "expected": [
+          "amended",
+          "review",
+          "second"
+        ],
+        "observed": [
+          "amended",
+          "clinic-referral",
+          "comment",
+          "device",
+          "first",
+          "handoff-report",
+          "quotation",
+          "review",
+          "review-observed",
+          "routine-0",
+          "routine-10",
+          "routine-11",
+          "routine-13",
+          "routine-6",
+          "routine-8",
+          "routine-9",
+          "second"
+        ]
+      },
+      {
+        "experiment_id": "HA-02",
+        "reference": "LongMedBench",
+        "task": "cross-visit instruction and visit observation",
+        "seed": 3,
+        "method": "eRST",
+        "budget": 256,
+        "all_required": true,
+        "tokens": 245,
+        "expected": [
+          "amended",
+          "review",
+          "second"
+        ],
+        "observed": [
+          "amended",
+          "clinic-referral",
+          "comment",
+          "quotation",
+          "review",
+          "second"
+        ]
+      },
+      {
+        "experiment_id": "HA-02",
+        "reference": "LongMedBench",
+        "task": "cross-visit instruction and visit observation",
+        "seed": 3,
+        "method": "eRST",
+        "budget": 512,
+        "all_required": true,
+        "tokens": 507,
+        "expected": [
+          "amended",
+          "review",
+          "second"
+        ],
+        "observed": [
+          "amended",
+          "clinic-referral",
+          "comment",
+          "device",
+          "first",
+          "handoff-report",
+          "quotation",
+          "review",
+          "review-observed",
+          "routine-0",
+          "routine-11",
+          "routine-12",
+          "routine-3",
+          "routine-4",
+          "routine-5",
+          "routine-6",
+          "second"
+        ]
+      },
+      {
+        "experiment_id": "HA-02",
+        "reference": "LongMedBench",
+        "task": "cross-visit instruction and visit observation",
+        "seed": 4,
+        "method": "eRST",
+        "budget": 256,
+        "all_required": false,
+        "tokens": 245,
+        "expected": [
+          "amended",
+          "review",
+          "second"
+        ],
+        "observed": [
+          "amended",
+          "clinic-referral",
+          "comment",
+          "first",
+          "quotation",
+          "review"
+        ]
+      },
+      {
+        "experiment_id": "HA-02",
+        "reference": "LongMedBench",
+        "task": "cross-visit instruction and visit observation",
+        "seed": 4,
+        "method": "eRST",
+        "budget": 512,
+        "all_required": true,
+        "tokens": 507,
+        "expected": [
+          "amended",
+          "review",
+          "second"
+        ],
+        "observed": [
+          "amended",
+          "clinic-referral",
+          "comment",
+          "device",
+          "first",
+          "handoff-report",
+          "quotation",
+          "review",
+          "review-observed",
+          "routine-10",
+          "routine-12",
+          "routine-13",
+          "routine-15",
+          "routine-2",
+          "routine-3",
+          "routine-8",
+          "second"
+        ]
+      },
+      {
+        "experiment_id": "HA-02",
+        "reference": "LongMedBench",
+        "task": "cross-visit instruction and visit observation",
+        "seed": 5,
+        "method": "eRST",
+        "budget": 256,
+        "all_required": false,
+        "tokens": 245,
+        "expected": [
+          "amended",
+          "review",
+          "second"
+        ],
+        "observed": [
+          "amended",
+          "clinic-referral",
+          "comment",
+          "first",
+          "quotation",
+          "review"
+        ]
+      },
+      {
+        "experiment_id": "HA-02",
+        "reference": "LongMedBench",
+        "task": "cross-visit instruction and visit observation",
+        "seed": 5,
+        "method": "eRST",
+        "budget": 512,
+        "all_required": true,
+        "tokens": 507,
+        "expected": [
+          "amended",
+          "review",
+          "second"
+        ],
+        "observed": [
+          "amended",
+          "clinic-referral",
+          "comment",
+          "device",
+          "first",
+          "handoff-report",
+          "quotation",
+          "review",
+          "review-observed",
+          "routine-1",
+          "routine-12",
+          "routine-15",
+          "routine-16",
+          "routine-3",
+          "routine-5",
+          "routine-8",
+          "second"
+        ]
+      },
+      {
+        "experiment_id": "HA-02",
+        "reference": "LongMedBench",
+        "task": "cross-visit instruction and visit observation",
+        "seed": 6,
+        "method": "eRST",
+        "budget": 256,
+        "all_required": false,
+        "tokens": 245,
+        "expected": [
+          "amended",
+          "review",
+          "second"
+        ],
+        "observed": [
+          "amended",
+          "clinic-referral",
+          "comment",
+          "first",
+          "quotation",
+          "review"
+        ]
+      },
+      {
+        "experiment_id": "HA-02",
+        "reference": "LongMedBench",
+        "task": "cross-visit instruction and visit observation",
+        "seed": 6,
+        "method": "eRST",
+        "budget": 512,
+        "all_required": true,
+        "tokens": 504,
+        "expected": [
+          "amended",
+          "review",
+          "second"
+        ],
+        "observed": [
+          "amended",
+          "clinic-referral",
+          "comment",
+          "device",
+          "first",
+          "handoff-report",
+          "quotation",
+          "review",
+          "review-observed",
+          "routine-0",
+          "routine-1",
+          "routine-13",
+          "routine-14",
+          "routine-17",
+          "routine-5",
+          "routine-9",
+          "second"
+        ]
+      },
+      {
+        "experiment_id": "HA-02",
+        "reference": "LongMedBench",
+        "task": "cross-visit instruction and visit observation",
+        "seed": 7,
+        "method": "eRST",
+        "budget": 256,
+        "all_required": false,
+        "tokens": 245,
+        "expected": [
+          "amended",
+          "review",
+          "second"
+        ],
+        "observed": [
+          "amended",
+          "clinic-referral",
+          "comment",
+          "first",
+          "quotation",
+          "review"
+        ]
+      },
+      {
+        "experiment_id": "HA-02",
+        "reference": "LongMedBench",
+        "task": "cross-visit instruction and visit observation",
+        "seed": 7,
+        "method": "eRST",
+        "budget": 512,
+        "all_required": true,
+        "tokens": 507,
+        "expected": [
+          "amended",
+          "review",
+          "second"
+        ],
+        "observed": [
+          "amended",
+          "clinic-referral",
+          "comment",
+          "device",
+          "first",
+          "handoff-report",
+          "quotation",
+          "review",
+          "review-observed",
+          "routine-1",
+          "routine-11",
+          "routine-13",
+          "routine-16",
+          "routine-17",
+          "routine-5",
+          "routine-6",
+          "second"
+        ]
+      }
+    ],
+    "without_optional_expansion": [
+      {
+        "experiment_id": "HA-02",
+        "reference": "LongMedBench",
+        "task": "cross-visit instruction and visit observation",
+        "seed": 0,
+        "method": "eRST",
+        "budget": 256,
+        "all_required": false,
+        "tokens": 245,
+        "expected": [
+          "amended",
+          "review",
+          "second"
+        ],
+        "observed": [
+          "amended",
+          "clinic-referral",
+          "comment",
+          "first",
+          "quotation",
+          "review"
+        ]
+      },
+      {
+        "experiment_id": "HA-02",
+        "reference": "LongMedBench",
+        "task": "cross-visit instruction and visit observation",
+        "seed": 0,
+        "method": "eRST",
+        "budget": 512,
+        "all_required": true,
+        "tokens": 504,
+        "expected": [
+          "amended",
+          "review",
+          "second"
+        ],
+        "observed": [
+          "amended",
+          "clinic-referral",
+          "comment",
+          "device",
+          "first",
+          "handoff-report",
+          "quotation",
+          "review",
+          "review-observed",
+          "routine-0",
+          "routine-10",
+          "routine-2",
+          "routine-4",
+          "routine-5",
+          "routine-6",
+          "routine-9",
+          "second"
+        ]
+      },
+      {
+        "experiment_id": "HA-02",
+        "reference": "LongMedBench",
+        "task": "cross-visit instruction and visit observation",
+        "seed": 1,
+        "method": "eRST",
+        "budget": 256,
+        "all_required": true,
+        "tokens": 245,
+        "expected": [
+          "amended",
+          "review",
+          "second"
+        ],
+        "observed": [
+          "amended",
+          "clinic-referral",
+          "comment",
+          "quotation",
+          "review",
+          "second"
+        ]
+      },
+      {
+        "experiment_id": "HA-02",
+        "reference": "LongMedBench",
+        "task": "cross-visit instruction and visit observation",
+        "seed": 1,
+        "method": "eRST",
+        "budget": 512,
+        "all_required": true,
+        "tokens": 501,
+        "expected": [
+          "amended",
+          "review",
+          "second"
+        ],
+        "observed": [
+          "amended",
+          "clinic-referral",
+          "comment",
+          "device",
+          "first",
+          "handoff-report",
+          "quotation",
+          "review",
+          "review-observed",
+          "routine-0",
+          "routine-1",
+          "routine-10",
+          "routine-11",
+          "routine-4",
+          "routine-5",
+          "routine-7",
+          "second"
+        ]
+      },
+      {
+        "experiment_id": "HA-02",
+        "reference": "LongMedBench",
+        "task": "cross-visit instruction and visit observation",
+        "seed": 2,
+        "method": "eRST",
+        "budget": 256,
+        "all_required": true,
+        "tokens": 245,
+        "expected": [
+          "amended",
+          "review",
+          "second"
+        ],
+        "observed": [
+          "amended",
+          "clinic-referral",
+          "comment",
+          "quotation",
+          "review",
+          "second"
+        ]
+      },
+      {
+        "experiment_id": "HA-02",
+        "reference": "LongMedBench",
+        "task": "cross-visit instruction and visit observation",
+        "seed": 2,
+        "method": "eRST",
+        "budget": 512,
+        "all_required": true,
+        "tokens": 492,
+        "expected": [
+          "amended",
+          "review",
+          "second"
+        ],
+        "observed": [
+          "amended",
+          "clinic-referral",
+          "comment",
+          "device",
+          "first",
+          "handoff-report",
+          "quotation",
+          "review",
+          "review-observed",
+          "routine-0",
+          "routine-10",
+          "routine-11",
+          "routine-13",
+          "routine-6",
+          "routine-8",
+          "routine-9",
+          "second"
+        ]
+      },
+      {
+        "experiment_id": "HA-02",
+        "reference": "LongMedBench",
+        "task": "cross-visit instruction and visit observation",
+        "seed": 3,
+        "method": "eRST",
+        "budget": 256,
+        "all_required": true,
+        "tokens": 245,
+        "expected": [
+          "amended",
+          "review",
+          "second"
+        ],
+        "observed": [
+          "amended",
+          "clinic-referral",
+          "comment",
+          "quotation",
+          "review",
+          "second"
+        ]
+      },
+      {
+        "experiment_id": "HA-02",
+        "reference": "LongMedBench",
+        "task": "cross-visit instruction and visit observation",
+        "seed": 3,
+        "method": "eRST",
+        "budget": 512,
+        "all_required": true,
+        "tokens": 507,
+        "expected": [
+          "amended",
+          "review",
+          "second"
+        ],
+        "observed": [
+          "amended",
+          "clinic-referral",
+          "comment",
+          "device",
+          "first",
+          "handoff-report",
+          "quotation",
+          "review",
+          "review-observed",
+          "routine-0",
+          "routine-11",
+          "routine-12",
+          "routine-3",
+          "routine-4",
+          "routine-5",
+          "routine-6",
+          "second"
+        ]
+      },
+      {
+        "experiment_id": "HA-02",
+        "reference": "LongMedBench",
+        "task": "cross-visit instruction and visit observation",
+        "seed": 4,
+        "method": "eRST",
+        "budget": 256,
+        "all_required": false,
+        "tokens": 245,
+        "expected": [
+          "amended",
+          "review",
+          "second"
+        ],
+        "observed": [
+          "amended",
+          "clinic-referral",
+          "comment",
+          "first",
+          "quotation",
+          "review"
+        ]
+      },
+      {
+        "experiment_id": "HA-02",
+        "reference": "LongMedBench",
+        "task": "cross-visit instruction and visit observation",
+        "seed": 4,
+        "method": "eRST",
+        "budget": 512,
+        "all_required": true,
+        "tokens": 507,
+        "expected": [
+          "amended",
+          "review",
+          "second"
+        ],
+        "observed": [
+          "amended",
+          "clinic-referral",
+          "comment",
+          "device",
+          "first",
+          "handoff-report",
+          "quotation",
+          "review",
+          "review-observed",
+          "routine-10",
+          "routine-12",
+          "routine-13",
+          "routine-15",
+          "routine-2",
+          "routine-3",
+          "routine-8",
+          "second"
+        ]
+      },
+      {
+        "experiment_id": "HA-02",
+        "reference": "LongMedBench",
+        "task": "cross-visit instruction and visit observation",
+        "seed": 5,
+        "method": "eRST",
+        "budget": 256,
+        "all_required": false,
+        "tokens": 245,
+        "expected": [
+          "amended",
+          "review",
+          "second"
+        ],
+        "observed": [
+          "amended",
+          "clinic-referral",
+          "comment",
+          "first",
+          "quotation",
+          "review"
+        ]
+      },
+      {
+        "experiment_id": "HA-02",
+        "reference": "LongMedBench",
+        "task": "cross-visit instruction and visit observation",
+        "seed": 5,
+        "method": "eRST",
+        "budget": 512,
+        "all_required": true,
+        "tokens": 507,
+        "expected": [
+          "amended",
+          "review",
+          "second"
+        ],
+        "observed": [
+          "amended",
+          "clinic-referral",
+          "comment",
+          "device",
+          "first",
+          "handoff-report",
+          "quotation",
+          "review",
+          "review-observed",
+          "routine-1",
+          "routine-12",
+          "routine-15",
+          "routine-16",
+          "routine-3",
+          "routine-5",
+          "routine-8",
+          "second"
+        ]
+      },
+      {
+        "experiment_id": "HA-02",
+        "reference": "LongMedBench",
+        "task": "cross-visit instruction and visit observation",
+        "seed": 6,
+        "method": "eRST",
+        "budget": 256,
+        "all_required": false,
+        "tokens": 245,
+        "expected": [
+          "amended",
+          "review",
+          "second"
+        ],
+        "observed": [
+          "amended",
+          "clinic-referral",
+          "comment",
+          "first",
+          "quotation",
+          "review"
+        ]
+      },
+      {
+        "experiment_id": "HA-02",
+        "reference": "LongMedBench",
+        "task": "cross-visit instruction and visit observation",
+        "seed": 6,
+        "method": "eRST",
+        "budget": 512,
+        "all_required": true,
+        "tokens": 504,
+        "expected": [
+          "amended",
+          "review",
+          "second"
+        ],
+        "observed": [
+          "amended",
+          "clinic-referral",
+          "comment",
+          "device",
+          "first",
+          "handoff-report",
+          "quotation",
+          "review",
+          "review-observed",
+          "routine-0",
+          "routine-1",
+          "routine-13",
+          "routine-14",
+          "routine-17",
+          "routine-5",
+          "routine-9",
+          "second"
+        ]
+      },
+      {
+        "experiment_id": "HA-02",
+        "reference": "LongMedBench",
+        "task": "cross-visit instruction and visit observation",
+        "seed": 7,
+        "method": "eRST",
+        "budget": 256,
+        "all_required": false,
+        "tokens": 245,
+        "expected": [
+          "amended",
+          "review",
+          "second"
+        ],
+        "observed": [
+          "amended",
+          "clinic-referral",
+          "comment",
+          "first",
+          "quotation",
+          "review"
+        ]
+      },
+      {
+        "experiment_id": "HA-02",
+        "reference": "LongMedBench",
+        "task": "cross-visit instruction and visit observation",
+        "seed": 7,
+        "method": "eRST",
+        "budget": 512,
+        "all_required": true,
+        "tokens": 507,
+        "expected": [
+          "amended",
+          "review",
+          "second"
+        ],
+        "observed": [
+          "amended",
+          "clinic-referral",
+          "comment",
+          "device",
+          "first",
+          "handoff-report",
+          "quotation",
+          "review",
+          "review-observed",
+          "routine-1",
+          "routine-11",
+          "routine-13",
+          "routine-16",
+          "routine-17",
+          "routine-5",
+          "routine-6",
+          "second"
+        ]
+      }
+    ]
+  }
+}

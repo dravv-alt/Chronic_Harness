@@ -1,0 +1,194 @@
+{
+  "suite": "synthetic-v1",
+  "architecture": "carememory (eRST-GraphRAG)",
+  "hardware": "Windows-11-10.0.26200-SP0",
+  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+  "patient_seeds": 8,
+  "tokenizer": "Unicode words and individual punctuation in rendered bundle text",
+  "generative_model_calls": 0,
+  "embed_backend": "onnx:CUDAExecutionProvider",
+  "results": [
+    {
+      "method": "eRST",
+      "budget": 256,
+      "n": 64,
+      "patient_bootstrap_95": [
+        1,
+        1
+      ],
+      "correct": 1,
+      "detached": 0,
+      "abstained": 0,
+      "obsolete": 0,
+      "leaks": 0,
+      "tokens": 205.3125,
+      "latency_ms": 4.7421
+    },
+    {
+      "method": "eRST",
+      "budget": 512,
+      "n": 64,
+      "patient_bootstrap_95": [
+        1,
+        1
+      ],
+      "correct": 1,
+      "detached": 0,
+      "abstained": 0,
+      "obsolete": 0,
+      "leaks": 0,
+      "tokens": 279.3906,
+      "latency_ms": 4.7615
+    },
+    {
+      "method": "eRST",
+      "budget": 1024,
+      "n": 64,
+      "patient_bootstrap_95": [
+        1,
+        1
+      ],
+      "correct": 1,
+      "detached": 0,
+      "abstained": 0,
+      "obsolete": 0,
+      "leaks": 0,
+      "tokens": 325.7344,
+      "latency_ms": 5.1338
+    },
+    {
+      "method": "eRST",
+      "budget": 2048,
+      "n": 64,
+      "patient_bootstrap_95": [
+        1,
+        1
+      ],
+      "correct": 1,
+      "detached": 0,
+      "abstained": 0,
+      "obsolete": 0,
+      "leaks": 0,
+      "tokens": 325.7344,
+      "latency_ms": 5.8826
+    },
+    {
+      "method": "eRST_no_closure",
+      "budget": 256,
+      "n": 64,
+      "patient_bootstrap_95": [
+        1,
+        1
+      ],
+      "correct": 1,
+      "detached": 0,
+      "abstained": 0,
+      "obsolete": 0,
+      "leaks": 0,
+      "tokens": 188.5625,
+      "latency_ms": 3.0533
+    },
+    {
+      "method": "eRST_no_closure",
+      "budget": 512,
+      "n": 64,
+      "patient_bootstrap_95": [
+        1,
+        1
+      ],
+      "correct": 1,
+      "detached": 0,
+      "abstained": 0,
+      "obsolete": 0,
+      "leaks": 0,
+      "tokens": 252.7969,
+      "latency_ms": 3.4233
+    },
+    {
+      "method": "eRST_no_closure",
+      "budget": 1024,
+      "n": 64,
+      "patient_bootstrap_95": [
+        1,
+        1
+      ],
+      "correct": 1,
+      "detached": 0,
+      "abstained": 0,
+      "obsolete": 0,
+      "leaks": 0,
+      "tokens": 295.7344,
+      "latency_ms": 3.5383
+    },
+    {
+      "method": "eRST_no_closure",
+      "budget": 2048,
+      "n": 64,
+      "patient_bootstrap_95": [
+        1,
+        1
+      ],
+      "correct": 1,
+      "detached": 0,
+      "abstained": 0,
+      "obsolete": 0,
+      "leaks": 0,
+      "tokens": 295.7344,
+      "latency_ms": 3.614
+    }
+  ],
+  "by_question": {
+    "eRST@256": {
+      "before": 1,
+      "late": 1,
+      "corrected": 1,
+      "current": 1
+    },
+    "eRST@512": {
+      "before": 1,
+      "late": 1,
+      "corrected": 1,
+      "current": 1
+    },
+    "eRST@1024": {
+      "before": 1,
+      "late": 1,
+      "corrected": 1,
+      "current": 1
+    },
+    "eRST@2048": {
+      "before": 1,
+      "late": 1,
+      "corrected": 1,
+      "current": 1
+    },
+    "eRST_no_closure@256": {
+      "before": 1,
+      "late": 1,
+      "corrected": 1,
+      "current": 1
+    },
+    "eRST_no_closure@512": {
+      "before": 1,
+      "late": 1,
+      "corrected": 1,
+      "current": 1
+    },
+    "eRST_no_closure@1024": {
+      "before": 1,
+      "late": 1,
+      "corrected": 1,
+      "current": 1
+    },
+    "eRST_no_closure@2048": {
+      "before": 1,
+      "late": 1,
+      "corrected": 1,
+      "current": 1
+    }
+  },
+  "bitemporal_direct_api": {
+    "before_true_at": 1,
+    "late_believed_at": 1
+  }
+}

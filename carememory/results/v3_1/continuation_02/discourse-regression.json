@@ -1,0 +1,72 @@
+{
+  "n_patients": 20,
+  "matrix_2x2": {
+    "Control_HardOnly": {
+      "rationale_recall": 0.35,
+      "tight_safety_survival": 1.0,
+      "g1_pass_rate": 1.0,
+      "leaks_and_stubs": 0
+    },
+    "Disc_SoftNoShed": {
+      "rationale_recall": 1.0,
+      "tight_safety_survival": 0.6,
+      "g1_pass_rate": 1.0,
+      "leaks_and_stubs": 0
+    },
+    "Disc_NoSoftShed": {
+      "rationale_recall": 0.35,
+      "tight_safety_survival": 1.0,
+      "g1_pass_rate": 1.0,
+      "leaks_and_stubs": 0
+    },
+    "Disc_Full_eRST": {
+      "rationale_recall": 1.0,
+      "tight_safety_survival": 1.0,
+      "g1_pass_rate": 1.0,
+      "leaks_and_stubs": 0
+    }
+  },
+  "comparators": {
+    "B4_temporal_sql": {
+      "rationale_recall": 0.8,
+      "tight_safety_survival": 1.0
+    },
+    "B5_hybrid_rrf": {
+      "rationale_recall": 0.35,
+      "tight_safety_survival": 1.0
+    }
+  },
+  "paired_significance": {
+    "Disc_Full_vs_Control_HardOnly_recall_mcnemar": {
+      "n01": 13,
+      "n10": 0,
+      "p": 0.000244
+    },
+    "Disc_Full_vs_SoftNoShed_tight_mcnemar": {
+      "n01": 8,
+      "n10": 0,
+      "p": 0.007812
+    },
+    "Disc_Full_vs_B5_recall_ci": [
+      0.65,
+      0.45,
+      0.85
+    ],
+    "Disc_Full_vs_B5_recall_sign_p": {
+      "wins_a": 13,
+      "wins_b": 0,
+      "ties": 7,
+      "n_discordant": 13,
+      "p_value": 0.000244
+    }
+  },
+  "depth_3_to_8_temporal": {
+    "passed": 33,
+    "total": 33
+  },
+  "abstention_stress": {
+    "correct_abstentions": 6,
+    "false_abstentions": 0,
+    "cases": 6
+  }
+}

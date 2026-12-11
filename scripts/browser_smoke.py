@@ -25,7 +25,19 @@ def until(fn, timeout=15):
 
 def compose(*args):
     return subprocess.check_output(
-        ["docker", "compose", "exec", "-T", "api", "python", "-m", "harness", *args],
+        [
+            "docker",
+            "compose",
+            "-f",
+            "careledger/compose.yaml",
+            "exec",
+            "-T",
+            "api",
+            "python",
+            "-m",
+            "harness",
+            *args,
+        ],
         text=True,
     ).strip()
 
@@ -182,8 +194,9 @@ def main():
         finally:
             process.terminate()
             process.wait(timeout=10)
-    Path("evidence").mkdir(exist_ok=True)
-    Path("evidence/browser.json").write_text(
+    out_dir = Path("careledger/evidence")
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "browser.json").write_text(
         json.dumps({"browser": "headless Chrome", "checks": passed}, indent=2),
         encoding="utf8",
     )

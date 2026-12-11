@@ -78,6 +78,11 @@ Every run in Section 2–7 draws from the datasets and protocols defined below.
 | `RUN-CM-NATIVE-01` | `2026-12-08 19:45:13` | `carememory` (`v1` frozen) | Native `S1–S7` 5-seed dev (`100..104`) & sealed (`200..204`) noise sweep (`0x/10x/100x`) + `{oracle, rules, slm}` ablation (`budget=700`, freeze SHA `5e8e6fe2...`, `verified=True`) | [eval_report.md](file:///c:/Users/bhavv/OneDrive/Desktop/Dravvya(4th%20Sem)/Projects/ChronicDiseaseHarness/carememory/results/eval_report.md), [eval_summary.json](file:///c:/Users/bhavv/OneDrive/Desktop/Dravvya(4th%20Sem)/Projects/ChronicDiseaseHarness/carememory/results/eval_summary.json), [sealed_freeze.json](file:///c:/Users/bhavv/OneDrive/Desktop/Dravvya(4th%20Sem)/Projects/ChronicDiseaseHarness/carememory/results/sealed_freeze.json) | Verified Sealed Baseline (`v1`) |
 | `RUN-TESTS-LIVE` | Latest session verification | Both architectures | `pytest carememory/tests -v` (`14/14` passed, `6.10s`) & `unittest discover -s tests -p "test_[ap]*.py" -v` (`6/6` passed, `8.274s`; `test_harness.py` blocked by sandbox loopback socket policy) | [carememory/tests/](file:///c:/Users/bhavv/OneDrive/Desktop/Dravvya(4th%20Sem)/Projects/ChronicDiseaseHarness/carememory/tests/) & [tests/](file:///c:/Users/bhavv/OneDrive/Desktop/Dravvya(4th%20Sem)/Projects/ChronicDiseaseHarness/tests/) | Latest Regression Check |
 
+| `RUN-CM-NATIVE-02` | `2026-12-10 10:49:44` – `10:56:03` | `carememory` (`v2` frozen) | Native `S1–S7` 5-seed dev (`100..104`) & sealed (`200..204`) noise sweep (`0x/10x/100x`) + `{oracle, rules, slm}` ablation (`budget=700`, freeze SHA `a6140647...`, `verified=True`, `file_count=38`) | [native_v2/eval_report.md](file:///c:/Users/bhavv/OneDrive/Desktop/Dravvya(4th%20Sem)/Projects/ChronicDiseaseHarness/carememory/results/native_v2/eval_report.md), [native_v2/eval_summary.json](file:///c:/Users/bhavv/OneDrive/Desktop/Dravvya(4th%20Sem)/Projects/ChronicDiseaseHarness/carememory/results/native_v2/eval_summary.json), [native_v2/sealed_freeze.json](file:///c:/Users/bhavv/OneDrive/Desktop/Dravvya(4th%20Sem)/Projects/ChronicDiseaseHarness/carememory/results/native_v2/sealed_freeze.json) | Verified Sealed Remediation (`v2`) |
+| `RUN-CM-PARITY-02` | `2026-12-10 10:29` – `10:44` | `carememory` (`v2` ONNX CUDA + RRF + MMR) | Full Track-A exact-parity revalidation (`16.8s` internal/HA + `904.4s` public `--workers 6`): `INT-SYN-01` (`512`), `HA-02` (`224`), `INT-GOV-01` (`160`), `INT-LH-01` (`84`), `INT-STR-01` (`11`), `PB-LME-02`, `PB-LCM-02/03`, `PB-MAB-02/03` | [parity_v2/results.json](file:///c:/Users/bhavv/OneDrive/Desktop/Dravvya(4th%20Sem)/Projects/ChronicDiseaseHarness/carememory/results/original_bench_parity_v2/results.json), [parity_v2/governance.json](file:///c:/Users/bhavv/OneDrive/Desktop/Dravvya(4th%20Sem)/Projects/ChronicDiseaseHarness/carememory/results/original_bench_parity_v2/governance.json), [parity_v2/long-horizon.json](file:///c:/Users/bhavv/OneDrive/Desktop/Dravvya(4th%20Sem)/Projects/ChronicDiseaseHarness/carememory/results/original_bench_parity_v2/long-horizon.json), [parity_v2/streaming.json](file:///c:/Users/bhavv/OneDrive/Desktop/Dravvya(4th%20Sem)/Projects/ChronicDiseaseHarness/carememory/results/original_bench_parity_v2/streaming.json), [parity_v2/comparative_summary.json](file:///c:/Users/bhavv/OneDrive/Desktop/Dravvya(4th%20Sem)/Projects/ChronicDiseaseHarness/carememory/results/original_bench_parity_v2/public-memory/analysis/comparative_summary.json), [parity_v2/health_comparative.json](file:///c:/Users/bhavv/OneDrive/Desktop/Dravvya(4th%20Sem)/Projects/ChronicDiseaseHarness/carememory/results/original_bench_parity_v2/public-memory/analysis/health_comparative.json) | Verified Track-A Parity (`v2`) |
+| `RUN-CM-ABLATION-02` | `2026-12-10` | `carememory` (`v2` Track B) | 2×2 eRST discourse matrix vs `B4_temporal_sql` & `B5_hybrid_rrf`, `EXT-DISC-01` (`n=20` McNemar/bootstrap), `depth=3..8` revisions (`33/33`), clinical abstention (`6/6`), `accurate.parquet` `22/22` schema & `E11`/`E16` telemetry | [track_b_summary.json](file:///c:/Users/bhavv/OneDrive/Desktop/Dravvya(4th%20Sem)/Projects/ChronicDiseaseHarness/carememory/results/track_b_v2/track_b_summary.json), [track_b_eval.py](file:///c:/Users/bhavv/OneDrive/Desktop/Dravvya(4th%20Sem)/Projects/ChronicDiseaseHarness/carememory/src/carememory/eval/track_b_eval.py) | Track-B Complete (`v2`) |
+| `RUN-EXT-LH-02` | `2026-12-10` | `Care Ledger` vs `carememory` (`v2`) | Post-remediation `5y / 10y / 15y` longitudinal validation (`EXT-LH-01` `60m/120m/180m` & `EXT-LH-CLINICAL-01` `1,825d/3,650d/5,475d`) | [extreme_horizon_v2/extreme-long-horizon.json](file:///c:/Users/bhavv/OneDrive/Desktop/Dravvya(4th%20Sem)/Projects/ChronicDiseaseHarness/carememory/results/extreme_horizon_v2/extreme-long-horizon.json), [extreme_horizon_v2/extreme_horizon_report.md](file:///c:/Users/bhavv/OneDrive/Desktop/Dravvya(4th%20Sem)/Projects/ChronicDiseaseHarness/carememory/results/extreme_horizon_v2/extreme_horizon_report.md) | Complete (`v2`) |
+
 ---
 
 ## 3. Approach A: Original Care Ledger (`harness/`) Runs & Interpretations
@@ -316,3 +321,149 @@ Every run in Section 2–7 draws from the datasets and protocols defined below.
 - **Proof Artifacts**: `<clickable file:/// links>`
 ```
 
+---
+
+## 9. `v2` Remediation Evaluation Runs (`2026-12-10`)
+
+### 9.1 `RUN-CM-NATIVE-02` — Sealed Native `S1–S7` & Phase-2 Extractor Recovery (`v2`)
+
+- **Changes Tested**: Phases 1–6 remediation (`csu_slice` bitemporal splitting, role-bound `consent.role_names`, crash-safe key erasure reconciliation, relevance+MMR ranking, compact wire headers, `rules.py` extraction patterns for `S2/S3/S4/S5/S6/S7`, WAL + `operation_id` concurrency, `SOFT_RELS` + nuclearity shedding).
+- **Freeze & Checksums**: `freeze_sha256=a6140647fe22b04ff4beb016691c2daadca3c11bcde13d4f0d27c0cff69da65d` (`verified=True`, `file_count=38`), `embed_backend="auto"` (`onnx:CUDAExecutionProvider` falling back cleanly to CPU in sandbox).
+- **Exact Command**: `$env:PYTHONPATH="carememory/src"; python -m carememory.eval.run --dev-seeds 100 101 102 103 104 --sealed-seeds 200 201 202 203 204 --noise-scales 0 10 100 --budget 700 --output results/native_v2 --embed-backend auto` (`exit 0`, executed inside frozen `task-1965`).
+- **Sealed Trajectory Fidelity (`0x / 10x / 100x` Oracle, `budget=700`)**:
+  - `eRST`: **`1.0 / 1.0`** at `0x`, **`1.0 / 1.0`** at `10x`, **`1.0 / 1.0`** at `100x`.
+  - `eRST_no_closure`: `1.0 / 1.0` (`0x`), `1.0 / 1.0` (`10x`), `1.0 / 1.0` (`100x`).
+  - `B3_filtered_recency` & `B1_chunked_rag`: `1.0 / 1.0` across `0x/10x/100x`.
+  - `B2_rolling_summary`: `1.0 / 0.6667` (`0x`, `10x`), **`0.2 / 0.0667`** (`100x`).
+- **Phase-1 `oracle` vs. Phase-2 `rules` / `slm` Extraction (`10x` Noise, Sealed `[200..204]`)**:
+
+| Mode | `eRST` Bundle / Decision | Revision Acc (`Stale`) | Conflict Recall (`Silent`) | Access Leakage (`Stub`) | Del / Aud | Rejected / Seed | Delta vs `RUN-CM-NATIVE-01` |
+|---|---:|---:|---:|---:|---|---:|---|
+| `oracle` | `1.0000` / `1.0000` | `1.0000` (`0.0`) | `1.0000` (`0.0`) | `0.0000` (`1.0`) | `1.0` / `1.0` | `0.0` | Parity `1.0` maintained |
+| `rules` | **`1.0000`** / **`1.0000`** | **`1.0000`** (`0.0`) | **`1.0000`** (`0.0`) | **`0.0000`** (`1.0`) | `1.0` / `1.0` | `0.0` | Fidelity **`+0.6667`**, Leak **`-0.50`**, Conf **`+0.3333`**, Stub **`+1.0`** |
+| `slm` | **`0.8667`** / **`0.8667`** | **`1.0000`** (`0.0`) | **`1.0000`** (`0.0`) | **`0.0000`** (`1.0`) | `1.0` / `1.0` | `0.4` | Fidelity **`+0.5334`**, Leak **`-0.50`**, Conf **`+0.3333`**, Stub **`+1.0`** |
+
+- **Proofs**: [native_v2/eval_report.md](file:///c:/Users/bhavv/OneDrive/Desktop/Dravvya(4th%20Sem)/Projects/ChronicDiseaseHarness/carememory/results/native_v2/eval_report.md), [native_v2/eval_summary.json](file:///c:/Users/bhavv/OneDrive/Desktop/Dravvya(4th%20Sem)/Projects/ChronicDiseaseHarness/carememory/results/native_v2/eval_summary.json), [native_v2/sealed_freeze.json](file:///c:/Users/bhavv/OneDrive/Desktop/Dravvya(4th%20Sem)/Projects/ChronicDiseaseHarness/carememory/results/native_v2/sealed_freeze.json).
+
+---
+
+### 9.2 `RUN-CM-PARITY-02` — Full Track-A Exact-Parity Revalidation (`v2`)
+
+- **Exact Command**: `$env:PYTHONPATH="carememory/src"; python -m carememory.eval.orig_benches --stage all --workers 6 --cache .runtime/public-memory --output-dir carememory/results/original_bench_parity_v2` (`exit 0`, internal+HA in `16.8s`, public in `904.4s` across `10,716` queries).
+- **Internal & Healthcare Analogues Delta (`v1 -> v2`, plus vs Care Ledger)**:
+  - **`INT-SYN-01`** ([parity_v2/results.json](file:///c:/Users/bhavv/OneDrive/Desktop/Dravvya(4th%20Sem)/Projects/ChronicDiseaseHarness/carememory/results/original_bench_parity_v2/results.json)): **`eRST = 1.0000` `[1, 1]`** across ALL 4 budgets `256/512/1024/2048` (`0` detached, `0` obsolete, `0` leaks, mean tokens `205.31 / 279.39 / 325.73 / 325.73`, latency `14.35 / 14.70 / 15.24 / 17.20 ms`) — **full recovery from `0.5000` in `v1`, matching Care Ledger `1.0000`**.
+  - **`INT-GOV-01`** ([parity_v2/governance.json](file:///c:/Users/bhavv/OneDrive/Desktop/Dravvya(4th%20Sem)/Projects/ChronicDiseaseHarness/carememory/results/original_bench_parity_v2/governance.json)): **`access 96/96`**, **`conflict 24/24`**, **`audit 8/8`**, **`deletion 32/32`** = **`160/160` (`0` failures)** — recovered from `24/32` deletion in `v1`, matching Care Ledger `160/160`.
+  - **`INT-LH-01`** ([parity_v2/long-horizon.json](file:///c:/Users/bhavv/OneDrive/Desktop/Dravvya(4th%20Sem)/Projects/ChronicDiseaseHarness/carememory/results/original_bench_parity_v2/long-horizon.json)): Unified `assemble(t, x)` achieves **`12/12` (`6m`), `24/24` (`12m`), `48/48` (`24m`) = `84/84` (`0` temporal failures)** (`believed_at` `84/84`, `recall=True`, `governed_tokens=124/148/220` vs Care Ledger `149` tokens; recovered from `4/12, 4/24, 4/48` in `v1`). *(Note: `history_tokens` prints `0` when `include_full_history=False` default is used by unmodified `orig_benches.py`.)*
+  - **`INT-STR-01`** ([parity_v2/streaming.json](file:///c:/Users/bhavv/OneDrive/Desktop/Dravvya(4th%20Sem)/Projects/ChronicDiseaseHarness/carememory/results/original_bench_parity_v2/streaming.json)): **`11/11` checks passed** (recovered Day 120 `assemble(86, 89)`, Day 120 `budget=512` under 32 noise, and Day 180 `r2+new-rule` from `8/11` in `v1`).
+  - **`HA-02`** ([parity_v2/health_comparative.json](file:///c:/Users/bhavv/OneDrive/Desktop/Dravvya(4th%20Sem)/Projects/ChronicDiseaseHarness/carememory/results/original_bench_parity_v2/public-memory/analysis/health_comparative.json)):
+    - `eRST@256`: **`51/56`** (`ESL 24/24`, `MedMemory 16/16` incl. `8/8` `temporal localization`, `LongMed 11/16` = `inst 8/8`, `joint 3/8`) — **`+19/56` vs `v1` (`32/56`)**, exceeding Care Ledger (`48/56`).
+    - `eRST@512`: **`56/56` (`100%`)** across all 7 clinical analogue tasks (`ESL 24/24`, `MedMemory 16/16`, `LongMed 16/16`) — **`+8/56` vs both `carememory v1` (`48/56`) and Care Ledger (`48/56`)**.
+    - `eRST_no_closure`: `36/56` (`@256`) and `44/56` (`@512`).
+- **Public Benchmarks (`v1 -> v2`, [parity_v2/comparative_summary.json](file:///c:/Users/bhavv/OneDrive/Desktop/Dravvya(4th%20Sem)/Projects/ChronicDiseaseHarness/carememory/results/original_bench_parity_v2/public-memory/analysis/comparative_summary.json))**:
+
+| Suite & Metric | `@256` `v1` -> **`v2`** (`vs CL gov`) | `@512` `v1` -> **`v2`** (`vs CL gov`) | `@1024` `v1` -> **`v2`** (`vs CL gov`) | `@2048` `v1` -> **`v2`** (`vs CL gov`) |
+|---|---|---|---|---|
+| **`PB-LCM-02` LoCoMo Cat 1–4** (`n=1,533`) | `0.2394` -> **`0.4279`** (`+0.1076` vs CL `0.3203`) | `0.3314` -> **`0.4984`** (`+0.0998` vs CL `0.3986`) | `0.4253` -> **`0.5806`** (`+0.1259` vs CL `0.4547`) | `0.5532` -> **`0.7078`** (`+0.1846` vs CL `0.5232`) |
+| **`PB-MAB-02` `ruler_qa1_197K`** (`n=100`) | `0.71` -> **`0.83`** (`+0.15` vs CL `0.68`) | `0.83` -> **`0.93`** (`+0.09` vs CL `0.84`) | `0.90` -> **`0.98`** (`+0.05` vs CL `0.93`) | `0.96` -> **`0.99`** (`+0.03` vs CL `0.96`) |
+| **`PB-MAB-03` `ruler_qa2_421K`** (`n=100`, `88` ent) | `0.49` (`55.7%`) -> **`0.55`** (**`62.5%` ent**) | `0.61` (`69.3%`) -> **`0.64`** (**`72.7%` ent**) | `0.72` (`81.8%`) -> **`0.74`** (**`84.1%` ent**) | `0.81` (`90.9%`) -> **`0.84`** (**`93.2%` ent**) |
+| **`PB-LME-02` LongMemEval-S** (`n=470`) | `0.6191` -> **`0.7170`** (`+0.1702` vs CL `0.5468`) | `0.8170` -> `0.7574` (`+0.0829` vs CL `0.6745`) | `0.9064` -> `0.8213` (`+0.0639` vs CL `0.7574`) | `0.9532` -> `0.8851` (`+0.0596` vs CL `0.8255`) |
+| **`PB-LME-02` `_abs` / `PB-LCM-03` Cat 5** | `0/30` / `0/446` (`empty_packets=0`) | `0/30` / `0/446` (`empty_packets=0`) | `0/30` / `0/446` (`empty_packets=0`) | `0/30` / `0/446` (`empty_packets=0`) |
+
+- **Critical Inferences from `RUN-CM-PARITY-02`**:
+  1. Compact wire rendering (`~8–10` metadata tokens) + lexical weight rebalance + MMR redundancy penalty flipped **`LoCoMo` from a `-8.1 pt` deficit at `@256` into a `+10.76 pt` to `+18.46 pt` lead over Care Ledger across ALL 4 budgets**, and boosted `PB-MAB-02` to `99%` and `PB-MAB-03` non-binary entity recall to `93.18%`.
+  2. **Measured Trade-off on `LongMemEval-S`**: `LongMemEval-S @256` gained **`+9.79` pts** (`0.6191 -> 0.7170`) and `carememory v2` continues beating Care Ledger `governed` across all 4 budgets, **but `@512/@1024/@2048` traded `-5.96` to `-8.51` pts vs `v1`** (`multi-session` `@512` `0.6446 -> 0.5455`, `@2048` `0.9256 -> 0.7769`) because `MMR` downweights topically similar multi-turn sessions sharing overlapping conversation vocabulary (`E10` future multi-evidence coverage solver candidate).
+  3. **Open Abstention Boundary (`CM-BUG-05`)**: On unanswerable public benchmarks (`_abs` `30`, `LoCoMo Cat 5` `446`), `empty_packets=0` persists under `orig_benches.py` flat-turn ingestion because `vec_floor=0.24` / stopword-filtered FTS matches lexical/topical overlap without explicit entity-slot absence checks (whereas clinical `EXT-DISC-01` abstained `6/6` with `0` false abstentions).
+
+---
+
+### 9.3 `RUN-CM-ABLATION-02` — Track B 2×2 Discourse Ablation, `B4`/`B5` & Public Telemetry
+
+- **Exact Command**: `$env:PYTHONPATH="carememory/src"; python -m carememory.eval.track_b_eval --output-dir carememory/results/track_b_v2` (`exit 0`).
+- **Proof**: [track_b_summary.json](file:///c:/Users/bhavv/OneDrive/Desktop/Dravvya(4th%20Sem)/Projects/ChronicDiseaseHarness/carememory/results/track_b_v2/track_b_summary.json).
+- **2×2 Discourse & Nuclearity Matrix (`EXT-DISC-01`, `n=20` unseen patients, indirect rationale + tight safety budget)**:
+  - `Control_HardOnly (soft=F, nuc=F)`: `rationale_recall = 0.35`, `tight_safety_survival = 1.00`, `g1_pass = 1.00`, `leaks_and_stubs = 0`.
+  - `Disc_SoftNoShed (soft=T, nuc=F)`: `rationale_recall = 1.00`, `tight_safety_survival = 0.60`, `g1_pass = 1.00`, `leaks_and_stubs = 0`.
+  - `Disc_NoSoftShed (soft=F, nuc=T)`: `rationale_recall = 0.35`, `tight_safety_survival = 1.00`, `g1_pass = 1.00`, `leaks_and_stubs = 0`.
+  - **`Disc_Full_eRST (soft=T, nuc=T)`**: **`rationale_recall = 1.00`**, **`tight_safety_survival = 1.00`**, **`g1_pass = 1.00`**, **`leaks_and_stubs = 0`**.
+  - **Fair Comparators**: `B4_temporal_sql` (`0.80` recall, `1.00` tight survival), `B5_hybrid_rrf` (`0.35` recall, `1.00` tight survival).
+  - **Paired Statistical Significance**:
+    - `Disc_Full_eRST` vs `Control_HardOnly` (`rationale_recall`): McNemar exact `n01=13, n10=0`, **`p = 0.000244`**.
+    - `Disc_Full_eRST` vs `Disc_SoftNoShed` (`tight_safety_survival`): McNemar exact `n01=8, n10=0`, **`p = 0.007812`**.
+    - `Disc_Full_eRST` vs `B5_hybrid_rrf` (`rationale_recall`): diff `0.65`, bootstrap 95% CI **`[0.45, 0.85]`**, sign-test `p = 0.000244`.
+- **Deep Revisions & Clinical Abstention (`track_b_v2`)**:
+  - Multi-depth retrospective revisions (`depth = 3..8`): **`33/33` (`100%`)** bitemporal before-late accuracy.
+  - Clinical abstention (`EXT-DISC-01`): **`6/6`** correct unanswerable abstentions (`status="no_relevant_evidence"`), **`0/6`** false abstentions on answerables.
+- **Public Track-B Schema Coverage & E11 Telemetry**:
+  - `accurate.parquet` schema-aware adapter covered **`22/22` rows (`2,000` QA represented)**; however, sample prose rows `7–9` (`eventqa_65536`) chunked to `1` single chunk (`chunks=1` because novel text uses single `\n` breaks rather than blank `\n\n` lines -> `0.0` containment at 512/2048; tracked as a prose splitter improvement).
+  - `longmemeval_gt200_truncation_check` (`n=22`): both `query` full and `question[:200]` got `0/22` @ 512 (many `gt200` items are `single-session-assistant` or require larger budget).
+  - `E11` latency & memory telemetry (`include_full_history=False` default vs `True`): **`P50 = 754.07 / P95 = 790.55 ms`** vs **`878.92 / 1310.46 ms`**, peak traced Python heap **`105.29 MB`**. *(Note `hf_to_regex_token_ratio_mean` was `null` in telemetry output.)*
+
+---
+
+### 9.4 `RUN-EXT-LH-02` — Post-Remediation Extreme Extended Horizon (`5y -> 10y -> 15y`)
+
+- **Exact Command**: `$env:PYTHONPATH="carememory/src"; python -m carememory.eval.extreme_horizon --years 5 10 15 --embed-backend auto --checkpoint-stride 1 --output-dir carememory/results/extreme_horizon_v2` (`exit 0`).
+- **Proofs**: [extreme_horizon_v2/extreme-long-horizon.json](file:///c:/Users/bhavv/OneDrive/Desktop/Dravvya(4th%20Sem)/Projects/ChronicDiseaseHarness/carememory/results/extreme_horizon_v2/extreme-long-horizon.json), [extreme_horizon_v2/extreme_horizon_report.md](file:///c:/Users/bhavv/OneDrive/Desktop/Dravvya(4th%20Sem)/Projects/ChronicDiseaseHarness/carememory/results/extreme_horizon_v2/extreme_horizon_report.md).
+- **`EXT-LH-CLINICAL-01` (`5y / 10y / 15y`, `budget=700`)**:
+  - **`multi_epoch_asm = 4/4`** across ALL 3 horizons (`1,825d / 3,650d / 5,475d`) — **100% recovery from `2/4` in `RUN-EXT-LH-01`**!
+  - `believed_at = 3/3`, `nsaid_safety_end_ok = True` (`eRST / no_closure`), `acei_breach HOLD = True` (`697` tok), while `B3 / B1 / B2` fail **every horizon (`False`)**; deletion (`True`) & consent revocation (`True`) preserved.
+- **`EXT-LH-01` (`60m / 120m / 180m`, `budget=800`)**:
+  - `believed_at = 120/120, 240/240, 360/360`, `day0_recall_verified = True`, `audit_verified = True`, governed tokens **`320 / 560 / 800`** vs full history **`8,377 / 16,657 / 24,937`** (`compression_ratio = 0.0382 / 0.0336 / 0.0321`), query latency **`15.83 / 26.15 / 38.85 ms`** (**`5.0×–11.9×` faster** than `v1`'s `188–195 ms` after `CM-BUG-03` fix!).
+  - **Honest Open Gap**: Campaign mirror `assemble_target_passed` improved only slightly from `2/120, 2/240, 2/360` (`v1`) to **`5/120, 5/240, 5/360`** (`v2`) vs `Care Ledger`'s **`120/120, 240/240, 360/360`** (`149` tok), because in single-slot 60–180-month supersession chains without explicit `general` edge-reset metadata on every intermediate month, candidate retrieval + inherited chain edges crowd historical monthly targets past `budget=800`.
+
+
+
+---
+
+## 10. `v3` Remediation Evaluation Runs (`2026-12-11`)
+
+- **Run Record**: [Input hashes and environment](../carememory/results/v3_campaign_2026-12-10/inputs.json) — [Coverage, retries and artifact hashes](../carememory/results/v3_campaign_2026-12-10/completion.json) — [Detailed tables and paired comparisons](../carememory/results/v3_campaign_2026-12-10/detailed_ledger_export.md).
+- **Test Verification**: CareMemory **`43/43`** and Care Ledger **`16/16`**. [CareMemory log](../carememory/results/v3_campaign_2026-12-10/carememory_tests.log) — [Care Ledger log](../carememory/results/v3_campaign_2026-12-10/careledger-full-tests.log).
+
+### 10.1 `RUN-CM-NATIVE-03` — Native `S1–S7` Regression and Extraction
+
+- **Command Record**: [v3 native](../carememory/results/v3_campaign_2026-12-10/v3_native.stage.json) — [matched v2 replay](../carememory/results/v3_campaign_2026-12-10/v2_native.stage.json). Dev seeds `100–104`, sealed-run regression seeds `200–204`, noise `0x/10x/100x`, budget `700`.
+- **Freeze**: `49d91b356cd16a12b5126043bdfbca532c5bec90859ad033f0a1f8a412ef99e2`, post-run verification passed.
+- **Extractor Delta**: Decision accuracy remained `1.0000` (oracle), `1.0000` (rules) and `0.8667` (simulated SLM). The SLM arm is the legacy rules-based simulation. [Native scores and confidence intervals](../carememory/results/v3_campaign_2026-12-10/v3/native/eval_summary.json).
+
+### 10.2 `RUN-CM-PARITY-03` — Track A Exact-Parity and Matched Controls
+
+- **Command Record**: [Six-worker v3 parity](../carememory/results/v3_campaign_2026-12-10/v3_parity.stage.json) — [matched v2 replay](../carememory/results/v3_campaign_2026-12-10/v2_parity.stage.json). The public run retained the historical four budgets and scoring. Uncapped BM25 and flat hybrid added two matched control arms.
+- **Internal Results**: `INT-SYN-01` **`64/64`** at each budget, `INT-GOV-01` **`160/160`**, `INT-LH-01` **`84/84`**, `INT-STR-01` **`11/11`**, and `HA-02` **`51/56 @256`** and **`56/56 @512`**. All matched v2. Care Ledger's `21/21` streaming score includes worker checks.
+
+| Public suite @2,048 | Care Ledger | v1 | v2 and replay | v3 | Uncapped BM25 |
+|---|---:|---:|---:|---:|---:|
+| LoCoMo Cat 1–4 | 802/1,533 | 848/1,533 | 1,085/1,533 | 1,085/1,533 | 939/1,533 |
+| LongMemEval-S answerable | 388/470 | 448/470 | 416/470 | 416/470 | 396/470 |
+| MAB `qa1` | 96/100 | 96/100 | 99/100 | 99/100 | 97/100 |
+| MAB `qa2` | 73/100 | 81/100 | 84/100 | 84/100 | 78/100 |
+
+- **Inference**: All **`10,716`** v3 outcomes match both v2 references and the flat hybrid control at the case, metric and budget level. This flat-ingestion setup showed no measured discourse gain. Uncapped BM25 led v3 on LoCoMo at 256 and 512 tokens (`719` vs `656` and `815` vs `764` hits). Legacy empty-packet abstention remains `0/30` and `0/446` at every budget.
+- **Proofs**: [All budgets and controls](../carememory/results/v3_campaign_2026-12-10/public_score_audit.json) — [32,148 public trial rows and evidence IDs](../carememory/results/v3_campaign_2026-12-10/v3/parity/public-memory/analysis/comparative_evidence.jsonl).
+
+### 10.3 `RUN-CM-ABLATION-03` — Track B, Prose Chunking and Reader Pilot
+
+- **Command Record**: [First Track B attempt](../carememory/results/v3_campaign_2026-12-10/v3_track_b.stage.json) — [successful retry commands and output hashes](../carememory/results/v3_campaign_2026-12-10/completion.json). The completed retry used CUDA with heap profiling disabled. Compare score outcomes and treat timing as descriptive.
+- **Discourse Ablation (`n=20`)**: Full eRST retained **`1.00`** rationale recall and **`1.00`** tight-budget safety survival. Hard-only and B5 recall were `0.35`, B4 recall was `0.80`, and soft expansion without shedding had `0.60` survival. The paired tests and exact outputs are in the [Track B artifact](../carememory/results/v3_campaign_2026-12-10/track_b_retry/track_b_summary.json).
+- **Public Telemetry**: **`2,000`** questions across **`22`** rows reconciled. The mean HF-to-regex token ratio was **`1.4938`** across **`2,000`** samples. Prose chunking fixed the oversized input. EventQA full-string containment remained **`0/1,500 @512`** and **`1/1,500 @2,048`**.
+- **Reader Pilot**: Each arm scored **`6/8`** on answerables and **`0/4`** on explicit abstention. Three responses cited notes documenting missing facts. The ranking variants tied on authored development cases and the existing policy was retained. [Model hashes, citations and case scores](../carememory/results/v3_campaign_2026-12-10/workflow_retry.json).
+
+### 10.4 `RUN-EXT-LH-03` — Long Supersession Chains
+
+- **Changes Tested**: Suppress vector-only conditions associated solely with superseded records at the query snapshot. Retain direct lexical retrieval and active hard dependencies.
+- **Command Record**: [v3 horizon](../carememory/results/v3_campaign_2026-12-10/v3_horizon.stage.json) — [v2 replay recovery](../carememory/results/v3_campaign_2026-12-10/recovery_records.json). Stride `1`, budgets `800` (campaign) and `700` (clinical).
+
+| Horizon | Care Ledger temporal checks | v2 replay target | v3 target | v3 exact packet |
+|---|---:|---:|---:|---:|
+| 5 years | 120/120 | 5/120 | 120/120 | 59/120 |
+| 10 years | 240/240 | 5/240 | 240/240 | 119/240 |
+| 15 years | 360/360 | 5/360 | 360/360 | 179/360 |
+
+- **Inference**: V3 recovered the correct plan and governing rule at **`720/720`** checkpoints. Exact packets remained **`357/720`**, with additional recall and handoff context accounting for observed extra records. The clinical multi-epoch score remained **`4/4`** at each horizon. [v3 checkpoint records](../carememory/results/v3_campaign_2026-12-10/v3/horizon/extreme-long-horizon.json) — [v2 replay](../carememory/results/v3_campaign_2026-12-10/v2_horizon_retry/extreme-long-horizon.json).
+- **Open Gaps**: `CM-BUG-05` conversational abstention, `E10` multi-session recovery versus v1, and EventQA answer containment remain open. The campaign uses historical benchmarks and authored synthetic probes. Independently authored holdout performance and clinical transfer remain unmeasured.
+
+### 10.5 `RUN-CM-ABSTENTION-03A` - Missing-Fact Reader Follow-Up (2026-12-11)
+
+- **Change Tested**: An experimental reader format separates a quoted answer from a quote documenting a missing fact. A regression test confirms that a note can answer whether a value was recorded while leaving the value itself unresolved.
+- **Result**: The first local model run and the simplified-instruction retry each returned invalid output on all eight model calls. Each arm scored 0/8 on answerables and 0/4 on intentional abstention. The experiment reused the v3 pilot cases for diagnosis and increased the generation limit from 120 to 256 tokens for the extended format.
+- **Disposition**: Keep missing-fact classification opt-in. The existing reader remains the default. CM-BUG-05 stays open. [First attempt](../carememory/results/v3_abstention_followup/workflow.json) and [retry](../carememory/results/v3_abstention_followup/workflow_retry.json).

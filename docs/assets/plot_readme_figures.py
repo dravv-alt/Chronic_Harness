@@ -58,12 +58,12 @@ def index_by_method_budget(rows: list[dict]) -> dict[tuple[str, int], dict]:
 
 def make_fig1() -> None:
     """Discrete comparisons: INT-SYN-01 @256 (correct vs detached) + HA-02 @512 breakdown."""
-    cl_sql = index_by_method_budget(load_json("evidence/temporal/results.json")["results"])
-    cl_vec = index_by_method_budget(load_json("evidence/vector/results.json")["results"])
+    cl_sql = index_by_method_budget(load_json("careledger/evidence/temporal/results.json")["results"])
+    cl_vec = index_by_method_budget(load_json("careledger/evidence/vector/results.json")["results"])
     cm_syn = index_by_method_budget(
         load_json("carememory/results/original_bench_parity/results.json")["results"]
     )
-    ha_cl = load_json("evidence/public-memory/analysis/health_comparative.json")
+    ha_cl = load_json("careledger/evidence/public-memory/analysis/health_comparative.json")
     ha_cm = load_json(
         "carememory/results/original_bench_parity/public-memory/analysis/health_comparative.json"
     )
@@ -179,7 +179,7 @@ def make_fig1() -> None:
 
 def make_fig2() -> None:
     """Three-panel context-budget line sweeps across LongMemEval-S, LoCoMo, and MemoryAgentBench."""
-    cl_pub = load_json("evidence/public-memory/analysis/comparative_summary.json")
+    cl_pub = load_json("careledger/evidence/public-memory/analysis/comparative_summary.json")
     cm_pub = load_json("carememory/results/original_bench_parity/public-memory/analysis/comparative_summary.json")
 
     budgets = [256, 512, 1024, 2048]
@@ -258,10 +258,10 @@ def make_fig2() -> None:
 
 def make_lead_fig() -> None:
     """Single 2-panel lead figure for root README: LongMemEval-S public retrieval + INT-SYN-01 historical correctness."""
-    cl_pub = load_json("evidence/public-memory/analysis/comparative_summary.json")
+    cl_pub = load_json("careledger/evidence/public-memory/analysis/comparative_summary.json")
     cm_pub = load_json("carememory/results/original_bench_parity/public-memory/analysis/comparative_summary.json")
-    cl_sql = index_by_method_budget(load_json("evidence/temporal/results.json")["results"])
-    cl_vec = index_by_method_budget(load_json("evidence/vector/results.json")["results"])
+    cl_sql = index_by_method_budget(load_json("careledger/evidence/temporal/results.json")["results"])
+    cl_vec = index_by_method_budget(load_json("careledger/evidence/vector/results.json")["results"])
     cm_syn = index_by_method_budget(
         load_json("carememory/results/original_bench_parity/results.json")["results"]
     )

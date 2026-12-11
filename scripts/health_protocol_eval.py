@@ -1,8 +1,14 @@
 """Team-generated patient fixtures for retrieval tasks inspired by three healthcare benchmarks."""
 
 import json
+import sys
 from pathlib import Path
 from tempfile import TemporaryDirectory
+
+_REPO_ROOT = Path(__file__).resolve().parents[1]
+for _p in (str(_REPO_ROOT / "careledger"), str(_REPO_ROOT)):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
 
 from harness import memory as m
 from harness.db import database, meta, transaction
@@ -131,7 +137,7 @@ def main():
                         )
         finally:
             engine.dispose()
-    out = Path("evidence/public-memory")
+    out = Path("careledger/evidence/public-memory")
     out.mkdir(parents=True, exist_ok=True)
     summary = {
         b: {

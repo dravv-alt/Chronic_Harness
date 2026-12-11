@@ -16,12 +16,18 @@ import os
 import random
 import re
 import statistics
+import sys
 import tarfile
 from concurrent.futures import ProcessPoolExecutor
 from importlib.metadata import version
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from time import perf_counter
+
+_REPO_ROOT = Path(__file__).resolve().parents[1]
+for _p in (str(_REPO_ROOT / "careledger"), str(_REPO_ROOT)):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
 
 import numpy as np
 import onnxruntime as ort
@@ -1014,7 +1020,7 @@ def build_experiment_index(
             "methods": ["governed"],
             "budgets": [512],
             "queries": {"answerable": 470, "unanswerable": 30, "total": 500},
-            "artifact": "evidence/public-memory/summary.json",
+            "artifact": "careledger/evidence/public-memory/summary.json",
         },
         "PB-LME-02": {
             "benchmark": "LongMemEval-S (cleaned)",
@@ -1024,7 +1030,7 @@ def build_experiment_index(
             "methods": list(DEFAULT_METHODS),
             "budgets": list(DEFAULT_BUDGETS),
             "queries": {"answerable": 470, "unanswerable": 30, "total": 500},
-            "artifact": "evidence/public-memory/analysis/comparative_summary.json",
+            "artifact": "careledger/evidence/public-memory/analysis/comparative_summary.json",
         },
         "PB-LCM-01": {
             "benchmark": "LoCoMo (Cat 1-4)",
@@ -1034,7 +1040,7 @@ def build_experiment_index(
             "methods": ["governed"],
             "budgets": [512],
             "queries": {"evaluated": 1533, "skipped": 453, "total_raw": 1986},
-            "artifact": "evidence/public-memory/summary.json",
+            "artifact": "careledger/evidence/public-memory/summary.json",
         },
         "PB-LCM-02": {
             "benchmark": "LoCoMo (Cat 1-4)",
@@ -1044,7 +1050,7 @@ def build_experiment_index(
             "methods": list(DEFAULT_METHODS),
             "budgets": list(DEFAULT_BUDGETS),
             "queries": {"evaluated": 1533, "conversations": 10},
-            "artifact": "evidence/public-memory/analysis/comparative_summary.json",
+            "artifact": "careledger/evidence/public-memory/analysis/comparative_summary.json",
         },
         "PB-LCM-03": {
             "benchmark": "LoCoMo (Cat 5 Adversarial)",
@@ -1054,7 +1060,7 @@ def build_experiment_index(
             "methods": list(DEFAULT_METHODS),
             "budgets": list(DEFAULT_BUDGETS),
             "queries": {"evaluated": 446, "conversations": 10},
-            "artifact": "evidence/public-memory/analysis/comparative_summary.json",
+            "artifact": "careledger/evidence/public-memory/analysis/comparative_summary.json",
         },
         "PB-MAB-01": {
             "benchmark": "MemoryAgentBench (Accurate Retrieval: ruler_qa1_197K)",
@@ -1064,7 +1070,7 @@ def build_experiment_index(
             "methods": ["governed"],
             "budgets": [512],
             "queries": {"evaluated": 100},
-            "artifact": "evidence/public-memory/summary.json",
+            "artifact": "careledger/evidence/public-memory/summary.json",
         },
         "PB-MAB-02": {
             "benchmark": "MemoryAgentBench (Accurate Retrieval: ruler_qa1_197K)",
@@ -1074,7 +1080,7 @@ def build_experiment_index(
             "methods": list(DEFAULT_METHODS),
             "budgets": list(DEFAULT_BUDGETS),
             "queries": {"evaluated": 100},
-            "artifact": "evidence/public-memory/analysis/comparative_summary.json",
+            "artifact": "careledger/evidence/public-memory/analysis/comparative_summary.json",
         },
         "PB-MAB-03": {
             "benchmark": "MemoryAgentBench (Accurate Retrieval: ruler_qa2_421K)",
@@ -1084,7 +1090,7 @@ def build_experiment_index(
             "methods": list(DEFAULT_METHODS),
             "budgets": list(DEFAULT_BUDGETS),
             "queries": {"evaluated": 100, "binary_yes_no": 12, "non_binary_entity": 88},
-            "artifact": "evidence/public-memory/analysis/comparative_summary.json",
+            "artifact": "careledger/evidence/public-memory/analysis/comparative_summary.json",
         },
         "HA-01": {
             "benchmark": "Team-Authored Healthcare Analogues (MedMemoryBench, ESL-Bench, LongMedBench)",
@@ -1093,7 +1099,7 @@ def build_experiment_index(
             "methods": ["governed"],
             "budgets": [256],
             "queries": {"evaluated": 56},
-            "artifact": "evidence/public-memory/health-analogues.json",
+            "artifact": "careledger/evidence/public-memory/health-analogues.json",
         },
         "HA-02": {
             "benchmark": "Team-Authored Healthcare Analogues (Comparative)",
@@ -1102,7 +1108,7 @@ def build_experiment_index(
             "methods": ["governed", "bm25", "ablation", "vector"],
             "budgets": [256, 512],
             "queries": {"evaluated": 56, "runs": len(health_cmp["trials"])},
-            "artifact": "evidence/public-memory/analysis/health_comparative.json",
+            "artifact": "careledger/evidence/public-memory/analysis/health_comparative.json",
         },
     }
 
@@ -1276,18 +1282,24 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--cache", type=Path, default=Path(".runtime/public-memory"))
     parser.add_argument(
-        "--output", type=Path, default=Path("evidence/public-memory/analysis")
+        "--output",
+        type=Path,
+        default=Path("careledger/evidence/public-memory/analysis"),
     )
     parser.add_argument(
-        "--trials", type=Path, default=Path("evidence/public-memory/trials.csv")
+        "--trials",
+        type=Path,
+        default=Path("careledger/evidence/public-memory/trials.csv"),
     )
     parser.add_argument(
-        "--summary", type=Path, default=Path("evidence/public-memory/summary.json")
+        "--summary",
+        type=Path,
+        default=Path("careledger/evidence/public-memory/summary.json"),
     )
     parser.add_argument(
         "--health",
         type=Path,
-        default=Path("evidence/public-memory/health-analogues.json"),
+        default=Path("careledger/evidence/public-memory/health-analogues.json"),
     )
     parser.add_argument("--archive", type=Path, default=None)
     parser.add_argument("--workers", type=int, default=12)

@@ -2,7 +2,7 @@
 
 This appendix supports [the main README](../README.md) with full multi-budget matrices, per-category breakdowns, noise-sweep ablations, configured-versus-actual resource measurements, diagnostic failure counts, and pinned dataset/model checksums across both local memory implementations evaluated in this repository:
 
-- **Care Ledger** ([`harness/`](../harness/)): Relational bitemporal SQLite/PostgreSQL store + hard dependency closure + BM25 ranker + simulated follow-up `outbox` worker (`RUN-CL-*`).
+- **Care Ledger** ([`careledger/`](../careledger/)): Relational bitemporal SQLite/PostgreSQL store + hard dependency closure + BM25 ranker + simulated follow-up `outbox` worker (`RUN-CL-*`).
 - **CareMemory (`eRST`)** ([`carememory/`](../carememory/)): Locally encrypted SQLite (`AES-256-GCM` per-CSU with out-of-DB key destruction), SHA-256 hash-chained audit log, FTS5 + local ONNX CUDA `all-MiniLM-L6-v2` RRF retrieval, and eRST dependency graph closure (`RUN-CM-PARITY-01`, `RUN-CM-NATIVE-01`).
 
 All public-memory (`PB-*`) and healthcare-analogue (`HA-*`) runs execute with **zero generative LLM calls** (`generative_model_calls = 0`) and measure **gold evidence containment** or **empty-packet abstention**, never end-to-end free-text QA accuracy (`not measured`). Percentage-point differences are written as **`pp`**.
@@ -12,7 +12,7 @@ All public-memory (`PB-*`) and healthcare-analogue (`HA-*`) runs execute with **
 ## 1. Internal Synthetic Bitemporal & Closure Suite (`INT-SYN-01`, `INT-SQL-01`, `INT-VEC-01`)
 
 **Setup**: 8 held-out seeds (`100..107`) × alternating `transport`/`handover` templates × `noise in {12, 48}` = 16 trajectories and **`n = 64` queries per method × budget** (`before`, `late`, `corrected`, `current`; 1,000-resample patient bootstrap 95% CIs).  
-**Sources**: [evidence/results.json](../evidence/results.json), [evidence/temporal/results.json](../evidence/temporal/results.json), [evidence/vector/results.json](../evidence/vector/results.json), [carememory Parity results.json](../carememory/results/original_bench_parity/results.json).
+**Sources**: [evidence/results.json](../careledger/evidence/results.json), [evidence/temporal/results.json](../careledger/evidence/temporal/results.json), [evidence/vector/results.json](../careledger/evidence/vector/results.json), [carememory Parity results.json](../carememory/results/original_bench_parity/results.json).
 
 | Configured Budget | Method | Correct Rate [95% CI] | Detached Rule Rate | Obsolete Version Rate | Access Leaks | Actual Mean Tokens | Mean Latency (ms/Q) |
 |---:|---|---:|---:|---:|---:|---:|---:|
@@ -48,7 +48,7 @@ On identical trajectories, `carememory v1` passes **100%** on direct bitemporal 
 
 ## 2. Internal Governance, Multi-Year Campaign, and Streaming (`INT-GOV-01`, `INT-LH-01`, `INT-STR-01`)
 
-**Sources**: [evidence/governance.json](../evidence/governance.json), [evidence/long-horizon.json](../evidence/long-horizon.json), [evidence/streaming.json](../evidence/streaming.json), [carememory Parity governance.json](../carememory/results/original_bench_parity/governance.json), [carememory Parity long-horizon.json](../carememory/results/original_bench_parity/long-horizon.json), [carememory Parity streaming.json](../carememory/results/original_bench_parity/streaming.json).
+**Sources**: [evidence/governance.json](../careledger/evidence/governance.json), [evidence/long-horizon.json](../careledger/evidence/long-horizon.json), [evidence/streaming.json](../careledger/evidence/streaming.json), [carememory Parity governance.json](../carememory/results/original_bench_parity/governance.json), [carememory Parity long-horizon.json](../carememory/results/original_bench_parity/long-horizon.json), [carememory Parity streaming.json](../carememory/results/original_bench_parity/streaming.json).
 
 | Suite | Sub-check / Horizon | Care Ledger (`harness/`) | `carememory v1` (`carememory/`) | Verified Divergence Cause |
 |---|---|---:|---:|---|
@@ -69,7 +69,7 @@ On identical trajectories, `carememory v1` passes **100%** on direct bitemporal 
 ## 3. Authored Healthcare Benchmark Analogues (`HA-02`, `n = 56` Queries per Cell)
 
 **Setup**: 8 synthetic seeds (`0..7`), `check-in` scenario + 4 monitoring observations (`device`, `first`, `second`, `comment`), **7 tasks × 8 seeds = 56 queries**.  
-**Sources**: [evidence health_comparative.json](../evidence/public-memory/analysis/health_comparative.json), [carememory health_comparative.json](../carememory/results/original_bench_parity/public-memory/analysis/health_comparative.json).
+**Sources**: [evidence health_comparative.json](../careledger/evidence/public-memory/analysis/health_comparative.json), [carememory health_comparative.json](../carememory/results/original_bench_parity/public-memory/analysis/health_comparative.json).
 
 | Budget | Method | `MedMemory` Upd (`n=8`) | `MedMemory` Loc (`n=8`) | `ESL` Lookup (`n=8`) | `ESL` Trend (`n=8`) | `ESL` Explain (`n=8`) | `LongMed` Inst (`n=8`) | `LongMed` Inst+Obs (`n=8`) | Total (`n=56`) | Mean Tok (Med / ESL / LongMed) |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
@@ -123,7 +123,7 @@ Note: `LongMed` `Inst+Obs` (`8/8` at 512 in `carememory v1` vs `0/8` in Care Led
 
 ## 5. Public-Memory Multi-Budget Matrices (`PB-LME-02`, `PB-LCM-02/03`, `PB-MAB-02/03`)
 
-**Sources**: [Care Ledger comparative_summary.json](../evidence/public-memory/analysis/comparative_summary.json), [carememory comparative_summary.json](../carememory/results/original_bench_parity/public-memory/analysis/comparative_summary.json), [diagnostics.json](../evidence/public-memory/analysis/diagnostics.json).
+**Sources**: [Care Ledger comparative_summary.json](../careledger/evidence/public-memory/analysis/comparative_summary.json), [carememory comparative_summary.json](../carememory/results/original_bench_parity/public-memory/analysis/comparative_summary.json), [diagnostics.json](../careledger/evidence/public-memory/analysis/diagnostics.json).
 
 ![Public-memory budget sweep across LongMemEval-S, LoCoMo Cat 1-4, and MemoryAgentBench ruler_qa2_421K from 256 to 2048 nominal tokens.](assets/fig2_public_budget_sweep.png)
 

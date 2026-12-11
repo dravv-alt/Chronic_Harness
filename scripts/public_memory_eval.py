@@ -5,8 +5,14 @@ import csv
 import hashlib
 import json
 import re
+import sys
 from collections import defaultdict
 from pathlib import Path
+
+_REPO_ROOT = Path(__file__).resolve().parents[1]
+for _p in (str(_REPO_ROOT / "careledger"), str(_REPO_ROOT)):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
 
 from harness.db import database, events, meta, transaction
 from harness.memory import assemble, initialize
@@ -226,7 +232,9 @@ def run(cache, out):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--cache", type=Path, default=Path(".runtime/public-memory"))
-    parser.add_argument("--output", type=Path, default=Path("evidence/public-memory"))
+    parser.add_argument(
+        "--output", type=Path, default=Path("careledger/evidence/public-memory")
+    )
     parser.add_argument(
         "--fetch",
         action="store_true",

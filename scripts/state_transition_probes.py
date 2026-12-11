@@ -1,7 +1,14 @@
 """Reproduce three boundary transitions identified by the source audit."""
 
 import json
+import sys
 from pathlib import Path
+
+_REPO_ROOT = Path(__file__).resolve().parents[1]
+for _p in (str(_REPO_ROOT / "careledger"), str(_REPO_ROOT)):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
+
 from fastapi.testclient import TestClient
 from harness.api import application
 from harness.auth import token
@@ -77,7 +84,7 @@ def main():
             "reason": task["reason"],
         }
     e.dispose()
-    out = Path("evidence/state-transitions.json")
+    out = Path("careledger/evidence/state-transitions.json")
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(findings, indent=2), encoding="utf8")
     print(json.dumps(findings, indent=2))

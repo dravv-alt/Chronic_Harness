@@ -215,11 +215,10 @@ def delete_csu(
                 )
                 needs_review_ids.append(did)
 
-    # Stage 2: Shred external DEK key outside SQLite (resumable via reconcile_tombstoned_keys if interrupted)
-    store.keystore.destroy_key(row["key_id"])
-
-    # Stage 3: Finalize NULL key_id + append terminal delete audit record
+    # The prior tombstone is durable. Serialize sidecar changes with other database writers.
     with store.transaction() as db:
+        store.keystore.reload()
+        store.keystore.destroy_key(row["key_id"])
         db.execute("UPDATE csu SET key_id=NULL WHERE csu_id=?", (target_csu_id,))
         audit_append(
             db,

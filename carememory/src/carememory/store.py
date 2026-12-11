@@ -34,8 +34,11 @@ class KeyStore:
         self.reload()
 
     def reload(self) -> None:
-        if self.path is not None and self.path.exists():
-            raw = json.loads(self.path.read_text(encoding="utf-8"))
+        if self.path is not None:
+            try:
+                raw = json.loads(self.path.read_text(encoding="utf-8"))
+            except FileNotFoundError:
+                raw = {}
             self._keys = {k: base64.b64decode(v) for k, v in raw.items()}
 
     def _flush(self) -> None:
@@ -65,6 +68,8 @@ class KeyStore:
         return key_id, key
 
     def has_key(self, key_id: str | None) -> bool:
+        if key_id and key_id not in self._keys:
+            self.reload()
         return bool(key_id and key_id in self._keys)
 
     def encrypt_payload(
@@ -83,7 +88,7 @@ class KeyStore:
         self, key_id: str | None, csu_id: str, blob: bytes | None
     ) -> dict[str, Any] | None:
         """Decrypt payload_enc if key intact and tag valid; fail closed on tamper or shred."""
-        if not key_id or not blob or len(blob) <= 12 or key_id not in self._keys:
+        if not key_id or not blob or len(blob) <= 12 or not self.has_key(key_id):
             return None
         key = self._keys[key_id]
         nonce, ct = blob[:12], blob[12:]
@@ -164,19 +169,17 @@ class MemoryStore:
 
     def reconcile_tombstoned_keys(self) -> int:
         """Finish destroying external keys and clearing key_id after a crash mid-erasure."""
-        dangling = self.conn.execute(
-            "SELECT csu_id, key_id FROM csu WHERE state='tombstoned' AND key_id IS NOT NULL"
-        ).fetchall()
-        reconciled = 0
-        if dangling:
+        with self.transaction() as db:
+            dangling = db.execute(
+                "SELECT csu_id, key_id FROM csu WHERE state='tombstoned' AND key_id IS NOT NULL"
+            ).fetchall()
+            if dangling:
+                self.keystore.reload()
             for r in dangling:
                 self.keystore.destroy_key(r["key_id"])
-            with self.transaction() as db:
-                for r in dangling:
-                    self.purge_derived_for_csu(r["csu_id"])
-                    db.execute("UPDATE csu SET key_id=NULL WHERE csu_id=?", (r["csu_id"],))
-                    reconciled += 1
-        return reconciled
+                self.purge_derived_for_csu(r["csu_id"])
+                db.execute("UPDATE csu SET key_id=NULL WHERE csu_id=?", (r["csu_id"],))
+        return len(dangling)
 
     def verify_csu_integrity(self, row: sqlite3.Row) -> bool:
         """Return True iff non-tombstoned row decrypts cleanly and matches keyed text_hmac."""
@@ -268,9 +271,12 @@ class MemoryStore:
                 yield self.conn
                 self.conn.commit()
             except BaseException:
-                self.conn.rollback()
-                for key_id in self._transaction_keys:
-                    self.keystore.destroy_key(key_id)
+                if self.conn.in_transaction:
+                    try:
+                        for key_id in self._transaction_keys:
+                            self.keystore.destroy_key(key_id)
+                    finally:
+                        self.conn.rollback()
                 raise
             finally:
                 self._transaction_keys.clear()
@@ -278,6 +284,8 @@ class MemoryStore:
     def create_transaction_key(self) -> tuple[str, bytes]:
         if not self.conn.in_transaction:
             raise RuntimeError("CSU keys require a write transaction")
+        if not self._transaction_keys:
+            self.keystore.reload()
         key_id, key = self.keystore.create_key()
         self._transaction_keys.append(key_id)
         return key_id, key

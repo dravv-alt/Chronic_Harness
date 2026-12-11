@@ -107,3 +107,47 @@ def test_audit_covers_timestamp_and_rejects_missing_checkpoint():
         db.execute("DELETE FROM audit WHERE seq=2")
     assert gw.verify_audit(checkpoint=(2, tip)) == (False, 2)
     gw.close()
+
+
+def test_two_open_stores_preserve_new_keys_and_do_not_restore_erased_keys(tmp_path):
+    path = tmp_path / "memory.db"
+    first = MemoryGateway(path, embed_backend="hashed")
+    second = MemoryGateway(path, embed_backend="hashed")
+    try:
+        old = observation(first, csu_id="old")
+        surviving = observation(second, csu_id="surviving")
+        row = first.store.conn.execute("SELECT * FROM csu WHERE csu_id='surviving'").fetchone()
+        assert first.store.decode_csu(row)["body"] == "Synthetic note"
+
+        first.request_delete(agent="clin", role_name="clinician", purpose="deletion",
+                             patient_id="synthetic", target_csu_id="old",
+                             reason="synthetic erasure", tx_now=day_to_iso(3))
+        latest = observation(second, csu_id="latest")
+        with sqlite3.connect(path) as db:
+            assert db.execute("SELECT key_id FROM csu WHERE csu_id='old'").fetchone()[0] is None
+        reopened = MemoryGateway(path, embed_backend="hashed")
+        try:
+            assert reopened.store.keystore.key_ids() == {surviving["key_id"], latest["key_id"]}
+            assert old["key_id"] not in reopened.store.keystore.key_ids()
+        finally:
+            reopened.close()
+    finally:
+        second.close()
+        first.close()
+
+
+def test_revoked_evidence_cannot_authorize_a_new_write():
+    gw = MemoryGateway(":memory:", embed_backend="hashed")
+    try:
+        grant = gw.grant_consent(patient_id="synthetic", purposes=["care_planning"],
+                                 sensitivities=["mental_health"], granted_tx=day_to_iso(1))
+        basis = observation(gw, sensitivity="mental_health")
+        observation(gw, kind="order", basis_ids=[basis["csu_id"]],
+                    valid_from=day_to_iso(2), tx_from=day_to_iso(2))
+        gw.revoke_consent(patient_id="synthetic", consent_id=grant, revoked_tx=day_to_iso(3))
+        with pytest.raises(PermissionError, match="basis"):
+            observation(gw, kind="order", basis_ids=[basis["csu_id"]],
+                        valid_from=day_to_iso(4), tx_from=day_to_iso(4))
+        assert gw.store.conn.execute("SELECT COUNT(*) FROM csu").fetchone()[0] == 2
+    finally:
+        gw.close()

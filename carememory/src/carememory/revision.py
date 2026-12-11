@@ -402,6 +402,16 @@ def write_csu(
             ok_basis, stale_map = check_stale_basis(
                 db, patient_id, basis_to_check, valid_from, tx_from
             )
+            # Reports can cite a record as provenance. Prescriptive writes use it as authority.
+            if ok_basis and policy is not None and kind in {"order", "medication", "plan"}:
+                consents = policy.active_consents(db, patient_id)
+                for basis_id in basis_to_check:
+                    basis = db.execute(
+                        "SELECT * FROM csu WHERE patient_id=? AND csu_id=?",
+                        (patient_id, basis_id),
+                    ).fetchone()
+                    if policy.evaluate_row(author_role, purpose, basis, consents, tx_from).effect != "allow":
+                        raise PermissionError("The operation basis is outside the authorized scope")
             if not ok_basis:
                 first_stale = next(iter(stale_map))
                 sup = stale_map[first_stale]

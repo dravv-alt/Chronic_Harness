@@ -85,3 +85,7 @@ Next checkpoint starts B05 typed registry, then B06 SDK stdio, B07 compatibility
 ## Day 2 early start, 2026-12-13
 
 See preview/DAY2.md. Component packaging preserved the original import paths. B00 PYTHONPATH and python -m pytest preview_tests -q -p no:cacheprovider passed 36/36 in 1.80s. python -m chronic_preview returned the same partial brief with BP 118/76 and three gaps.
+
+## B05 Register six scoped read tools
+
+Fixture verified. Reuse VisitReader and independent verification. Two bounded retrieval batches per read. No writes, unstructured search or model privileges. Idempotency bound to one process and capped at 256 distinct keys. No record cache. B06 next. See preview/B05.txt for commands and results. 49 passed in 1.17s

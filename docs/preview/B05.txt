@@ -1,0 +1,4 @@
+$env:PYTHONPATH=(Resolve-Path carememory/src).Path; $env:PYTEST_DISABLE_PLUGIN_AUTOLOAD='1'; python -m pytest preview_tests -q -p no:cacheprovider -s
+................................................direct 1 batch, coordinated 2 batches, 4 fields, 1024 regex units per batch, no model, ms 1.5724000404588878 2.6415999745950103
+.
+49 passed in 1.17s

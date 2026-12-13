@@ -7,7 +7,8 @@ from ..contracts import Contract, FieldName, Id, Status, ToolRequest, WorkflowRe
 from ..gateway import VisitReader, utc
 from ..verification import verified
 from ..run_store import digest
-from ..workflow import render, retrieve
+from ..workflow import render
+from ..workers.runtime import Team
 
 
 class Args(Contract):
@@ -123,8 +124,10 @@ class Dispatcher:
             if field not in req.sections:
                 raise PermissionError()
             req = req.model_copy(update={"sections": (field,)})
-        first = retrieve(self.reader, req, budget)
-        current = retrieve(self.reader, req, budget)
+        team = Team(self.reader, req.model_copy(update={'report': None}), budget)
+        req = team.intake()
+        first = team.prepare()
+        current = team.verify()
         brief = render(req, first, current)
         records = []
         for f, item in current.items():

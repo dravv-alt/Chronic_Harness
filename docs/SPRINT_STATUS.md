@@ -107,3 +107,7 @@ H16 fixture recovery verified. The clinic workflow uses run_store. CLI replay ag
 Local branch codex/local-preview. Folder separation 38b1436, B05 96d3870, B06 2ef7174, B07 6882e99, B08 2dac128. [Component guide](preview/COMPONENTS.md). Latest preview suite 75/75, CareMemory 92/92 in 21.19s and Care Ledger 16/16 in 23.742s via B00 commands in separate environment. See [regression evidence](preview/day2-regression.txt). 695/695 frozen digests unchanged. Original 240 paths remain dirty. No legacy changes staged. No push or release.
 
 H17 REAL_VERIFIED for the local synthetic stdio boundary only. Loopback smoke passed. Gallery F06 and phone F05 blocked at attempt zero. H16 FIXTURE_VERIFIED. H19 and H22 partial fixture coverage only pending B12 and B23. No external effects, full device, authenticated pairing, offline campaign, encryption or clinical claims. F07 resolved in tested scope. B09 storage and normalization next, then B10–B12. R00–R14 remain locked.
+
+## H16 Connect intake, visit and independent validation workers
+
+Day 3 prerequisite after 756df02. CLI and MCP now execute the same deterministic in-process Team. One ordered, immutable task per role. Field capabilities expire at return. The deadline is cooperative. Journal traces for clinic runs contain worker role, purpose, budget and outcome only. No model, OS sandbox, monitoring, medication or analytics agent claimed. B09 next. See preview/H16.txt for commands and results. 77 passed in 20.50s

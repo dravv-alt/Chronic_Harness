@@ -3,6 +3,7 @@ from enum import StrEnum
 from ..run_store import Journal, Superseded, digest
 import re
 import sqlite3
+from ..workers.runtime import Team
 from ..verification import verified
 
 from pydantic import ValidationError
@@ -78,14 +79,16 @@ def _execute(reader, req, journal, budget, cancel):
             return mark(State.CANCELLED)
         mark(State.SCOPED)
         mark(State.INTAKE)
+        team = Team(reader, req, budget, journal)
+        req = team.intake()
         if not re.fullmatch("[a-z0-9][a-z0-9_-]*", req.visit):
             return mark(State.WAITING_CLARIFICATION)
         mark(State.RETRIEVAL)
-        draft = retrieve(reader, req, budget)
+        draft = team.prepare()
         mark(State.DRAFT)
         mark(State.VERIFY)
         # Second scoped batch checks all fields again, including erasure and revision.
-        current = retrieve(reader, req, budget)
+        current = team.verify()
         result = render(req, draft, current)
         reader.authorize_at_delivery(req)
         mark(result["status"], refs=[item.source for f, item in current.items()

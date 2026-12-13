@@ -58,3 +58,11 @@ class Journal:
         with self.db:
             self._write(state, error, refs)
         return {"status": state, **({"error": error} if error else {})}
+
+    def trace(self, task, outcome):
+        with self.db:
+            self.db.execute("""CREATE TABLE IF NOT EXISTS worker_trace(
+                run TEXT, attempt INTEGER, role TEXT, purpose TEXT, budget INTEGER,
+                outcome TEXT, PRIMARY KEY(run,attempt,role))""")
+            self.db.execute("INSERT INTO worker_trace VALUES(?,?,?,?,?,?)",
+                            (self.key, self.attempt, task.role, task.purpose, task.budget, outcome))

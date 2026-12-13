@@ -119,3 +119,7 @@ H03/H05 scoped fixture checks. Canonical event and source bytes in authenticated
 ## B10 Require review for synthetic form, CSV and digital PDF imports
 
 H02 scoped. Manual input, strict CSV and opt-in single-row synthetic PDF with pypdf 5.3.0. Raw bytes per record and explicit review fingerprint retained in process pending approval. Only measurement candidates, never prescriptions. No general document parser, OCR, ASR, clinical PDF or untrusted uploads. B11 next. See preview/B10.txt for commands and results. 11 passed in 1.37s
+
+## B11 Reconcile source revisions and cursor commits
+
+H04 synthetic source batches. Atomic receipt and checkpoint, duplicate replays, gap refusal requiring backfill, explicit owner-confirmed source withdrawal and overlap ambiguity. Retry interrupted withdrawal to finish shredding. No OS change-token service or automatic deletion on missing permission. B12 next. See preview/B11.txt for commands and results. 13 passed in 1.43s

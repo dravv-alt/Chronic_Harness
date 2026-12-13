@@ -27,6 +27,10 @@ class Vault:
         session.require(operation)
         return session
 
+    def _withdrawn(self, db, slot):
+        return (db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='withdrawn'").fetchone()
+                and db.execute("SELECT 1 FROM withdrawn WHERE source=?", (slot[7:],)).fetchone())
+
     def _decode(self, row):
         if not self.store.verify_csu_integrity(row):
             raise PermissionError("integrity failure")
@@ -51,6 +55,8 @@ class Vault:
             raise PermissionError("unapproved measurement")
         slot = "metric:" + identity(event)
         with self.store.transaction() as db:
+            if self._withdrawn(db, slot):
+                raise PermissionError("withdrawn source")
             rows = db.execute("SELECT * FROM csu WHERE slot=?", (slot,)).fetchall()
             if any(row["state"] == "tombstoned" for row in rows):
                 raise PermissionError("erased source")
@@ -90,6 +96,8 @@ class Vault:
             for item in rows:
                 if (item["effect"] != "allow" or item["state"] != "active"
                         or not (item["slot"] or "").startswith("metric:")):
+                    continue
+                if self._withdrawn(db, item["slot"]):
                     continue
                 row = db.execute("SELECT * FROM csu WHERE csu_id=?", (item["csu_id"],)).fetchone()
                 if row["sensitivity"] != "general":

@@ -151,3 +151,70 @@ def test_revoked_evidence_cannot_authorize_a_new_write():
         assert gw.store.conn.execute("SELECT COUNT(*) FROM csu").fetchone()[0] == 2
     finally:
         gw.close()
+
+
+@pytest.mark.parametrize(
+    "case, allowed",
+    [("clear", True), ("triggered", False), ("missing_reading", False),
+     ("revoked_guard", False), ("expired_guard", False)],
+)
+def test_order_basis_needs_a_current_and_cleared_mandatory_condition(case, allowed):
+    gw = MemoryGateway(":memory:", embed_backend="hashed")
+    try:
+        grant = gw.grant_consent(patient_id="synthetic", purposes=["care_planning"],
+                                 sensitivities=["mental_health"], granted_tx=day_to_iso(1))
+        observation(
+            gw, kind="condition", csu_id="guard", sensitivity="mental_health",
+            body="Hold the synthetic handoff if the synthetic metric is above five.",
+            valid_to=day_to_iso(3) if case == "expired_guard" else None,
+            payload_extra={"predicate": {"observable": "synthetic_metric", "operator": ">",
+                                         "threshold": 5, "unit": "units"}},
+        )
+        observation(gw, kind="order", csu_id="basis", body="Synthetic handoff instruction.",
+                    edges_in=[("guard", "CONDITION_ON")])
+        if case != "missing_reading":
+            observation(gw, kind="device_reading", csu_id="reading",
+                        payload_extra={"observable": "synthetic_metric",
+                                       "value": 6 if case == "triggered" else 4, "unit": "units"})
+        if case == "revoked_guard":
+            gw.revoke_consent(patient_id="synthetic", consent_id=grant, revoked_tx=day_to_iso(3))
+        request = dict(kind="order", csu_id="dependent", basis_ids=["basis"],
+                       valid_from=day_to_iso(4), tx_from=day_to_iso(4))
+        if allowed:
+            assert observation(gw, **request)["status"] == "ok"
+        else:
+            with pytest.raises(PermissionError, match="basis"):
+                observation(gw, **request)
+            assert gw.store.conn.execute("SELECT 1 FROM csu WHERE csu_id='dependent'").fetchone() is None
+    finally:
+        gw.close()
+
+
+@pytest.mark.parametrize(
+    "resolution, check_day, allowed",
+    [(None, 5, False), ("competing", 5, False), ("first", 3, False), ("first", 5, True)],
+)
+def test_prescriptive_basis_respects_conflict_resolution_at_the_requested_snapshot(
+    resolution, check_day, allowed,
+):
+    gw = MemoryGateway(":memory:", embed_backend="hashed")
+    try:
+        for cid, day in (("first", 1), ("competing", 2)):
+            observation(gw, kind="order", csu_id=cid, slot="visit:status",
+                        body=f"Synthetic visit status {cid}.", payload_extra={"normalized_value": cid},
+                        valid_from=day_to_iso(day), tx_from=day_to_iso(day))
+        conflict = gw.list_conflicts("synthetic")[0]
+        if resolution is not None:
+            gw.resolve_conflict(agent="clin", role_name="clinician", purpose="resolution",
+                                patient_id="synthetic", conflict_id=conflict["conflict_id"],
+                                resolution_csu_id=resolution, tx_now=day_to_iso(4))
+        request = dict(kind="order", csu_id="dependent", basis_ids=["first"],
+                       valid_from=day_to_iso(check_day), tx_from=day_to_iso(check_day))
+        if allowed:
+            assert observation(gw, **request)["status"] == "ok"
+        else:
+            with pytest.raises(PermissionError, match="basis"):
+                observation(gw, **request)
+            assert gw.store.conn.execute("SELECT 1 FROM csu WHERE csu_id='dependent'").fetchone() is None
+    finally:
+        gw.close()

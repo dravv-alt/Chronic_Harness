@@ -28,6 +28,19 @@ def _valid_interval_contains(r: sqlite3.Row, t: str) -> bool:
     return r["valid_from"] <= t and (r["valid_to"] is None or t < r["valid_to"])
 
 
+def _basis_conflicted(db: sqlite3.Connection, patient_id: str, csu_id: str, tx: str) -> bool:
+    return db.execute(
+        """
+        SELECT 1 FROM conflict WHERE patient_id=? AND opened_tx <= ?
+          AND (csu_a=? OR csu_b=?)
+          AND (status <> 'resolved' OR resolved_tx IS NULL OR resolved_tx > ?
+               OR resolution_csu_id IS NOT ?)
+        LIMIT 1
+        """,
+        (patient_id, tx, csu_id, csu_id, tx, csu_id),
+    ).fetchone() is not None
+
+
 def temporal_slice_exists_sql(csu_alias: str = "c") -> str:
     """Canonical SQL predicate checking whether csu_alias has an active slice at (t, t, x, x)."""
     return (
@@ -412,6 +425,47 @@ def write_csu(
                     ).fetchone()
                     if policy.evaluate_row(author_role, purpose, basis, consents, tx_from).effect != "allow":
                         raise PermissionError("The operation basis is outside the authorized scope")
+                    if _basis_conflicted(db, patient_id, basis_id, tx_from):
+                        raise PermissionError("The operation basis is blocked by a conflict")
+                    # Conditions govern the basis in the source-to-dependent direction.
+                    # Query the edges directly so an expired condition cannot disappear
+                    # from the execution check merely because it is absent from a packet.
+                    guards = db.execute(
+                        """
+                        WITH RECURSIVE upstream(id) AS (
+                            SELECT ?
+                            UNION
+                            SELECT e.src FROM edge e JOIN upstream u ON e.dst = u.id
+                            WHERE e.rel = 'CONDITION_ON' AND e.hard = 1
+                              AND e.tx_from <= ? AND (e.tx_to IS NULL OR ? < e.tx_to)
+                        )
+                        SELECT c.* FROM upstream u JOIN csu c ON c.csu_id = u.id
+                        WHERE c.csu_id <> ?
+                        """,
+                        (basis_id, tx_from, tx_from, basis_id),
+                    )
+                    for guard in guards:
+                        guard_id = guard["csu_id"]
+                        if (guard["patient_id"] != patient_id or guard["state"] != "active"
+                                or not slice_active_at(db, guard_id, valid_from, tx_from)
+                                or _basis_conflicted(db, patient_id, guard_id, tx_from)
+                                or policy.evaluate_row(
+                                    author_role, purpose, guard, consents, tx_from
+                                ).effect != "allow"):
+                            raise PermissionError("The operation basis has an unavailable mandatory condition")
+                        payload = store.decode_csu(guard)
+                        if payload.get("tombstoned"):
+                            raise PermissionError("The operation basis has an unavailable mandatory condition")
+                        if "predicate" in payload:
+                            from .closure import find_condition_witness
+
+                            witness = find_condition_witness(
+                                store, policy, role_name=author_role, purpose=purpose,
+                                patient_id=patient_id, condition_csu_id=guard_id,
+                                payload=payload, t=valid_from, x=tx_from,
+                            )
+                            if witness is None or witness.predicate_triggered is not False:
+                                raise PermissionError("The operation basis has an uncleared mandatory condition")
             if not ok_basis:
                 first_stale = next(iter(stale_map))
                 sup = stale_map[first_stale]

@@ -111,3 +111,7 @@ H17 REAL_VERIFIED for the local synthetic stdio boundary only. Loopback smoke pa
 ## H16 Connect intake, visit and independent validation workers
 
 Day 3 prerequisite after 756df02. CLI and MCP now execute the same deterministic in-process Team. One ordered, immutable task per role. Field capabilities expire at return. The deadline is cooperative. Journal traces for clinic runs contain worker role, purpose, budget and outcome only. No model, OS sandbox, monitoring, medication or analytics agent claimed. B09 next. See preview/H16.txt for commands and results. 77 passed in 20.50s
+
+## B09 Store reviewed synthetic measurements through CareMemory
+
+H03/H05 scoped fixture checks. Canonical event and source bytes in authenticated payload. Placeholder FTS text only for these measurements. SQLite metadata, WAL and key sidecars do not meet production protection requirements. No backup restoration interface, trusted anchor custody or real records. Replayed old sidecar after deletion, corrupted payload, restart, historical correction, rollback and existing audit checks. B10 next. See preview/B09.txt for commands and results. 40 passed in 3.39s

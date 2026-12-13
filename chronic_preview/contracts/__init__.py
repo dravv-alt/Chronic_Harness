@@ -33,7 +33,7 @@ class SourceRef(Contract):
 
 class CanonicalEvent(Contract):
     event_id: Id
-    event_type: Literal["steps", "weight", "pulse", "blood_pressure", "report"]
+    event_type: Literal["steps", "weight", "pulse", "blood_pressure", "sleep", "nutrition", "report"]
     installation_id: Id
     subject: Id
     effective: AwareDatetime
@@ -59,7 +59,7 @@ class CanonicalEvent(Contract):
                 self.effective < self.end <= self.recorded_at):
             raise ValueError("invalid interval")
         unit, size = {"steps": ("1", 1), "weight": ("kg", 1), "pulse": ("/min", 1),
-                      "blood_pressure": ("mm[Hg]", 2), "report": ("", 0)}[self.event_type]
+                      "blood_pressure": ("mm[Hg]", 2), "sleep": ("min", 1), "nutrition": ("kcal", 1), "report": ("", 0)}[self.event_type]
         if self.original_unit != unit or self.unit != unit or len(self.components) != size:
             raise ValueError("unsupported unit or components")
         if size and tuple(map(float, self.original.split("/"))) != self.components:

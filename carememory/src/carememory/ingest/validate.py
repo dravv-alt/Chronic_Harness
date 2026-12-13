@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import re
 from typing import Any
 import uuid
@@ -12,6 +13,7 @@ from ..audit import audit_append
 from ..gateway import MemoryGateway
 from ..models import HARD_RELS, KINDS, SOFT_RELS, TEMPORAL_RELS
 from ..store import canonical_json
+from ..visit_fields import visit_field_slot
 
 _SLOT_RE = re.compile(r"^[a-z0-9_]+(?::[a-z0-9_.-]+)+$")
 _ALL_RELS = frozenset(HARD_RELS + TEMPORAL_RELS + SOFT_RELS)
@@ -149,6 +151,7 @@ def validate_and_commit(
     min_edge_confidence: float = 0.75,
 ) -> ValidationVerdict:
     """Validate extracted CSUs/edges; reject schema/interval errors or low-confidence edges safely."""
+    gateway.require_patient(patient_id)
     try:
         parsed = (
             proposed_payload
@@ -392,11 +395,50 @@ def ingest_event(
     *,
     mode: str = "oracle",
     slm_extractor: Any = None,
+    visit_id: str | None = None,
 ) -> ValidationVerdict:
-    """Ingest a generated/simulated agent event under Phase 1 (oracle) or Phase 2 (rules / slm)."""
-    from .rules import extract_rules
+    """Ingest an extracted event or preserve an attributed note for a known visit."""
+    gateway.require_patient(event["patient_id"])
+    from .rules import _infer_sensitivity, extract_rules
     from .slm import extract_slm
 
+    if mode == "visit_note":
+        if visit_id is None:
+            raise ValueError("Provide the trusted visit ID separately from the note")
+        slot = visit_field_slot(visit_id, "note")
+        body = event.get("raw_text")
+        if not isinstance(body, str) or not body.strip():
+            raise ValueError("Provide the original visit note text")
+        request = {
+            "patient_id": event["patient_id"], "agent": event["agent"],
+            "role_name": event["role"], "purpose": event["purpose"],
+            "body": body, "slot": slot, "kind": "note",
+            "valid_from": event["valid_from"], "valid_to": event.get("valid_to"),
+            "tx_from": event["tx_from"],
+            "sensitivity": _infer_sensitivity(body, str(event.get("sensitivity", "general"))),
+        }
+        operation_id = event.get("operation_id")
+        if operation_id is None:
+            digest = hashlib.sha256(canonical_json(request).encode("utf-8")).hexdigest()
+            operation_id = f"visit-note:{digest}"
+        elif not isinstance(operation_id, str) or not operation_id.strip():
+            raise ValueError("Expected a nonempty visit-note operation ID")
+        # One slot per source write. Reuse the stored slot on replay, including
+        # receipts created before visit notes had separate slots.
+        with gateway.store.transaction() as db:
+            previous = db.execute(
+                "SELECT slot FROM csu WHERE patient_id=? AND operation_id=?",
+                (request["patient_id"], operation_id),
+            ).fetchone()
+            note_key = hashlib.sha256(operation_id.encode("utf-8")).hexdigest()
+            request["slot"] = f"{slot}:{note_key}"
+            if previous and previous["slot"] == slot:
+                request["slot"] = slot
+            result = gateway.observe(**request, operation_id=operation_id)
+        return ValidationVerdict(accepted=True, reason="visit_note_recorded",
+                                 written_ids=[result["csu_id"]])
+    if visit_id is not None:
+        raise ValueError("Visit attribution requires visit_note ingestion mode")
     if mode == "oracle":
         proposed = ExtractionResult(
             csus=[ProposedCSU.model_validate(c) for c in event["gold_csus"]],

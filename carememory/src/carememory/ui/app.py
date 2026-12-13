@@ -21,8 +21,8 @@ def build_demo_gateway(seed: int = 1234, noise_multiplier: int = 10) -> tuple[Me
     """Initialize a fresh synthetic patient workspace backed by temporary SQLite + keyfile."""
     tmpdir = Path(tempfile.mkdtemp(prefix="carememory_ui_"))
     db_file = tmpdir / "demo.sqlite3"
-    gw = MemoryGateway(db_path=str(db_file), embed_backend="hashed")
     pid = "SYN-00001"
+    gw = MemoryGateway(db_path=str(db_file), embed_backend="hashed", single_patient_id=pid)
     events, probes = generate_patient_bundle(
         patient_id=pid, seed=seed, noise_multiplier=noise_multiplier
     )

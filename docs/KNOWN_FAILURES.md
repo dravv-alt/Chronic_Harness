@@ -20,3 +20,7 @@ Fixture preview_tests/test_workflow.py SHA256 52a72c134610cb8860f638ed783d447c4a
 ## F05 B04 hardware verification gap
 
 See preview/B04.txt for trace hash and preflight. No exact device/runtime supplied to the session. Expected 24 paired generations plus tool and resource probes. Zero executed. Attempt 0, no failing intervention or diff. No safety exposure. Preview owner keeps model disabled until exact hardware and model identity are available. Do not substitute desktop inference.
+
+## F06 B07 Gallery verification gap
+
+No paired Android device or verified Gallery runtime in B04. Attempt zero, no changed device configuration. Endpoint permission and TLS compatibility UNKNOWN. Desktop loopback only. No LAN, remote HTTPS, device or sync claims. Preview owner reopens with authenticated compatible test hardware. Evidence in preview/B04.txt and preview/B07.txt.

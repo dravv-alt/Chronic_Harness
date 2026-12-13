@@ -93,3 +93,7 @@ Fixture verified. Reuse VisitReader and independent verification. Two bounded re
 ## B06 Serve governed tools over pinned MCP stdio
 
 H17 actual synthetic stdio verified with MCP 1.30.0, protocol 2025-11-25. SDK negotiation returns a supported version for an unsupported proposal. Typed errors are application results. Cancellation and timeout verified at worker boundary, not forced termination of SQLite reads. Worker finishes in-flight work without returning it to a cancelled caller. Startup via python -m chronic_preview.stdio with PYTHONPATH in evidence. Install python -m pip install --target .runtime/preview-sdk -r chronic_preview/mcp_server/requirements.txt alongside B00 environment. B07 next. See preview/B06.txt for commands and results. 55 passed in 11.61s
+
+## B07 Verify temporary loopback MCP with bounded launch access
+
+Real temporary IPv4 loopback, synthetic data only. Post-only stateless probe, version header required even for initialize. Tests use HTTP client with proxies disabled. Ephemeral bearer checked at request entry. 60 second expiry, 24 requests, 8192 byte body cap. No persistent service, LAN, paired client or Gallery verification. F06 remains open. B08 next. See preview/B07.txt for commands and results. 56 passed in 10.62s

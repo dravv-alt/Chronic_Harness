@@ -1,0 +1,3 @@
+$env:PYTHONPATH=(Resolve-Path .runtime/preview-sdk).Path+';'+(Resolve-Path carememory/src).Path; $env:PYTEST_DISABLE_PLUGIN_AUTOLOAD='1'; python -m pytest preview_tests/ingestion preview_tests/vault -q --tb=short -p no:cacheprovider -s
+...........
+11 passed in 1.37s

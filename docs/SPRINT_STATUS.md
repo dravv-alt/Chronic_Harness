@@ -115,3 +115,7 @@ Day 3 prerequisite after 756df02. CLI and MCP now execute the same deterministic
 ## B09 Store reviewed synthetic measurements through CareMemory
 
 H03/H05 scoped fixture checks. Canonical event and source bytes in authenticated payload. Placeholder FTS text only for these measurements. SQLite metadata, WAL and key sidecars do not meet production protection requirements. No backup restoration interface, trusted anchor custody or real records. Replayed old sidecar after deletion, corrupted payload, restart, historical correction, rollback and existing audit checks. B10 next. See preview/B09.txt for commands and results. 40 passed in 3.39s
+
+## B10 Require review for synthetic form, CSV and digital PDF imports
+
+H02 scoped. Manual input, strict CSV and opt-in single-row synthetic PDF with pypdf 5.3.0. Raw bytes per record and explicit review fingerprint retained in process pending approval. Only measurement candidates, never prescriptions. No general document parser, OCR, ASR, clinical PDF or untrusted uploads. B11 next. See preview/B10.txt for commands and results. 11 passed in 1.37s

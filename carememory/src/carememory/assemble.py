@@ -273,6 +273,47 @@ def _compute_full_history_tokens(
     return total
 
 
+def _reserve_required_bundles(
+    candidates: list[BundleView], chosen: list[BundleView], slots: list[str], budget: int,
+) -> list[BundleView]:
+    """Find a least-cost complete cover of explicit slots using whole governed bundles."""
+    required = frozenset(slots)
+    if not 2 <= len(required) <= 8:
+        return []
+
+    def support(bundle: BundleView) -> list[tuple[str, str]]:
+        if bundle.stubs or bundle.conflict_ids or any(w.predicate_triggered is None for w in bundle.witnesses):
+            return []
+        return [
+            (m.slot, value) for m in bundle.members
+            if m.slot is not None and m.slot in required and m.effect == "allow" and m.state == "active"
+            and isinstance(value := m.payload.get("normalized_value"), str) and value.strip()
+        ]
+
+    candidate_support = [(bundle, support(bundle)) for bundle in candidates]
+    chosen_support = [item for bundle in chosen for item in support(bundle)]
+    values: dict[str, set[str]] = {}
+    for slot, value in chosen_support + [item for _, supported in candidate_support for item in supported]:
+        values.setdefault(slot, set()).add(value)
+    if any(len(values.get(slot, ())) != 1 for slot in required):
+        return []
+
+    covered = frozenset(slot for slot, _ in chosen_support)
+    if covered == required:
+        return []
+    best: dict[frozenset[str], tuple[int, list[BundleView]]] = {covered: (0, [])}
+    for bundle, supported in candidate_support:
+        adds = {slot for slot, _ in supported}
+        if not adds:
+            continue
+        for seen, (cost, selected) in list(best.items()):
+            combined = seen.union(adds)
+            total = cost + bundle.tokens
+            if combined != seen and total <= budget and (combined not in best or total < best[combined][0]):
+                best[combined] = (total, [*selected, bundle])
+    return best[required][1] if required in best else []
+
+
 def assemble(
     store: MemoryStore,
     policy: PolicyEngine,
@@ -294,6 +335,7 @@ def assemble(
     enable_nuclearity_shedding: bool = True,
     redundancy_policy: str = "linear",
     candidate_limit: int | None = 40,
+    requested_slots: list[str] | None = None,
 ) -> ContextResult:
     """7-step context assembly with G1 closure, hybrid ranking, stubs, witnesses, and elisions."""
     if redundancy_policy not in {"linear", "none", "duplicates", "duplicates_with_coverage"}:
@@ -494,6 +536,7 @@ def assemble(
                 return cand
         return None
 
+    pinned_bundle_elided = False
     for b in pinned_bundles:
         if b.member_ids <= {m.csu_id for ch in chosen for m in ch.members}:
             continue
@@ -506,6 +549,7 @@ def assemble(
                 chosen_term_sets.append(bt)
                 covered_q_terms |= (bt & q_terms)
         else:
+            pinned_bundle_elided = True
             elided.append(
                 ElisionMarker(
                     bundle_root=b.root,
@@ -515,7 +559,18 @@ def assemble(
                 )
             )
 
-    remaining = list(unpinned_pool)
+    reserved = []
+    if requested_slots and not pinned_bundle_elided:
+        reserved = _reserve_required_bundles(unpinned_pool, chosen, requested_slots, budget - used_tokens)
+    for bundle in reserved:
+        chosen.append(bundle)
+        used_tokens += bundle.tokens
+        terms = _bundle_terms(bundle)
+        if terms:
+            chosen_term_sets.append(terms)
+            covered_q_terms |= (terms & q_terms)
+    reserved_roots = {bundle.root for bundle in reserved}
+    remaining = [bundle for bundle in unpinned_pool if bundle.root not in reserved_roots]
     if redundancy_policy == "none":
         remaining.reverse()
     unpinned_terms = (

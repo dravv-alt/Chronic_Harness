@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 import uuid
@@ -10,15 +11,19 @@ from .assemble import assemble as _assemble
 from .audit import audit_append, audit_verify, narrate_audit_log
 from .closure import apply_policy_to_bundle, hard_bundle, verify_closure
 from .conflicts import list_conflicts, resolve_conflict as _resolve_conflict
-from .models import BundleView, ContextResult, DeletionReport, day_to_iso
+from .models import BundleView, ContextResult, DeletionReport, count_tokens, day_to_iso
 from .policy import PolicyEngine
 from .retention import apply_retention_rules, delete_csu
 from .revision import believed_at as _believed_at
 from .revision import current_belief as _current_belief
 from .revision import true_at as _true_at
-from .revision import write_csu
+from .revision import _basis_conflicted, temporal_slice_exists_sql, write_csu
 from .search.embed import Embedder
 from .store import MemoryStore, canonical_json
+from .visit_fields import (
+    VisitFieldProposal, VisitFieldResult, check_extractor_output, extract_visit_field,
+    has_unverified_numeric_claim, verify_visit_field, visit_field_slot,
+)
 
 
 class MemoryGateway:
@@ -33,8 +38,24 @@ class MemoryGateway:
         key_path: Path | str | None = None,
         embed_backend: str = "auto",
         embedder: Embedder | None = None,
+        single_patient_id: str | None = None,
     ):
+        if single_patient_id is not None and not single_patient_id.strip():
+            raise ValueError("Provide a nonempty patient ID for the single-patient installation")
+        self._single_patient_id = single_patient_id
         self.store = MemoryStore(db_path=db_path, key_path=key_path)
+        if single_patient_id is not None:
+            try:
+                with self.store.transaction() as db:
+                    for table in ("csu", "csu_slice", "consent", "conflict", "derived_index", "review_queue"):
+                        if db.execute(
+                            f"SELECT 1 FROM {table} WHERE patient_id <> ? LIMIT 1",
+                            (single_patient_id,),
+                        ).fetchone():
+                            raise ValueError("Existing store records do not match the configured patient")
+            except BaseException:
+                self.store.close()
+                raise
         self.policy = PolicyEngine(roles_path=roles_path)
         self.retention_path = retention_path
         self.embedder = embedder if embedder is not None else Embedder(backend=embed_backend)
@@ -42,7 +63,13 @@ class MemoryGateway:
     def close(self) -> None:
         self.store.close()
 
+    def require_patient(self, patient_id: str) -> None:
+        """Validate the request scope for a configured single-patient installation."""
+        if self._single_patient_id is not None and patient_id != self._single_patient_id:
+            raise PermissionError("Request does not match the installation patient")
+
     def _require_purpose(self, agent: str, role_name: str, purpose: str, op: str, patient_id: str, now: str) -> dict[str, Any]:
+        self.require_patient(patient_id)
         role = self.policy.get_role(role_name)
         if purpose not in role.get("purposes", []):
             with self.store.transaction() as db:
@@ -79,6 +106,7 @@ class MemoryGateway:
         role_name: str = "clinician",
         consent_id: str | None = None,
     ) -> str:
+        self.require_patient(patient_id)
         cid = consent_id or f"cns-{uuid.uuid4().hex[:10]}"
         encoded_roles = canonical_json(role_names) if role_names else None
         with self.store.transaction() as db:
@@ -123,6 +151,7 @@ class MemoryGateway:
         actor: str = "patient",
         role_name: str = "clinician",
     ) -> None:
+        self.require_patient(patient_id)
         with self.store.transaction() as db:
             cur = db.execute(
                 "UPDATE consent SET revoked_tx=? WHERE consent_id=? AND patient_id=?",
@@ -275,6 +304,11 @@ class MemoryGateway:
         """Assemble context and optionally assess explicit structured evidence requirements."""
         if requested_slots is not None and not enable_closure:
             raise ValueError("Structured evidence assessment requires governed closure")
+        if requested_slots is not None and (
+            isinstance(requested_slots, str)
+            or any(not isinstance(slot, str) or not slot.strip() for slot in requested_slots)
+        ):
+            raise ValueError("Expected a sequence of nonempty canonical slot names")
         self._require_purpose(agent, role_name, purpose, "assemble", patient_id, x)
         result = _assemble(
             self.store,
@@ -293,10 +327,96 @@ class MemoryGateway:
             enable_soft_expansion=enable_soft_expansion,
             enable_nuclearity_shedding=enable_nuclearity_shedding,
             redundancy_policy=redundancy_policy,
+            requested_slots=requested_slots,
         )
         if requested_slots is not None:
             result.sufficiency = result.assess_requirements(requested_slots)
         return result
+
+    def answer_visit_field(
+        self, *, agent: str, role_name: str, purpose: str, patient_id: str,
+        visit_id: str, field: str, t: str, x: str, budget: int = 800,
+        proposal: VisitFieldProposal | None = None,
+        intent: str = "value", generate: Callable[[str], str] | None = None,
+    ) -> VisitFieldResult:
+        """Answer one explicit visit/field request from fully authorized source clauses."""
+        if field == "note":
+            raise ValueError("Request a typed visit field")
+        if intent not in {"value", "presence", "documented"}:
+            raise ValueError("Unknown visit question intent")
+        if intent == "presence" and field not in {"symptoms", "dizziness"}:
+            raise ValueError("Presence intent requires a symptom field")
+        field_slot = visit_field_slot(visit_id, field)
+        note_slot = visit_field_slot(visit_id, "note")
+        self._require_purpose(agent, role_name, purpose, "answer_visit_field", patient_id, x)
+        with self.store.transaction() as db:
+            active = temporal_slice_exists_sql("c")
+            rows = db.execute(
+                f"SELECT c.* FROM csu c WHERE c.patient_id=? "
+                f"AND (c.slot IN (?,?) OR c.slot GLOB ?) AND {active} "
+                "ORDER BY c.valid_from, c.tx_from, c.csu_id",
+                (patient_id, field_slot, note_slot, f"{note_slot}:*", t, t, x, x),
+            ).fetchall()
+            result = VisitFieldResult("UNVERIFIED")
+            if not rows:
+                unscoped = db.execute(
+                    f"SELECT 1 FROM csu c WHERE c.patient_id=? "
+                    f"AND COALESCE(c.slot,'') NOT LIKE 'visit:%' AND {active} LIMIT 1",
+                    (patient_id, t, t, x, x),
+                ).fetchone()
+                if unscoped is None:
+                    result = VisitFieldResult("NO_RECORD")
+            elif budget > 0:
+                candidates = []
+                notes = {}
+                unverified_claim = False
+                used = 0
+                counted: set[str] = set()
+                for row in rows:
+                    csu_id = row["csu_id"]
+                    nodes = hard_bundle(db, csu_id, t, x)
+                    if not nodes:
+                        break
+                    bundle = apply_policy_to_bundle(
+                        self.store, self.policy, role_name=role_name, purpose=purpose,
+                        patient_id=patient_id, root=csu_id, member_ids=nodes, t=t, x=x,
+                    )
+                    if (bundle.denied_all or bundle.stubs or len(bundle.members) != len(nodes)
+                            or any(w.predicate_triggered is not False for w in bundle.witnesses)
+                            or any(m.effect != "allow" or m.state != "active" or m.payload.get("tombstoned")
+                                   or _basis_conflicted(db, patient_id, m.csu_id, x)
+                                   for m in bundle.members)):
+                        break
+                    source = next(m for m in bundle.members if m.csu_id == csu_id)
+                    used += sum(count_tokens(m.body) for m in bundle.members if m.csu_id not in counted)
+                    counted.update(m.csu_id for m in bundle.members)
+                    if used > budget:
+                        break
+                    notes[csu_id] = source.body
+                    extracted = extract_visit_field(field, csu_id, source.body, intent=intent)
+                    if has_unverified_numeric_claim(field, source.body, extracted):
+                        unverified_claim = True
+                    if row["slot"] == field_slot and not extracted:
+                        break
+                    candidates.extend(extracted)
+                else:
+                    result = verify_visit_field(candidates, proposal)
+                    if unverified_claim and result.status in {"SUPPORTED", "MULTI_OBSERVATION"}:
+                        result = VisitFieldResult("UNVERIFIED", reason="unverified_competing_claim")
+                    if generate is not None:
+                        failure = check_extractor_output(field, intent, notes, generate)
+                        if failure:
+                            result = VisitFieldResult("INVALID", reason=failure)
+            audit_append(db, x, {
+                "agent": agent, "role": role_name, "purpose": purpose, "op": "answer_visit_field",
+                "patient": patient_id, "object_ids": (
+                    [result.evidence.evidence_id] if result.evidence
+                    else [observation.evidence_id for observation in result.observations]
+                ),
+                "decision": result.status, "rule_ids": ["VISIT-FIELD"], "consent_id": None,
+                "reason": result.reason or "scoped visit field assessment", "manifest_hash": None,
+            })
+            return result
 
     def _filter_and_decode(
         self,
@@ -494,6 +614,7 @@ class MemoryGateway:
         )
 
     def list_conflicts(self, patient_id: str, status: str | None = "open") -> list[dict[str, Any]]:
+        self.require_patient(patient_id)
         return list_conflicts(self.store.conn, patient_id, status=status)
 
     def verify_audit(self, *, checkpoint: tuple[int, str] | None = None) -> tuple[bool, int | None]:
@@ -508,6 +629,10 @@ class MemoryGateway:
         patient_id: str | None = None,
         limit: int = 100,
     ) -> list[dict[str, Any]]:
+        if patient_id is None:
+            patient_id = self._single_patient_id
+        if patient_id is not None:
+            self.require_patient(patient_id)
         role = self.policy.get_role(role_name)
         if not role.get("can_read_audit", False):
             raise PermissionError(f"Role {role_name} cannot read audit trail")

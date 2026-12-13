@@ -6,7 +6,8 @@ from typing import Literal
 from ..contracts import Contract, FieldName, Id, Status, ToolRequest, WorkflowRequest
 from ..gateway import VisitReader, utc
 from ..verification import verified
-from ..workflow import digest, render, retrieve
+from ..run_store import digest
+from ..workflow import render, retrieve
 
 
 class Args(Contract):

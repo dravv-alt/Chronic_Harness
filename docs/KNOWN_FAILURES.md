@@ -24,3 +24,11 @@ See preview/B04.txt for trace hash and preflight. No exact device/runtime suppli
 ## F06 B07 Gallery verification gap
 
 No paired Android device or verified Gallery runtime in B04. Attempt zero, no changed device configuration. Endpoint permission and TLS compatibility UNKNOWN. Desktop loopback only. No LAN, remote HTTPS, device or sync claims. Preview owner reopens with authenticated compatible test hardware. Evidence in preview/B04.txt and preview/B07.txt.
+
+## F07 B08 confirmed stale run completion
+
+Rollback 6882e99. Fixture demo_request, equivalent visit.json SHA256 bbe8ebe21351ea41225131ad456f8d69a85f78acc30485565bf9263ea9ec4aca. Reentrant cancellation during first read returned CANCELLED then old PARTIAL and stored PARTIAL. Expected cancellation to remain terminal. Immediate quarantine of overlapping delivery. Attempt 1 bound journal writes to newest attempt inside a transaction. Same reproduction returned CANCELLED then old BLOCKED and stored CANCELLED. One stale delivery to zero. Run store SHA256 bce43e3c109bfeba74b42d6ca188a888f8c727ad658a47e6207400a8c3c6d8f8. Under two minutes for intervention. No observed safety regression on scoped recovery checks. Preview owner reopens on stale completion. Disable overlapping workflows on recurrence. See preview_tests/recovery/test_runs.py and preview/B08.txt.
+
+## Environment notes for B06
+
+The secondary package index failed DNS lookup. Reducing retries allowed installation from PyPI into .runtime/preview-sdk. Pip warned about unrelated installed packages, so the target stays separate from legacy environments. Restricted subprocess probe did not complete and was stopped. Normal Windows execution verified the same SDK tests. No production changes to accommodate sandbox behavior.

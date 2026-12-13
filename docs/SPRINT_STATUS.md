@@ -97,3 +97,7 @@ H17 actual synthetic stdio verified with MCP 1.30.0, protocol 2025-11-25. SDK ne
 ## B07 Verify temporary loopback MCP with bounded launch access
 
 Real temporary IPv4 loopback, synthetic data only. Post-only stateless probe, version header required even for initialize. Tests use HTTP client with proxies disabled. Ephemeral bearer checked at request entry. 60 second expiry, 24 requests, 8192 byte body cap. No persistent service, LAN, paired client or Gallery verification. F06 remains open. B08 next. See preview/B07.txt for commands and results. 56 passed in 10.62s
+
+## B08 Fence run attempts and reconcile local simulated receipts
+
+H16 fixture recovery verified. The clinic workflow uses run_store. CLI replay against the Day 1 database preserved the same cited PARTIAL brief. Independent outbox harness uses a trusted synthetic authority callback, not a real plan writer or a callable MCP effect. No real notifications. Test-only approval digest binds fields, not authentication. Uncertain sends remain UNKNOWN_EFFECT without automatic retry. Four abrupt exits, actual SQLite page limit, clock shifts, cancellation, access withdrawal and stale lease checked. No exactly-once, power-loss, separate device or production authority claim. F07 regression passed. B09 next. See preview/B08.txt for commands and results. 75 passed in 22.95s

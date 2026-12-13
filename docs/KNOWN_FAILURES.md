@@ -8,3 +8,7 @@ Fixture hash references resolve in preview/baseline.json. Raw log names refer to
 |F02|B00|test_v31_local_integrity.py|child import failed vs exit 73|environment|1|inherit absolute source path|none|91 to 92/92 in 17.90s|none observed|resolved|editable install|preview|import failure|cm2.log, cm3.log|
 
 Existing reader, authority, erasure and checkpoint limitations remain in EXPERIMENT_REGISTER.md. Do not infer all historical issues closed.
+
+## F03 B02 adapter status mapping
+
+Fixture test_gateway.py SHA256 d5a7c7588bbc2f53cc7eadfc99900205798ced202d896af467b875c4b3d1ff4e. Presence returned UNVERIFIED with reason None for Dizziness was not assessed. Expected NOT_ASSESSED. Direct documented intent returned SUPPORTED with the exact clause. Attempt 1 used that policy-checked intent on UNVERIFIED and required the exact phrase. Rollback 6463855. Gateway file SHA256 390145ef916916768d6d18ccf6ca4375d162a65c1fd89d18bacc15131cc506b2. 23/24 to 24/24 in under a minute. No observed regressions. Accept only typed fixture path. Otherwise withhold. Preview owner reopens on a status mismatch. See preview/B02.txt.

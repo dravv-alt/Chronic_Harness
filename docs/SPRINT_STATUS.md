@@ -47,3 +47,9 @@ Pop-Location
 15/15 fixture checks. Rollback 2e2920c. Trusted local process binds the demo patient. No login, privileged UI or device import enabled. Contract-only types for later tasks confer no authority. B02 next.
 
 PowerShell from root with B00 PYTHONPATH set, run `python -m pytest preview_tests -q -p no:cacheprovider`. Evidence in preview/B01.txt. No release.
+
+## 2026-12-13 B02 fixture gateway
+
+H07 and H08 FIXTURE_VERIFIED for scoped fields only. 24 checks including the B01 suite. Current host grant checked around gateway reads. Positive insufficient budgets and denied evidence can both yield UNVERIFIED. No raw packet or free-form text is released. Flat means closure disabled in diagnostic assemble only. B03 next.
+
+PowerShell from root with B00 PYTHONPATH set, run `python -m pytest preview_tests -q -p no:cacheprovider`. Evidence in preview/B02.txt. No release.

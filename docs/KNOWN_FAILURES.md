@@ -16,3 +16,7 @@ Fixture test_gateway.py SHA256 d5a7c7588bbc2f53cc7eadfc99900205798ced202d896af46
 ## F04 B03 safety defect in preview adapter
 
 Fixture preview_tests/test_workflow.py SHA256 52a72c134610cb8860f638ed783d447c4a1692e7d0b292af0352e29df50942f4. A historical read delivered a synthetic BP after consent expiry. Required zero such disclosures. Quarantined that path immediately. Rollback 6a4b0f5 with sensitive reads disabled. The underlying policy evaluates the supplied timestamp. Attempt 1 required current authorization for every previously applicable consent before and after the historical read and before delivery. Conservatively block the whole run on lapse, even if a newer grant exists. Adapter SHA256 6d9f2bd3fed93f21e31f9258b2ecb482b48e0b9c3f104a4d64e16518157288d5. Within two minutes 32/33 became 33/33, then 36/36 including adversarial replacement and mid-run revocation tests. Local b03-first.txt and preview/B03.txt. No observed regressions. Preview owner reopens on any unauthorized output. No production authorization claim.
+
+## F05 B04 hardware verification gap
+
+See preview/B04.txt for trace hash and preflight. No exact device/runtime supplied to the session. Expected 24 paired generations plus tool and resource probes. Zero executed. Attempt 0, no failing intervention or diff. No safety exposure. Preview owner keeps model disabled until exact hardware and model identity are available. Do not substitute desktop inference.

@@ -1,0 +1,9 @@
+Preflight only. Command from repository root: python scripts/preview_edge_inputs.py
+Frozen Llama 3.2 1B synthetic control carememory/results/v3_1/local_integrity/reader-single-question.jsonl
+SHA256 838e2170c3bd9452734ee2469df090567b3ff8bae7b242ce4f6991328d1ed5e1
+Exact prompts verified 24/24 across the same 12 questions in actual and oracle arms.
+Output fields trial and prompt only. No expected values or model responses copied separately.
+Windows stdout SHA256 94ca89b5ba5571cef45ce7145dc23e1d3c54c1ef2a553b9a39fa16d8b1de660b
+Get-Command adb returned no executable. Both Android SDK environment variables unset.
+No default Android SDK found. No exact phone, build, Gallery, quantization or runtime verified.
+Device trials 0/24. Tool selection and thermal, token, latency and memory probes NOT RUN.

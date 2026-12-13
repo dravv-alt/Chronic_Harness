@@ -81,3 +81,7 @@ Arrival time, pulse and dizziness documentation  NO_RECORD
 B00 2e2920c, B01 6463855, B02 6a4b0f5, B03 d91fd46. Final unchanged B00 commands passed CareMemory 92/92 and Ledger 16/16. See preview/B03.txt. Rechecked 695/695 file hashes including three ignored generated fixtures. Original uncommitted inputs remain on disk. No advanced research or release. B04 BLOCKED on F05, attempt zero. H20 model path disabled. Verified prompt preparation only with python scripts/preview_edge_inputs.py, see preview/B04.txt. No device claims.
 
 Next checkpoint starts B05 typed registry, then B06 SDK stdio, B07 compatibility and B08 durable recovery. No mcp module detected by Python 3.12.6 at inspection. Verify space before dependency changes. B05–B26 NOT_STARTED. All H rows retain initial state unless superseded above. No public release, pairing, autonomous actions, real records or clinical use.
+
+## Day 2 early start, 2026-12-13
+
+See preview/DAY2.md. Component packaging preserved the original import paths. B00 PYTHONPATH and python -m pytest preview_tests -q -p no:cacheprovider passed 36/36 in 1.80s. python -m chronic_preview returned the same partial brief with BP 118/76 and three gaps.

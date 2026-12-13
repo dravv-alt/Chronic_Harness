@@ -6,7 +6,7 @@ from typing import Callable
 from carememory.gateway import MemoryGateway
 from carememory.visit_fields import visit_field_slot
 
-from .contracts import DEMO, Session, WorkflowRequest, Status
+from ..contracts import DEMO, Session, WorkflowRequest, Status
 
 
 def utc(dt):

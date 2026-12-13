@@ -2,8 +2,8 @@
 from carememory.models import day_to_iso
 from carememory.visit_fields import visit_field_slot
 
-from .contracts import DEMO, Session, WorkflowRequest
-from .gateway import VisitReader
+from ..contracts import DEMO, Session, WorkflowRequest
+from ..gateway import VisitReader
 
 
 def demo_request():

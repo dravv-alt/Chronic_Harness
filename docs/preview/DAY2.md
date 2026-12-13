@@ -1,0 +1,10 @@
+# Day 2 implementation and verification plan
+
+Base 50a967c. Keep the master dependency order. The existing VisitReader enforces installation and current consent, but workflow.verified checks exact syntax separately. A second renderer could skip verification. The runs table has no attempt fence. Care Ledger memory.claim/finish checks attempts and current basis. Reuse this pattern without sharing databases.
+
+1. Preserve import paths by converting each preview module to a package. Separate the CLI, desktop view, independent verification, registry, stdio, HTTP, run store and simulated outbox. Keep the legacy trees and evidence byte-identical. Require all 36 existing tests and CLI output parity before new functionality.
+2. B05. Scope the registry to six working visit reads. Strict schemas, launch-scoped identity, immutable request fingerprint, bounded output and fresh revalidation on replay. Test denied discovery, changed arguments, scope injection, malformed and oversized output, cross-visit and prompt decoys.
+3. B06. Pin SDK in an isolated directory. Verify an actual subprocess handshake, discovery and calls. Test invalid protocol and malformed inputs, cancellation, timeout and protocol-only stdout. No untrusted server discovery.
+4. B07. Explicit loopback Streamable HTTP smoke only with origin, host and launch credential controls. No LAN, mobile or Gallery claims without compatible authentication and an actual device. Fall back to stdio if insecure.
+5. B08. Persist version, attempts, budgets, minimal basis hashes and error classes. Fence stale workers and authorize cancellation. Keep simulated receipts separate from run state. Check current authority, plan, basis, due and expiry immediately before simulation. Crash at transaction boundaries, reconcile before retry, reject changed payloads, test revocation, skew, disk failure and duplicate delivery. Zero stale or duplicate receipts required.
+6. Recheck both legacy suites, preview regression and frozen digests. Record limitations and per-task commits. No device integration, real effects or advanced research in this checkpoint.

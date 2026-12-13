@@ -41,3 +41,9 @@ Pop-Location
 - H20 NOT_STARTED
 - H21 NOT_STARTED
 - H22 NOT_STARTED
+
+## 2026-12-13 B01 contracts
+
+15/15 fixture checks. Rollback 2e2920c. Trusted local process binds the demo patient. No login, privileged UI or device import enabled. Contract-only types for later tasks confer no authority. B02 next.
+
+PowerShell from root with B00 PYTHONPATH set, run `python -m pytest preview_tests -q -p no:cacheprovider`. Evidence in preview/B01.txt. No release.

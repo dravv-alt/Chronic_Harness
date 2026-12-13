@@ -1,0 +1,1 @@
+{"schema_version":"1","request_id":"r1","intent":"visit_prep","visit":"v1","effective":"2025-01-04T00:00:00Z","recorded":"2025-01-04T00:00:00Z","sections":["blood_pressure","arrival_time","pulse","dizziness"],"audience":"patient","report":"I felt dizzy."}

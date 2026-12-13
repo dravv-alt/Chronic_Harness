@@ -101,3 +101,9 @@ Real temporary IPv4 loopback, synthetic data only. Post-only stateless probe, ve
 ## B08 Fence run attempts and reconcile local simulated receipts
 
 H16 fixture recovery verified. The clinic workflow uses run_store. CLI replay against the Day 1 database preserved the same cited PARTIAL brief. Independent outbox harness uses a trusted synthetic authority callback, not a real plan writer or a callable MCP effect. No real notifications. Test-only approval digest binds fields, not authentication. Uncertain sends remain UNKNOWN_EFFECT without automatic retry. Four abrupt exits, actual SQLite page limit, clock shifts, cancellation, access withdrawal and stale lease checked. No exactly-once, power-loss, separate device or production authority claim. F07 regression passed. B09 next. See preview/B08.txt for commands and results. 75 passed in 22.95s
+
+## Day 2 checkpoint, 2026-12-13
+
+Local branch codex/local-preview. Folder separation 38b1436, B05 96d3870, B06 2ef7174, B07 6882e99, B08 2dac128. [Component guide](preview/COMPONENTS.md). Latest preview suite 75/75, CareMemory 92/92 in 21.19s and Care Ledger 16/16 in 23.742s via B00 commands in separate environment. See [regression evidence](preview/day2-regression.txt). 695/695 frozen digests unchanged. Original 240 paths remain dirty. No legacy changes staged. No push or release.
+
+H17 REAL_VERIFIED for the local synthetic stdio boundary only. Loopback smoke passed. Gallery F06 and phone F05 blocked at attempt zero. H16 FIXTURE_VERIFIED. H19 and H22 partial fixture coverage only pending B12 and B23. No external effects, full device, authenticated pairing, offline campaign, encryption or clinical claims. F07 resolved in tested scope. B09 storage and normalization next, then B10–B12. R00–R14 remain locked.

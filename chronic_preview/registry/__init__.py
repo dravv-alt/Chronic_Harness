@@ -19,6 +19,18 @@ class FieldArgs(Args):
     field: FieldName
 
 
+class DeviceRecord(Contract):
+    metric: Literal["steps","pulse","weight","nutrition","sleep"]
+    value: str
+    unit: str
+    source: Id
+    origin: str
+    start: str
+    end: str | None
+    recorded: str
+    interpretation: str
+
+
 class Record(Contract):
     field: FieldName
     status: Status
@@ -31,12 +43,13 @@ class Record(Contract):
 
 class Result(Contract):
     status: Status
-    method: Literal["verified_visit"] = "verified_visit"
+    method: Literal["verified_visit","synthetic_device"] = "verified_visit"
     window: tuple[str, str] | None = None
     freshness: str | None = None
     coverage: tuple[int, int] | None = None
     records: tuple[Record, ...] = ()
     questions: tuple[str, ...] = ()
+    measurements: tuple[DeviceRecord, ...] = ()
     warnings: tuple[str, ...] = ()
     error: Id | None = None
     continuation: None = None
@@ -65,13 +78,21 @@ TOOLS = {
 }
 
 
+DEVICE_TOOLS = {
+    "device_read_measurements": Tool("Read reviewed synthetic adapter samples only."),
+    "device_get_sync_status": Tool("Inspect synthetic coverage and last local receipt."),
+}
+
+
 def failure(status, reason):
     return Result(schema_version="1", status=status, error=reason)
 
 
 class Dispatcher:
     """One owner and request per local launch. Never cache record contents."""
-    def __init__(self, reader: VisitReader, request: WorkflowRequest, max_bytes=8192):
+    def __init__(self, reader: VisitReader, request: WorkflowRequest, max_bytes=8192, *, connection=None):
+        self.connection = connection
+        self.tools = TOOLS | (DEVICE_TOOLS if connection else {})
         self.reader, self.request = reader, request
         self.max_bytes = max_bytes
         self.keys = {}
@@ -82,11 +103,12 @@ class Dispatcher:
             actor = self.reader.authorize_at_delivery(self.request)
         except PermissionError:
             return {}
-        return {name: tool for name, tool in TOOLS.items()
-                if tool.purpose == actor["purpose"] and tool.role == self.request.audience}
+        return {name: tool for name, tool in self.tools.items()
+                if (name not in DEVICE_TOOLS or (self.connection.channel.key and self.connection.grants))
+                and tool.purpose == actor["purpose"] and tool.role == self.request.audience}
 
     def call(self, name, arguments):
-        if not isinstance(name, str) or name not in TOOLS:
+        if not isinstance(name, str) or name not in self.tools:
             return failure("INVALID", "UNKNOWN_TOOL")
         with self.lock:
             try:
@@ -103,7 +125,11 @@ class Dispatcher:
                     return failure("BUDGET_LIMITED", "SESSION_LIMIT")
                 if self.keys.setdefault(key, fingerprint) != fingerprint:
                     return failure("INVALID", "CHANGED_PAYLOAD")
-                result = self._read(name, data.get("field"), tool.budget)
+                if name in DEVICE_TOOLS:
+                    result = self._device(name)
+                    self.connection.require("read")
+                else:
+                    result = self._read(name, data.get("field"), tool.budget)
                 self.reader.authorize_at_delivery(self.request)
                 encoded = result.model_dump_json()
                 if len(encoded.encode()) > self.max_bytes:
@@ -117,6 +143,23 @@ class Dispatcher:
                 return failure("EXECUTION_FAILURE", "TIMEOUT")
             except Exception:
                 return failure("EXECUTION_FAILURE", "UNAVAILABLE")
+
+    def _device(self, name):
+        status = self.connection.status()
+        rows = self.connection.measurements()
+        samples = ()
+        if name == "device_read_measurements":
+            samples = tuple(DeviceRecord(schema_version="1", metric=e.event_type,
+                value=e.original, unit=e.unit, source=e.event_id, origin=status["origin"],
+                start=e.effective.isoformat(), end=e.end.isoformat() if e.end else None,
+                recorded=e.recorded_at.isoformat(),
+                interpretation=("session duration, not time asleep" if e.event_type == "sleep"
+                                else "synthetic estimate")) for e in rows)
+        return Result(schema_version="1", method="synthetic_device",
+            status="SUPPORTED" if rows else "UNKNOWN", measurements=samples,
+            coverage=(len(status["coverage"]),len(status["permissions"])),
+            freshness=status["last_sync"],
+            warnings=("SYNTHETIC_ONLY","NO_LIVE_SYNC",*status["unavailable"]))
 
     def _read(self, name, field, budget):
         req = self.request

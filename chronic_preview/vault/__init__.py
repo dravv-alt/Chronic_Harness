@@ -84,7 +84,7 @@ class Vault:
             self.require("approve")
             return "COMMITTED"
 
-    def measurements(self, effective=None, recorded=None):
+    def measurements(self, effective=None, recorded=None, *, device_access=None):
         now = datetime.now(timezone.utc).replace(microsecond=0)
         effective, recorded = effective or now, recorded or now
         if max(effective, recorded) > now:
@@ -102,6 +102,9 @@ class Vault:
                 row = db.execute("SELECT * FROM csu WHERE csu_id=?", (item["csu_id"],)).fetchone()
                 if row["sensitivity"] != "general":
                     raise PermissionError("unsupported sensitive record")
-                events.append(self._decode(row))
+                event = self._decode(row)
+                if event.assertion == "device" and (not device_access or not device_access(event)):
+                    continue
+                events.append(event)
             self.require("read")
             return tuple(events)

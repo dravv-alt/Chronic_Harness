@@ -32,3 +32,11 @@ Rollback 6882e99. Fixture demo_request, equivalent visit.json SHA256 bbe8ebe2135
 ## Environment notes for B06
 
 The secondary package index failed DNS lookup. Reducing retries allowed installation from PyPI into .runtime/preview-sdk. Pip warned about unrelated installed packages, so the target stays separate from legacy environments. Restricted subprocess probe did not complete and was stopped. Normal Windows execution verified the same SDK tests. No production changes to accommodate sandbox behavior.
+
+## F08 B12 Android environment and hardware verification gap
+
+Correction to B00. LOCALAPPDATA was redirected in the sandbox. Android Studio's jdk.table.xml pointed to the real profile under AppData/Local/Android/Sdk. Found platform 34, adb and build-tools, zero connected test devices. No platform 36 or on-disk emulator profile confirmed. Official Health Connect 1.1.0 metadata requires compile SDK 36 and Android Gradle plugin >=8.9.1. Approximately 0.9 GB free. No full build started. No change to the machine SDK. One environment lookup correction, zero failed hardware interventions. Both Kotlin files compiled against extracted class files only. Preview owner reopens with adequate build environment and synthetic device. No native delivery claim. See preview/B12.txt.
+
+## F09 B12 iOS and sync verification gap
+
+Windows has no available Swift/Xcode toolchain or paired iOS target. Zero device attempts. iOS library and host source uncompiled. Network mode remains disabled pending real authenticated pairing, key custody and device verification. In-process fixture channel and explicit test JSON review only. Preview owner reopens with macOS signing and isolated hardware. See connectors/README.md.

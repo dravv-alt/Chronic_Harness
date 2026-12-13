@@ -123,3 +123,9 @@ H02 scoped. Manual input, strict CSV and opt-in single-row synthetic PDF with py
 ## B11 Reconcile source revisions and cursor commits
 
 H04 synthetic source batches. Atomic receipt and checkpoint, duplicate replays, gap refusal requiring backfill, explicit owner-confirmed source withdrawal and overlap ambiguity. Retry interrupted withdrawal to finish shredding. No OS change-token service or automatic deletion on missing permission. B12 next. See preview/B11.txt for commands and results. 13 passed in 1.43s
+
+## B12 and Day 3 checkpoint 2026-12-13
+
+Worker runtime fe09119, vault 5d0691a, import 329cd21, reconciliation b339d21. H01 FIXTURE_VERIFIED. H22 partial only. See [connector guide](../connectors/README.md) and [B12 evidence](preview/B12.txt). B00 regression commands in a separate shell, 92/92 CareMemory and 16/16 Care Ledger. Preview 101/101, including actual MCP subprocess reads against synthetic Samsung, Google and Apple inputs. CLI connections and Android fixture manual approval executed. Native UI, live devices, APK, iOS build, automatic phone-to-PC sync, platform change tokens and backup custody unverified. Kotlin class compilation only. F08 corrects the earlier SDK lookup. F09 iOS blocked. Local session imports and read-only fixture tools are separate. No production release. 695 frozen hashes unchanged. No changes to legacy owners or research outputs.
+
+Next B13 deterministic analytics, then B14–B16. Monitoring, plan, medication and scheduler workers depend on those capabilities. No advanced experiments.

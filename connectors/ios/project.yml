@@ -1,0 +1,21 @@
+name: ChronicTest
+targets:
+  ChronicTest:
+    type: application
+    platform: iOS
+    deploymentTarget: "16.0"
+    sources: [Sources/ChronicHealthKit, Companion]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.chronic.preview
+        SWIFT_VERSION: "5.0"
+        CODE_SIGN_ENTITLEMENTS: ChronicTest.entitlements
+    info:
+      path: Info.plist
+      properties:
+        NSHealthShareUsageDescription: "Read only the selected synthetic samples for local review. No upload."
+        UILaunchScreen: {}
+    entitlements:
+      path: ChronicTest.entitlements
+      properties:
+        com.apple.developer.healthkit: true

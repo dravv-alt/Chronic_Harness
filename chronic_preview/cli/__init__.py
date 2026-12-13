@@ -8,6 +8,8 @@ import sqlite3
 
 from ..demo import demo_reader, demo_request
 from ..workflow import run_workflow
+from ..devices.demo import connected, SOURCES
+from ..desktop import display, show
 
 
 def run_demo(db):
@@ -16,13 +18,21 @@ def run_demo(db):
         return run_workflow(reader, db, demo_request().model_dump_json())
 
 
-from ..desktop import display, show
-
-
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--ui", action="store_true")
+    parser.add_argument("--connections", action="store_true")
     args = parser.parse_args()
+    if args.connections:
+        reader = demo_reader()
+        with closing(reader.gateway):
+            states = [connected(reader.gateway, name).status() for name in SOURCES]
+        if args.ui:
+            from ..desktop import connections
+            connections(states)
+        else:
+            print(json.dumps(states, indent=2))
+        return
     local = Path(os.getenv("LOCALAPPDATA", Path.home())) / "ChronicPreview"
     local.mkdir(exist_ok=True)
     with closing(sqlite3.connect(local / "synthetic.sqlite")) as db:

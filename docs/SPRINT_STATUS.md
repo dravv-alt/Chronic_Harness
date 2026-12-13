@@ -53,3 +53,25 @@ PowerShell from root with B00 PYTHONPATH set, run `python -m pytest preview_test
 H07 and H08 FIXTURE_VERIFIED for scoped fields only. 24 checks including the B01 suite. Current host grant checked around gateway reads. Positive insufficient budgets and denied evidence can both yield UNVERIFIED. No raw packet or free-form text is released. Flat means closure disabled in diagnostic assemble only. B03 next.
 
 PowerShell from root with B00 PYTHONPATH set, run `python -m pytest preview_tests -q -p no:cacheprovider`. Evidence in preview/B02.txt. No release.
+
+## 2026-12-13 B03 synthetic visit preparation
+
+H16 FIXTURE_VERIFIED for the single-process brief only. H19 FIXTURE_VERIFIED on the scoped cases including F04. B08 recovery and B23 safety campaign still required. Release blocked. No reader, no model tokens, no effects, no external tools. From root in PowerShell
+
+```powershell
+$env:PYTHONPATH=(Resolve-Path carememory/src).Path
+python -m pytest preview_tests -q -p no:cacheprovider -s
+python -m chronic_preview
+python -m chronic_preview --ui
+```
+
+36/36 passed. CLI executed with LOCALAPPDATA pointed at the local B00 evidence directory. Normally only hashes and step names persist under LOCALAPPDATA/ChronicPreview/synthetic.sqlite. UI uses the same run_demo and display functions. Native window interaction unverified. Embedded synthetic records reload each launch. No custom patient inputs. Restart from a serialized interrupted checkpoint re-reads all evidence. No cached brief. No multi-process fencing. Approval, sharing and device operations unavailable.
+
+Matched direct and coordinated results on one request, one exact BP and three unresolved fields. Both used 1024 nominal regex units per retrieval batch split across four fields. Direct one batch, coordinated two including revalidation. This means 4 vs 8 field reads underneath, not eight model tool calls. No generative model or repair. Single-run timing in preview/B03.txt includes coordination and revalidation, excludes fixture setup. No performance advantage inferred. Conflict and late addendum exercised separately. Positive tight budgets may return UNVERIFIED. Reports are attributed only. CLI output below.
+
+```
+PARTIAL
+Patient report  I felt dizzy.
+BP: 118/76 mmHg [v1/bp1, 2025-01-02T00:00:00Z]
+Arrival time, pulse and dizziness documentation  NO_RECORD
+```

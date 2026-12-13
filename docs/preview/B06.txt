@@ -1,0 +1,6 @@
+$env:PYTHONPATH=(Resolve-Path .runtime/preview-sdk).Path+';'+(Resolve-Path carememory/src).Path; $env:PYTEST_DISABLE_PLUGIN_AUTOLOAD='1'; python -m pytest preview_tests -q -p no:cacheprovider -s
+.............SDK stdio 2025-11-25 ['memory_get_visit_field', 'memory_get_evidence', 'health_get_observations', 'health_get_coverage', 'consultation_get_questions', 'consultation_prepare_report'] {'schema_version': '1', 'status': 'SUPPORTED', 'method': 'verified_visit', 'window': ['2025-01-04T00:00:00Z', '2025-01-04T00:00:00Z'], 'freshness': '2025-01-04T00:00:00Z', 'coverage': [1, 1], 'records': [{'schema_version': '1', 'field': 'blood_pressure', 'status': 'SUPPORTED', 'value': '118/76', 'unit': 'mmHg', 'source': 'bp1', 'date': '2025-01-02T00:00:00Z', 'quote': None}], 'questions': [], 'warnings': [], 'error': None, 'continuation': None}
+...Tool 'memory_get_evidence' not listed, no validation will be performed
+......................................direct 1 batch, coordinated 2 batches, 4 fields, 1024 regex units per batch, no model, ms 2.5168000138364732 3.7687000003643334
+.
+55 passed in 11.61s

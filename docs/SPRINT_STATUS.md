@@ -89,3 +89,7 @@ See preview/DAY2.md. Component packaging preserved the original import paths. B0
 ## B05 Register six scoped read tools
 
 Fixture verified. Reuse VisitReader and independent verification. Two bounded retrieval batches per read. No writes, unstructured search or model privileges. Idempotency bound to one process and capped at 256 distinct keys. No record cache. B06 next. See preview/B05.txt for commands and results. 49 passed in 1.17s
+
+## B06 Serve governed tools over pinned MCP stdio
+
+H17 actual synthetic stdio verified with MCP 1.30.0, protocol 2025-11-25. SDK negotiation returns a supported version for an unsupported proposal. Typed errors are application results. Cancellation and timeout verified at worker boundary, not forced termination of SQLite reads. Worker finishes in-flight work without returning it to a cancelled caller. Startup via python -m chronic_preview.stdio with PYTHONPATH in evidence. Install python -m pip install --target .runtime/preview-sdk -r chronic_preview/mcp_server/requirements.txt alongside B00 environment. B07 next. See preview/B06.txt for commands and results. 55 passed in 11.61s

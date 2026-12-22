@@ -1,0 +1,6 @@
+Add personal baselines and exploratory paired-day monitoring
+Synthetic Windows preview. PYTHONPATH includes .runtime/preview-sdk and carememory/src.
+python -m pytest -q --tb=short -p no:cacheprovider -s preview_tests/analytics preview_tests/monitoring
+....30-day SQL summary, 30 calls, P95 seconds 0.002168599981814623
+....
+8 passed in 0.93s

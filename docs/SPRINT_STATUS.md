@@ -133,3 +133,7 @@ Next B13 deterministic analytics, then B14–B16. Monitoring, plan, medication a
 ## B13 Add coverage-aware SQL summaries and read-only period comparisons
 
 H09 fixture verified. Use analytics_compare_periods with --connections, adjacent half-open dates and an IANA zone. Daily totals count documented samples only. Ambiguous intervals and gaps suppress comparisons. Sleep variability uses local start minutes from noon. Signed CUSUM and EWMA are descriptive. Medication and association calculators await B14 and B15 inputs. No new failures. [Checks](preview/B13.txt)
+
+## B14 Add personal baselines and exploratory paired-day monitoring
+
+H10 and H11 fixture verified. monitor returns session-scoped associations with paired n and possible days. Default history uses 28 previous days and 75% coverage. Lag pairs earlier x with later y, at least ten pairs. Uncertainty remains unquantified. General pack only, no diagnostic labels, alarms or disease agents. Unsupported metrics and clinical packs stay disabled. No new failures. [Checks](preview/B14.txt)

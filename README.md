@@ -35,11 +35,14 @@ Stage `[5]` works today for **visit preparation**. The [worker team](chronic_pre
 $env:PYTHONPATH = (Resolve-Path carememory/src).Path
 python -m chronic_preview
 python -m chronic_preview --connections
+python -m chronic_preview --day4
 ```
 
 The first command returns a `PARTIAL` brief. It attributes “I felt dizzy” to the patient and cites `BP: 118/76 mmHg` from `v1/bp1`. It leaves arrival time, pulse and separate documentation of dizziness unresolved. The [fixture](chronic_preview/demo/) includes a discharge time and another visit's pulse, neither of which answers the question.
 
-The second command shows three **synthetic connection profiles**. The [connector guide](connectors/README.md) covers Android Health Connect, iOS HealthKit, manual JSON review and two optional MCP reads for device fixtures. The desktop demo does not scan for phones or sync live health data.
+The second command shows three **synthetic connection profiles**. The [connector guide](connectors/README.md) covers Android Health Connect, iOS HealthKit, manual JSON review and three optional MCP reads for device fixtures. The desktop demo does not scan for phones or sync live health data.
+
+The third command runs the [Day 4 scenario](docs/preview/DAY4.md). It calculates a personal baseline, reviews a fictional plan and checks a reminder twice. One local receipt is recorded. The goal review stays pending until a person confirms the outcome. An unconfirmed medication occurrence means there is no report of intake.
 
 ---
 
@@ -59,7 +62,7 @@ We benchmark two local-only implementations inside this harness. **Care Ledger**
 
 ## The evidence
 
-**Preview regression tests.** The [recorded local run](docs/preview/B12.txt) passed **209/209 tests** across the preview (101), CareMemory (92) and Care Ledger (16). The suite includes [consent changes during delivery](preview_tests/test_delivery.py), [interrupted sends and stale workers](preview_tests/recovery/) and [MCP reads against synthetic device records](preview_tests/stdio/test_devices.py). These checks establish behavior on the tested fixtures. They do not measure clinical outcomes or live device compatibility.
+**Preview regression tests.** The [recorded local run](docs/preview/B16.txt) passed **236/236 tests** across the preview (128), CareMemory (92) and Care Ledger (16). The suite includes [consent changes during delivery](preview_tests/test_delivery.py), [interrupted sends and stale workers](preview_tests/recovery/) and [MCP reads against synthetic device records](preview_tests/stdio/test_devices.py). These checks establish behavior on the tested fixtures. They do not measure clinical outcomes or live device compatibility.
 
 **Later memory runs.** The [V3.1 continuation](docs/V3_1_CONTINUATION_RESULTS.md#fresh-gates-on-the-continued-implementation) recovered **64/64** structured history cases at each of four budgets, **84/84** longitudinal checks and **11/11** streaming checks. Across the longer histories it retrieved the required evidence at **720/720** checkpoints, but only **357/720** packets contained exactly the expected evidence. Extra records still consumed context.
 
@@ -93,7 +96,7 @@ The public runs measured evidence retrieval and empty packets. They did not gene
 
 ### Documentation
 
-- Preview setup & component tests — [Debugging guide](docs/preview/COMPONENTS.md) · [Connector guide](connectors/README.md) · [Local test evidence](docs/preview/B12.txt)
+- Preview setup & component tests — [Debugging guide](docs/preview/COMPONENTS.md) · [Connector guide](connectors/README.md) · [Local test evidence](docs/preview/B16.txt)
 - Research progress — [V3 results](docs/V3_RESULTS.md) · [V3.1 continuation](docs/V3_1_CONTINUATION_RESULTS.md) · [Benchmark registry](docs/BENCHMARK_REGISTRY.md)
 - Architecture & state lifecycles: [`docs/architecture.md`](docs/architecture.md) · [`docs/state-machines.md`](docs/state-machines.md) · [`docs/workflow-review.md`](docs/workflow-review.md)
 - Full appendix, run ledger & parity comparison: [`docs/readme-appendix.md`](docs/readme-appendix.md) · [`docs/evalruns.md`](docs/evalruns.md) · [`ARCHITECTURE_COMPARISON.md`](carememory/results/original_bench_parity/ARCHITECTURE_COMPARISON.md)

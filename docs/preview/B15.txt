@@ -1,0 +1,6 @@
+Bind reviewed synthetic plan revisions to schedules and intake history
+Synthetic Windows preview. PYTHONPATH includes .runtime/preview-sdk and carememory/src.
+python -m pytest -q --tb=short -p no:cacheprovider -s preview_tests/care_plan preview_tests/vault preview_tests/analytics preview_tests/monitoring
+............30-day SQL summary, 30 calls, P95 seconds 0.0017799000488594174
+....
+16 passed in 1.84s

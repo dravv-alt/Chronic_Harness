@@ -137,3 +137,7 @@ H09 fixture verified. Use analytics_compare_periods with --connections, adjacent
 ## B14 Add personal baselines and exploratory paired-day monitoring
 
 H10 and H11 fixture verified. monitor returns session-scoped associations with paired n and possible days. Default history uses 28 previous days and 75% coverage. Lag pairs earlier x with later y, at least ten pairs. Uncertainty remains unquantified. General pack only, no diagnostic labels, alarms or disease agents. Unsupported metrics and clinical packs stay disabled. No new failures. [Checks](preview/B14.txt)
+
+## B15 Bind reviewed synthetic plan revisions to schedules and intake history
+
+H06, H12 and H13 fixture checks passed. Plans uses the CareMemory gateway for encrypted proposals, with transitions in the same transaction. Care Ledger remains a reference for revisions and attributed events. Host-only fixture_prescriber review and activation require an exact version and current reviewed evidence. No real credential verification or device authorization. PRN has no generated times. Intake.counts describes due documentation. Plan erasure removes access to its payload. Local transition and self-report metadata persist. No new failures. [Checks](preview/B15.txt)

@@ -1,0 +1,9 @@
+Add coverage-aware SQL summaries and read-only period comparisons
+Synthetic Windows preview. PYTHONPATH includes .runtime/preview-sdk and carememory/src.
+python -m pytest -q --tb=short -p no:cacheprovider -s preview_tests/analytics preview_tests/registry preview_tests/stdio/test_devices.py preview_tests/devices
+....30-day SQL summary, 30 calls, P95 seconds 0.002338999998755753
+..............Fixture stdio synthetic.samsung steps 5000
+.Fixture stdio synthetic.google steps 5000
+.Fixture stdio synthetic.apple steps 5000
+.........
+29 passed in 10.16s

@@ -14,7 +14,14 @@ def test_fixture_client(source):
             env={"PYTHONPATH":os.environ["PYTHONPATH"]})
         async with stdio_client(server) as (r,w), ClientSession(r,w) as client:
             await client.initialize()
-            assert len((await client.list_tools()).tools) == 8
+            from chronic_preview.registry import TOOLS
+            assert {tool.name for tool in (await client.list_tools()).tools} == set(TOOLS) | {
+                "device_get_sync_status","device_read_measurements","analytics_compare_periods"}
+            analytics = await client.call_tool("analytics_compare_periods",dict(
+                schema_version="1",idempotency_key="period",metric="steps",
+                start="2025-01-01",middle="2025-01-02",stop="2025-01-03"))
+            comparison = analytics.structuredContent["comparison"]
+            assert comparison["means"] == [5000,None] and comparison["delta"] is None
             status = await client.call_tool("device_get_sync_status",
                 {"schema_version":"1","idempotency_key":"status"})
             assert "NO_LIVE_SYNC" in status.structuredContent["warnings"]

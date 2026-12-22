@@ -1,5 +1,8 @@
 """Process-local, read-only registry for a host-selected visit."""
 from dataclasses import dataclass
+from datetime import date
+from zoneinfo import ZoneInfoNotFoundError
+from ..workers.analytics import compare_periods
 from threading import Lock
 from typing import Literal
 
@@ -17,6 +20,27 @@ class Args(Contract):
 
 class FieldArgs(Args):
     field: FieldName
+
+
+class PeriodArgs(Args):
+    metric: Literal["steps","weight","pulse","sleep","nutrition"]
+    start: str
+    middle: str
+    stop: str
+    zone: str = "UTC"
+
+
+class Comparison(Contract):
+    metric: str
+    unit: str
+    zone: str
+    daily_method: str
+    bounds: tuple[str,str,str]
+    means: tuple[float | None,float | None]
+    coverage: tuple[tuple[int,int],tuple[int,int]]
+    delta: float | None
+    warning: str | None
+    refs: tuple[Id,...]
 
 
 class DeviceRecord(Contract):
@@ -52,6 +76,7 @@ class Result(Contract):
     measurements: tuple[DeviceRecord, ...] = ()
     warnings: tuple[str, ...] = ()
     error: Id | None = None
+    comparison: Comparison | None = None
     continuation: None = None
 
 
@@ -79,6 +104,7 @@ TOOLS = {
 
 
 DEVICE_TOOLS = {
+    "analytics_compare_periods": Tool("Compare observed daily means in adjacent calendar windows.", PeriodArgs),
     "device_read_measurements": Tool("Read reviewed synthetic adapter samples only."),
     "device_get_sync_status": Tool("Inspect synthetic coverage and last local receipt."),
 }
@@ -126,7 +152,7 @@ class Dispatcher:
                 if self.keys.setdefault(key, fingerprint) != fingerprint:
                     return failure("INVALID", "CHANGED_PAYLOAD")
                 if name in DEVICE_TOOLS:
-                    result = self._device(name)
+                    result = self._compare(args) if name=="analytics_compare_periods" else self._device(name)
                     self.connection.require("read")
                 else:
                     result = self._read(name, data.get("field"), tool.budget)
@@ -137,12 +163,25 @@ class Dispatcher:
                 return tool.result.model_validate_json(encoded)
             except PermissionError:
                 return failure("RESTRICTED", "DENIED")
-            except (ValueError, TypeError):
+            except (ValueError, TypeError, ZoneInfoNotFoundError):
                 return failure("INVALID", "INVALID_INPUT")
             except TimeoutError:
                 return failure("EXECUTION_FAILURE", "TIMEOUT")
             except Exception:
                 return failure("EXECUTION_FAILURE", "UNAVAILABLE")
+
+    def _compare(self, args):
+        if args.metric not in self.connection.grants:
+            raise PermissionError()
+        bounds = (args.start,args.middle,args.stop)
+        start, mid, stop = map(date.fromisoformat, bounds)
+        a,b,values = compare_periods(self.connection,args.metric,(start,mid),(mid,stop),args.zone)
+        result = Comparison(schema_version="1",metric=args.metric,unit=a.unit,zone=a.zone,
+            daily_method=a.method,bounds=bounds,**values,
+            refs=tuple(ref for d in a.days+b.days for ref in d.refs))
+        return Result(schema_version="1",method="synthetic_device",comparison=result,
+            status="UNKNOWN" if result.warning else "SUPPORTED",
+            freshness=self.connection.status()["last_sync"],warnings=("SYNTHETIC_ONLY","NO_LIVE_SYNC"))
 
     def _device(self, name):
         status = self.connection.status()

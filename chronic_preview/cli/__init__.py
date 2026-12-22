@@ -22,7 +22,12 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--ui", action="store_true")
     parser.add_argument("--connections", action="store_true")
+    parser.add_argument("--day4", action="store_true", help="run the fixed local reminder simulation")
     args = parser.parse_args()
+    if args.day4:
+        from ..scheduler.demo import simulate
+        print(json.dumps(simulate(),indent=2))
+        return
     if args.connections:
         reader = demo_reader()
         with closing(reader.gateway):

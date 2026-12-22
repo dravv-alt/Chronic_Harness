@@ -141,3 +141,7 @@ H10 and H11 fixture verified. monitor returns session-scoped associations with p
 ## B15 Bind reviewed synthetic plan revisions to schedules and intake history
 
 H06, H12 and H13 fixture checks passed. Plans uses the CareMemory gateway for encrypted proposals, with transitions in the same transaction. Care Ledger remains a reference for revisions and attributed events. Host-only fixture_prescriber review and activation require an exact version and current reviewed evidence. No real credential verification or device authorization. PRN has no generated times. Intake.counts describes due documentation. Plan erasure removes access to its payload. Local transition and self-report metadata persist. No new failures. [Checks](preview/B15.txt)
+
+## B16 Reconcile persistent obligations and fence simulated reminders at dispatch
+
+H14 manual fallback. [Day 4 guide](preview/DAY4.md). Attributed replay, separate appointment outcomes, quiet hours, preferences, deduplication and crash reconciliation verified on fixtures. SQLite rows require fingerprint field comparison in the existing outbox. F10 tracks unavailable native scheduling. No background delivery. Day 4 checkpoint at B16. B13 edd9ef4, B14 88fb237, B15 b9a1446. All 227 pre-existing local files unchanged. 694 of 695 B00 hashes match. README already changed at 19b7cf5. No advanced research. [Checks](preview/B16.txt)

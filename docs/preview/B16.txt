@@ -1,0 +1,16 @@
+Reconcile persistent obligations and fence simulated reminders at dispatch
+Synthetic Windows preview. PYTHONPATH includes .runtime/preview-sdk and carememory/src.
+python -m pytest -q --tb=short -p no:cacheprovider -s preview_tests/scheduler preview_tests/recovery preview_tests/care_plan
+......................................
+38 passed in 7.32s
+
+Isolated git checkout-index --all snapshots, existing local SDK and installed Python dependencies.
+carememory: python -m pytest -q --tb=short -p no:cacheprovider
+92 passed in 35.70s
+careledger: python -m unittest discover -s tests -q
+16 OK in 20.926s
+python -m pytest preview_tests -q -p no:cacheprovider --tb=short
+127 passed in 30.41s before the final owner grant recheck.
+128 passed in 27.62s after adding owner grant recheck and test. Legacy sources unchanged.
+python -m chronic_preview --day4
+29/29 days, median 1135, 1 unconfirmed occurrence, 1 pending goal review, 1 SIMULATED receipt.

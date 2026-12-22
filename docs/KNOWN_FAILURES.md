@@ -40,3 +40,9 @@ Correction to B00. LOCALAPPDATA was redirected in the sandbox. Android Studio's 
 ## F09 B12 iOS and sync verification gap
 
 Windows has no available Swift/Xcode toolchain or paired iOS target. Zero device attempts. iOS library and host source uncompiled. Network mode remains disabled pending real authenticated pairing, key custody and device verification. In-process fixture channel and explicit test JSON review only. Preview owner reopens with macOS signing and isolated hardware. See connectors/README.md.
+
+## F10 B16 native scheduling verification gap
+
+Fixture 14bef61c201fd64ee720993eeed55ad20b2c6964 (Git blob of preview_tests/scheduler/test_runner.py). Zero native attempts. F08 and F09 remain open. No Android WorkManager, alarm permission, reboot or iOS notification evidence. Preview team retains the manual pending list and local receipt simulation. Reopen with a compatible build and isolated test device. No live effects authorized. See preview/B16.txt.
+
+B13 evidence formatting check found CRLF in the captured console log. Normalized the text to LF and reran the Git whitespace gate before commit edd9ef4. No numerical or safety gate failed.

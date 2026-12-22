@@ -1,6 +1,6 @@
 """Read-only projection from the single plan authority."""
 from ...medication import Intake
-from ...run_store import digest
+from ...obligations import tasks
 
 
 def agenda(plans):
@@ -9,5 +9,5 @@ def agenda(plans):
         plan = plans.active()
         if not plan:
             return None, {}, ()
-        return (plan,{digest(f"{plan.version}/task/{i}"):t for i,t in enumerate(plan.obligations)},
+        return (plan,tasks(plan),
                 intake.occurrences(plan.version))

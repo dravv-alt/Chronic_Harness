@@ -35,7 +35,7 @@ class Lease:
 
 
 class Simulation:
-    """Uses a dedicated SQLite connection. The clock and authority are host inputs."""
+    """Requires serialized access and no outer transaction. The clock and authority are host inputs."""
     def __init__(self, db, current, clock=now_utc):
         self.db, self.current, self.clock = db, current, clock
         db.executescript("""
@@ -90,7 +90,7 @@ class Simulation:
             if state == "SENDING":
                 receipt = self.db.execute("SELECT fingerprint FROM local_receipts WHERE id=?",
                                           (key,)).fetchone()
-                return self._state(key, "SIMULATED" if receipt == (fingerprint,) else "UNKNOWN_EFFECT")
+                return self._state(key, "SIMULATED" if receipt and receipt[0] == fingerprint else "UNKNOWN_EFFECT")
             now = self._time()
             if now < last or now >= expires:
                 return self._state(key, "CANCELLED")
